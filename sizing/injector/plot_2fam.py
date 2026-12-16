@@ -15,16 +15,16 @@ from matplotlib.patches import Circle, Polygon
 
 # ---- recommended row REC (twofam_report.py), Pc 4 bar -------------------------------------------------------------
 D_D = 1 / 16                    # diesel drill, in (1.588 mm)
-D_OX = 9 / 64                   # GOX drill, in (3.572 mm), 2 holes
-TD, TOX = math.radians(5), math.radians(30)   # inward positive
+D_OX = 5 / 32                   # GOX drill, in (3.969 mm), 2 holes
+TD, TOX = math.radians(-5), math.radians(30)  # inward positive (TD = -5: doublet tilted 5 deg outward)
 HALF = math.radians(30)         # doublet half angle (60 deg included)
-LMAX = 5.0                      # longest free jet length / d
+LMAX = 4.0                      # longest free jet length / d (Laser pick, outside SP-8089 5 to 7)
 ZF = 1.0
-R_OX = 0.5525
-BORE_R = 1.375 / 2
+R_OX = 0.488
+BORE_R = 1.25 / 2
 LS_IN = 29.58 / 25.4            # Sweeney sheet breakup length, in (PREDICTED, fully developed branch)
-PD, POX = 0.5324, 2.8608        # N; diesel doublet momentum (2*mf/4*u*cos30) and GOX jet momentum at Pc 4 bar
-SPREAD = (15, 30, 45)           # ASSUMED fan half-angles, deg (tangential)
+PD, POX = 0.5324, 1.9854        # N; diesel doublet momentum (2*mf/4*u*cos30) and GOX jet momentum at Pc 5 bar (design)
+SPREAD = (20, 30, 35)           # ASSUMED fan half-angles, deg (tangential); 30 = chosen balance
 
 
 def geometry(r_i):
@@ -43,7 +43,7 @@ def geometry(r_i):
                 angle=math.degrees(math.atan2(-M[0], M[1])))
 
 
-r_i = brentq(lambda x: geometry(x)["z_axis"] - ZF, 0.05, 0.40)
+r_i = brentq(lambda x: geometry(x)["z_axis"] - ZF, 0.05, 0.45)
 G = geometry(r_i)
 
 
@@ -60,7 +60,7 @@ def one_element(path="one_element_2fam.png"):
     ax.plot([C[0], sheet_end[0]], [C[1], sheet_end[1]], color="tab:orange", lw=6, alpha=0.15)
     ax.plot(*H, "o", color="tab:blue")
     ax.annotate("", xy=C, xytext=H, arrowprops=dict(arrowstyle="->", color="tab:blue", lw=2.5))
-    ax.plot([], [], color="tab:blue", lw=2.5, label="GOX 9/64 in at %d deg inward (drawn centreline)" % round(math.degrees(TOX)))
+    ax.plot([], [], color="tab:blue", lw=2.5, label="GOX 5/32 in at %d deg inward (drawn centreline)" % round(math.degrees(TOX)))
     # jet strip edges
     nrm = np.array([math.cos(TOX), math.sin(TOX)])
     for sgn in (-1, 1):
@@ -75,7 +75,7 @@ def one_element(path="one_element_2fam.png"):
     ax.plot([C[0], miss_end[0]], [C[1], miss_end[1]], color="tab:blue", lw=0.8, ls=":", label="GOX if it misses the sheet")
     ax.set_xlim(-BORE_R - 0.05, BORE_R + 0.05); ax.set_ylim(2.2, -0.05); ax.set_aspect("equal")
     ax.set_xlabel("radius from centerline, in (mirror element not drawn)"); ax.set_ylabel("depth below injector face, in")
-    ax.set_title("MR-02 two-family element (radial-axial plane), PREDICTED\nPc 4 bar, diesel 4x 1/16 in doublets at %d deg, GOX 2x 9/64 in at r %.4f in" % (round(math.degrees(TD)), R_OX), fontsize=9)
+    ax.set_title("MR-02 two-family element (radial-axial plane), PREDICTED\nPc 5 bar, diesel 4x 1/16 in doublets at %d deg, GOX 2x 5/32 in at r %.3f in" % (round(math.degrees(TD)), R_OX), fontsize=9)
     ax.legend(fontsize=6.5, loc="lower center"); ax.grid(alpha=0.3)
     f.tight_layout(); f.savefig(path, dpi=130); plt.close(f)
 
@@ -88,7 +88,7 @@ def top_view(path="top_2fam.png"):
     t = np.linspace(0, 1, 60)
     pts = np.vstack([I + (C - I) * t[:, None], C + (A - C) * t[:, None]])
     seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
-    cols = {15: "tab:green", 30: "tab:orange", 45: "tab:red"}
+    cols = {20: "tab:green", 30: "tab:orange", 35: "tab:red"}
     for sgn in (1, -1):                       # the two families, 180 deg apart (plan view: x radial, y tangential)
         for h in SPREAD:
             w = seg * math.tan(math.radians(h))
@@ -98,11 +98,11 @@ def top_view(path="top_2fam.png"):
                                  label="fan half-angle %d deg (ASSUMED), plan projection" % h if sgn == 1 else None))
         for r, c, m in ((G["r_in"], "tab:orange", "s"), (G["r_out"], "tab:orange", "s"), (R_OX, "tab:blue", "o")):
             ax.plot(sgn * r, 0, m, color=c, ms=6 if m == "s" else 9)
-    ax.plot([], [], "s", color="tab:orange", label="diesel holes 1/16 in (inner, outer)"); ax.plot([], [], "o", color="tab:blue", ms=9, label="GOX holes 9/64 in")
+    ax.plot([], [], "s", color="tab:orange", label="diesel holes 1/16 in (inner, outer)"); ax.plot([], [], "o", color="tab:blue", ms=9, label="GOX holes 5/32 in")
     ax.plot(0, 0, "k+", ms=10)
     wf = {h: seg[-1] * math.tan(math.radians(h)) for h in SPREAD}
     ax.set_title("MR-02 two families, top view (looking down the bore), PREDICTED\n"
-                 "slab at Zf %.2f in: width %s in at 15/30/45 deg; bore ID %.3f in" % (ZF, "/".join("%.2f" % (2 * wf[h]) for h in SPREAD), 2 * BORE_R), fontsize=9)
+                 "slab at Zf %.2f in: width %s in at 20/30/35 deg; bore ID %.3f in" % (ZF, "/".join("%.2f" % (2 * wf[h]) for h in SPREAD), 2 * BORE_R), fontsize=9)
     ax.set_xlim(-BORE_R * 1.12, BORE_R * 1.12); ax.set_ylim(-0.85, 0.85); ax.set_aspect("equal")
     ax.set_xlabel("x, in (radial direction of the elements)"); ax.set_ylabel("y, in (fan spreads this way)")
     ax.legend(fontsize=7, loc="lower right"); ax.grid(alpha=0.3)

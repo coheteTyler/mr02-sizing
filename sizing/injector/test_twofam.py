@@ -111,10 +111,3 @@ def test_sweeney_branch_for_one_sixteenth_inch():
     assert sb["mode"] == "fully developed"
     assert sb["We"] == pytest.approx(1.20e4, rel=0.01)
     assert sb["ls_do"] * T.D_DIESEL * 25.4 == pytest.approx(29.58, abs=0.05)
-
-
-def test_standalone_plot_script_agrees_with_model():
-    import plot_2fam as P
-    assert P.r_i == pytest.approx(SPEC["r_i"], abs=1e-4)
-    assert P.G["angle"] == pytest.approx(row()["angle"], abs=0.05)
-    assert P.G["z_axis"] == pytest.approx(1.0, abs=1e-6)

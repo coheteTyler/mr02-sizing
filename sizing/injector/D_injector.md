@@ -229,3 +229,26 @@ Necessary bore condition (Theorem 3): stacking the footprints along r, R >= w/2 
 **18.9 Sheet breakup length for 1/16 in.** Same Sweeney (2016) correlations as section 17 (partly verified; see CORRELATIONS.md 6). u = 15.76 m/s, d_o = 1.5875 mm: We = 846.9 x 15.76^2 x 1.5875e-3 / 0.0279 = 1.20e4, transition We_tp(30 deg) = 2574, so the fully developed branch applies: l_s/d_o = 51.28 We^-0.22 (sin 30)^-1.52 = 18.63, l_s = 29.6 mm. Range check: jet speed 15.8 m/s is inside Sweeney's 5 to 20 m/s; We = 1.2e4 is about 1.8x above Ryan et al.'s 350 to 6600; Sweeney's own We range was not seen. Treat l_s as an extrapolation; the design uses s / l_s <= 0.6.
 
 **18.10 Drop size.** SP-8089 eq. (4) for the doublet alone (indicative; the GOX shear is not in it). Lefebvre (1990) eq. (10) for a gas-sheared sheet: SMD = 3 / [1/t + 0.007 rho_L U_A^2 / (4 sigma (1 + 1/ALR))], t the sheet thickness at the crossing from continuity (t = m_e / (rho_L u cos 30 x width), width = 2 s tan phi, ASSUMED phi = 30 deg), U_A the magnitude of the GOX velocity minus the sheet velocity vector, ALR = m_ox/m_f. The constant 0.007 was fitted to 30 deg impinging air at 33 to 60 m/s; our U_A (about 250 m/s) and ALR (0.28) are far outside, so the result (about 4 um) is an extrapolation of a prompt-atomization limit, not a prediction. See CORRELATIONS.md 12.
+
+
+## 18.11 Fan half-angle balance and the picked row (Laser, Dec 15 10:27 PM)
+Status: awaiting Laser's sign-off. All numbers PREDICTED. Code: `fan_cand2.py` (candidate rows, design Pc 5 bar), `fan_final.py` (tradeoff and final row). Tests: `test_fan_final.py`. Tables: `FINAL.md`.
+Pick: bore 1.25 in ID, diesel free length L/d 4, GOX 2 x 5/32 in (3.969 mm), design Pc 5 bar, Pc 4 bar as off-design check. Diesel 4 x 1/16 in like-doublets inboard, GOX outboard, GOX paths not crossing.
+
+**Lemma 4 (the two fans do not overlap before the axis point).**
+The two elements are 180 deg apart and mirror images, so their spray centrelines lie in one plane (the x-z plane) on opposite sides of the axis. Each fan is a sheet whose width is tangential (y). At a station of the path the centreline of fan 1 is at x = +r(l), fan 2 at x = -r(l), and each extends to |y| <= w(l) = l tan(phi). A point of fan 1 and a point of fan 2 coincide only if their x coordinates coincide, i.e. r(l) = 0. Along the path r(l) > 0 until the axis point, so the fans are disjoint for every half-angle phi until they meet at the axis point (Zf). Hence "merging between neighbouring fans" before Zf cannot happen in this geometry, and neither fan can shadow the other: they approach from opposite sides and collide head-on at Zf (section 18.5).
+Assumptions: flat sheets of negligible thickness in x, straight centrelines, mirror symmetry, no deflection by the chamber gas. If the sheets are thick or bent by the gas the conclusion weakens; not modelled.
+What does depend on phi: the slab width after the collision, 2 w(Zf), and the wall clearance.
+
+**Lemma 5 (fan against the wall, and coverage).**
+Fan edge distance from the axis at station l is sqrt(r(l)^2 + w(l)^2) (section 18.6). For the candidate rows the maximum is at the axis point, where r = 0, so edge = w(Zf) and wall clearance = R - w(Zf). The slab width at Zf is 2 w(Zf), so coverage = 2 w(Zf) / (2 R) = 1 - clearance / R. Therefore, for a fixed hardware row, coverage and wall clearance are the same tradeoff: larger phi raises coverage and lowers clearance by the same amount. The largest phi with clearance >= 1 mm gives the largest coverage.
+Validity: straight-ray spread from the impingement point, phi ASSUMED (no correlation, CORRELATIONS.md 5); the slab after the collision is taken as keeping the width reached at Zf.
+
+**Lemma 6 (fan against the GOX jet).**
+At the crossing C the sheet has tangential width 2 s tan(phi) (straight-ray, from I). The GOX jet is a round jet of diameter d_ox, so its tangential width is d_ox.
+- If 2 s tan(phi) < d_ox the GOX jet is wider than the sheet: the fraction 1 - 2 s tan(phi)/d_ox of the GOX width passes beside the sheet and continues along the GOX line, crossing the axis at z = r_ox / tan(th_ox) (section 18.7). This is a partial miss.
+- If 2 s tan(phi) > d_ox the GOX lands fully on the sheet, but spans only d_ox / (2 s tan(phi)) of the sheet width, so the outer parts of the sheet are not hit directly.
+So small phi wastes GOX past the sheet edges; large phi leaves more of the sheet unsheared. Assumption: GOX jet keeps its hole diameter (no spreading), sheet width from the assumed half-angle. Both are geometric, not measured.
+
+**Balance rule used.** Choose the half-angle that maximises coverage at Zf subject to: fan edge >= 1 mm from the wall (ASSUMED margin, as the web), and no GOX passing beside the sheet (2 s tan(phi) >= d_ox). The hardware (th_d, th_ox, Zf, r_ox) is re-optimised for each half-angle over the feasible rows at Pc 5 bar.
+Result: 30 deg. See FINAL.md for the table. At 30 deg the sheet is 1.67 GOX diameters wide, coverage 78.0 %, wall clearance 3.49 mm. At 35 deg the same hardware has 0.90 mm clearance (< 1 mm).

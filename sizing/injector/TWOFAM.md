@@ -42,3 +42,5 @@ Flags (all PREDICTED):
 - Lefebvre SMD (4 to 6 um) is outside its tested range (U_A 248 vs 33 to 60 m/s, ALR 0.28); not a prediction. SP-8089 eq. 4 (616 um) covers the doublet alone and is indicative.
 - GOX is unchoked at both pressures (REC M 0.83 at Pc 4, 0.68 at Pc 5); GOX dP/Pc = 57% / 36%.
 - Webs (1 mm), jet clearance (0.5 mm), L/d 5 and r_C >= GOX strip half-width are ASSUMED, not derived.
+
+**Update (Dec 15, 10:27 PM):** Laser picked the 1.25 in bore, L/d 4, 5/32 GOX, design Pc 5 bar. The final row and the fan half-angle balance are in `FINAL.md`.

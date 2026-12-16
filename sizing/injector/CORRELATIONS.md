@@ -152,3 +152,8 @@ Symbols: SMD Sauter mean diameter (m); t initial liquid sheet thickness (m); rho
 **Our values.** Recommended row, Pc 4 bar: t = 0.25 mm (continuity at the GOX crossing, assumed 30 deg fan half-angle), U_A = 248 m/s (GOX at Mach 0.83 relative to the sheet speed 13.6 m/s), ALR = 0.282, rho_L 846.9, sigma 0.0279. SMD = 4.2 um (Pc 5 bar: 6.1 um). **Outside the fitted range**: U_A is about 4x higher, the GOX meets the sheet at 25 deg from its face and the GOX strip is about 1/3.8 of the sheet width at the crossing (the paper's air stream spans the sheet), ALR is far lower than airblast practice, and the fluids are different. A few micrometres is the prompt-atomization energy-balance limit, not a drop-size prediction: it assumes all of the GOX kinetic energy reaches the sheet, but the GOX strip is narrower than the sheet. I do not quote a drop-size floor from a source I have not verified. Treat as an unvalidated lower bound.
 
 **What it's really saying.** When fast gas hits a liquid sheet head-on, the sheet does not form waves first; it shatters straight into drops. The more gas kinetic energy per kg of liquid, the smaller the drops, until the sheet thickness itself sets the limit (the 1/t term). So drop size falls with gas speed squared and with more gas per liquid.
+
+---
+
+## 5a. Fan half-angle balance (Dec 15 pick): no new correlation
+The fan half-angle sweep (10 to 45 deg) uses the same ASSUMED straight-ray spread as entry 5. No spread correlation was added or verified. The chosen 30 deg is a balance of coverage, wall clearance and GOX-on-sheet geometry (D_injector.md 18.11), not a measured spread.
