@@ -252,3 +252,40 @@ So small phi wastes GOX past the sheet edges; large phi leaves more of the sheet
 
 **Balance rule used.** Choose the half-angle that maximises coverage at Zf subject to: fan edge >= 1 mm from the wall (ASSUMED margin, as the web), and no GOX passing beside the sheet (2 s tan(phi) >= d_ox). The hardware (th_d, th_ox, Zf, r_ox) is re-optimised for each half-angle over the feasible rows at Pc 5 bar.
 Result: 30 deg. See FINAL.md for the table. At 30 deg the sheet is 1.67 GOX diameters wide, coverage 78.0 %, wall clearance 3.49 mm. At 35 deg the same hardware has 0.90 mm clearance (< 1 mm).
+
+
+## 19. Azimuthally offset GOX ports (Laser pt35u, with the anti-radial correction)
+Status: awaiting Laser's sign-off. All numbers PREDICTED. Code: `offset3d.py`, `offset_sweep.py`, `offset_fixed.py`, `offset_hotspot.py`, `plot_offset.py`. Tests: `test_offset.py`. Tables: `OFFSET.md`.
+
+**Geometry.** Frame: x along the diesel doublet's radial line (outward), y tangential, z downstream from the face. The diesel doublet is unchanged from the b40e1d7 row and lies in the plane y = 0. The GOX hole centre is H = (rho cos psi, rho sin psi, 0): radius rho, azimuth psi from the diesel line. The GOX direction has polar tilt th_ox from +z and an azimuth beta of its horizontal projection, measured from -x:
+d = (-sin th_ox cos beta, -sin th_ox sin beta, cos th_ox).
+beta = 0: GOX aimed parallel to the diesel plane. beta = psi: GOX aimed straight inward in its own meridional plane (the plane through the axis and H).
+
+**19.1 Angular momentum about the chamber axis (Lemma 7).**
+The axial angular momentum of a stream is L_z = (r x P)_z = x P_y - y P_x, evaluated at any point of its line of action.
+Diesel: the diesel sheet momentum lies in y = 0 and its line of action is in that plane, so L_z,d = 0.
+GOX: L_z,ox = P_ox [H_x d_y - H_y d_x] = P_ox rho sin th_ox [cos psi (-sin beta) - sin psi (-cos beta)] = P_ox rho sin th_ox sin(psi - beta).
+So L_z,ox = 0 iff beta = psi (or beta = psi + 180, which aims outward). The GOX must be aimed in its own meridional plane.
+
+**19.2 Resultant meets the axis iff L_z = 0 (Theorem 4).**
+A line with direction M through a point meets the axis r = 0 iff there is z with (0,0,z) x M = L, where L is the total moment about the origin. The z component of (0,0,z) x M is 0, so L_z = 0 is necessary. It is sufficient when the line is not parallel to the axis: L . M = 0 holds for any line's moment, so with L_z = 0 the two remaining equations are consistent and give one z. Hence total L_z = L_z,d + L_z,ox = 0, i.e. beta = psi, is exactly the condition that the element's resultant line of action meets the chamber axis.
+A line that meets the axis lies in the plane spanned by the axis and the line, a meridional plane. Its horizontal direction points from the crossing toward the axis (checked numerically: the cosine between C minus the axis point and the horizontal part of M is -1.0000 at psi 0, 10 and 20). So the resultant is anti-radial in its own meridional plane.
+Miss distance of the resultant line from the axis = |L_z| / |M_horizontal|. It is 0 for beta = psi at every psi tested (below 1e-9 in).
+If beta = 0 instead (GOX not re-aimed), L_z = P_ox rho sin th_ox sin psi != 0 and the resultant misses the axis: miss distance 0.045 in at psi 5 deg, 0.089 in at 10 deg, 0.173 in at 20 deg.
+
+**19.3 Where the GOX crosses the sheet.**
+The diesel sheet midplane passes through I with normal n = (cos th_d, 0, sin th_d). The GOX centreline H + lam d meets it at lam = ((I - H) . n) / (d . n), C = H + lam d. In the sheet, coordinates from I: along the bisector s_b = (C - I) . b, tangential y_C = C_y. Distance from I to C in the sheet: s = sqrt(s_b^2 + y_C^2). Report s / l_s and s_b / l_s. The GOX hits the sheet off its centreline by y_C, so the contact is asymmetric across the fan width.
+Check at psi = 0: reproduces the planar b40e1d7 crossing (tested).
+
+**19.4 Two elements.**
+Place element 2 as element 1 rotated 180 deg about the axis (2-fold rotational symmetry), with the same offset sense. Rotation about the axis preserves L_z, so element 2 also has L_z = 0 and its resultant meets the axis. The momentum vectors of the two elements are opposite in the horizontal plane, so the net lateral momentum is zero and the net exit is axial. Both resultants lie in meridional planes rotated by the same angle from their diesel lines, which is one common plane.
+Reflection symmetry (element 2 mirrored across the diesel plane, offset -psi) is not used: the two horizontal momenta then add instead of cancelling, and the net lateral momentum is nonzero (net lateral / axial = 0.077 at psi 10 deg). This is a symmetry statement, not a swirl driver.
+
+**19.5 Webs and clearances in 3D.**
+A hole drilled at tilt a through the flat face exits as an ellipse with semi-axis d/2 across the drill-axis projection and d/(2 cos a) along it. The half-extent along a face direction u is sqrt((a_semi (u.e))^2 + (b_semi)^2 (1 - (u.e)^2)). Web between GOX and outer diesel hole = centre distance - extent of each exit along the line of centres. GOX to wall = R - rho - GOX extent along its own radius. Jet clearance = minimum 3D distance between the GOX jet segment (H to C, radius d_ox/2) and each diesel jet segment (hole to I, radius d_d/2), minus the two radii. At psi = 0 these reproduce the planar values (tested).
+
+**19.6 GOX landing on the sheet (hotspot driver).**
+At the crossing the sheet spans y in [-w, w], w = |C - I| tan(phi), phi the ASSUMED fan half-angle. The GOX jet spans y in [y_C - d_ox/2, y_C + d_ox/2] (round jet, diameter kept). Fraction of GOX width on the sheet = overlap / d_ox. The rest passes beside the sheet and continues along d as an oxidiser-rich stream; with beta = psi it travels in the GOX hole's meridional plane and crosses the axis (closest approach r = 0), so it does not go to the wall. Fraction of the sheet width directly hit by GOX = overlap / (2w).
+Assumptions: straight jets and sheet edges, no spreading of the GOX jet, fan half-angle assumed, sheet flat. Not a mixing or combustion calculation; it is geometric overlap only.
+
+**19.7 Assumptions and validity.** Straight lines of action, momentum conserved at the crossing, no gas-dynamic deflection, equal elements. Hole exit ellipses assume flat face and straight drilling. Web minimum 1 mm and jet clearance 0.5 mm are ASSUMED. Fan spread is ASSUMED (CORRELATIONS.md 5). Sweeney l_s as in section 18.9 (extrapolated).
