@@ -157,3 +157,6 @@ Symbols: SMD Sauter mean diameter (m); t initial liquid sheet thickness (m); rho
 
 ## 5a. Fan half-angle balance (Dec 15 pick): no new correlation
 The fan half-angle sweep (10 to 45 deg) uses the same ASSUMED straight-ray spread as entry 5. No spread correlation was added or verified. The chosen 30 deg is a balance of coverage, wall clearance and GOX-on-sheet geometry (D_injector.md 18.11), not a measured spread.
+
+## 5b. Angled elements (Laser pt39u): no new correlation
+The angled-element analysis (D_injector.md section 20, ANGLED.md) is geometry and momentum balance only. It uses the same ASSUMED fan spread (entry 5), the Sweeney breakup length already in use (entry 6, t31u recompute, l_s = 29.6 mm, extrapolated) for s/l_s, and the orifice and GOX supply results unchanged from b40e1d7. No correlation covers a yawed or leaned like-doublet. The yaw is treated as the same impingement in a rotated frame.

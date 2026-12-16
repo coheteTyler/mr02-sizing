@@ -289,3 +289,58 @@ At the crossing the sheet spans y in [-w, w], w = |C - I| tan(phi), phi the ASSU
 Assumptions: straight jets and sheet edges, no spreading of the GOX jet, fan half-angle assumed, sheet flat. Not a mixing or combustion calculation; it is geometric overlap only.
 
 **19.7 Assumptions and validity.** Straight lines of action, momentum conserved at the crossing, no gas-dynamic deflection, equal elements. Hole exit ellipses assume flat face and straight drilling. Web minimum 1 mm and jet clearance 0.5 mm are ASSUMED. Fan spread is ASSUMED (CORRELATIONS.md 5). Sweeney l_s as in section 18.9 (extrapolated).
+
+## 20. Angled diesel doublets and GOX ports, general 3D element (Laser pt39u)
+Status: awaiting Laser's sign-off. All numbers PREDICTED. Code: `gen3d.py`, `gen3d_sweep.py`, `gen3d_refine.py`, `gen3d_pick.py`, `plot_angled.py`. Tests: `test_angled.py`. Tables: `ANGLED.md`.
+Goal: move both the diesel holes and the GOX hole out of the radial line to free face space, while each element's resultant stays anti-radial and meets the axis at Zf, the net exit stays axial, and there is no notable swirl. All b40e1d7 picks kept (1.25 in bore, 2 x 5/32 in GOX, 4 x 1/16 in diesel, 30 deg doublet half-angle, design Pc 5 bar, Zf 1.0 in, 30 deg fan, free-jet length to impingement Lmax = 4 d).
+
+**20.1 Geometry.** Frame of element 1: the impingement point I = (r_I, 0, z_I) defines azimuth 0; x radial outward at I, y tangential, z downstream from the face (z = 0).
+Diesel bisector, radial tilt th_d (positive inward) and tangential lean lam:
+b = (-sin th_d cos lam, sin lam, cos th_d cos lam), |b| = 1.
+Doublet plane yaw chi, a rotation of the two jets about b: n0 = unit(x - (x.b) b), t0 = b x n0, n = cos chi n0 + sin chi t0, f = b x n.
+n is the normal to the plane of the two jets, f lies in that plane perpendicular to b. The jets are e1 = cos(30) b + sin(30) n (inboard hole) and e2 = cos(30) b - sin(30) n. chi = 0, lam = 0 is the b40e1d7 radial doublet.
+Holes: H_k = I - L_k e_k on z = 0, so L_k = z_I / e_kz. z_I is set so the longer jet has free length Lmax d_d: z_I = Lmax d_d min(e_1z, e_2z).
+GOX: hole G = (rho cos psi, rho sin psi, 0), aimed at a point C = I + s_b b on the sheet centreline: d = unit(C - G). The GOX therefore hits the sheet on its centreline by construction (no off-centre shear, the hotspot driver found in section 19).
+Validity: straight jets, flat face, straight-drilled holes, momentum conserved at each crossing, no gas-dynamic deflection.
+
+**20.2 The doublet momentum is along b for any chi (Lemma 8).**
+Each diesel jet carries P_j = (m_f/4) u_d along e_k. Sum: P_j (e1 + e2) = 2 P_j cos(30) b, because the n components cancel. The merged sheet momentum is P_d = 2 (m_f/4) u_d cos 30 = 0.5324 N along b, unchanged from b40e1d7, for every chi and lam. The sheet's line of action runs from I along b (the momentum of the two jets meets at I).
+Consequence: chi moves the holes and turns the fan, but does not change the momentum balance. lam changes the direction of the momentum.
+Assumption: the sheet momentum equals the vector sum of the jet momenta (no loss at impingement). The n-components go into the fan spread, as in section 4.
+
+**20.3 Axis condition for an element (Theorem 5).**
+The diesel line of action passes through C (C is on the line I + t b). The GOX line passes through C by construction. So both lines of action pass through C, and the element resultant M = P_d b + P_ox d acts along the line C + t M. Its moment about the origin is L = C x M.
+The line meets the axis r = 0 iff there is t with C_x + t M_x = 0 and C_y + t M_y = 0. This holds iff the horizontal vectors C_h = (C_x, C_y) and M_h = (M_x, M_y) are parallel, i.e. L_z = C_x M_y - C_y M_x = 0, with t = -C_x / M_x > 0 iff M_h is antiparallel to C_h. Antiparallel means the resultant points from C straight toward the axis: anti-radial in the meridional plane through C. The axis point is
+z_axis = C_z + (|C_h| / |M_h|) M_z.
+The miss distance of the line from the axis is |L_z| / |M_h|, as in section 19.2.
+Design equations, unknowns (rho, psi) for given (r_I, th_d, lam, chi, s_b): L_z = 0 and z_axis = Zf, with the inward check C_h . M_h < 0. Solved with scipy fsolve, MINPACK hybrid method (`gen3d.solve_sb`). The GOX hole must lie radially outside both diesel holes and inside the bore (outboard branch; the equations also have an inboard branch, which is rejected).
+Check: at lam = chi = 0 and psi = 0 the solution is rho = 0.4880 in, s_b = 0.2260 in, the b40e1d7 row (tested).
+
+**20.4 Moving the GOX off the diesel line needs a diesel lean (Lemma 9).**
+If lam = 0 then b_y = 0 and C_y = I_y + s_b b_y = 0. L_z = C_x M_y = C_x P_ox d_y, with C_x > 0, so L_z = 0 forces d_y = 0, i.e. G_y = C_y = 0, so psi = 0 (psi = 180 deg is the inboard side of the axis, excluded).
+So with a centred GOX hit and an anti-radial resultant, the GOX hole can leave the diesel line only if the diesel bisector leans tangentially. With lam = 0 the diesel holes can still leave the line through chi (Lemma 8); the GOX stays on it.
+With lam != 0 the y-equation fixes psi as a function of (lam, s_b, ...): psi is not a free choice. The free parameters are r_I, th_d, lam, chi, s_b.
+
+**20.5 The lean makes the balance Pc dependent (Lemma 10).**
+L_z = P_d (C x b)_z + P_ox (C x d)_z. With C = I + s_b b, C x b = I x b, so (C x b)_z = I_x b_y - I_y b_x = r_I sin lam. At the design point L_z = 0, so P_ox,5 (C x d)_z = -P_d r_I sin lam. The hardware is fixed, so at another Pc only P_ox changes (diesel flow is set by its own dP, section 1; P_d unchanged):
+L_z(Pc) = P_d r_I sin lam (1 - P_ox(Pc) / P_ox(5 bar)).
+For lam = 0 the resultant meets the axis at every Pc. For lam != 0 the miss distance at Pc 4 is |L_z| / |M_h| with P_ox,4 / P_ox,5 = 2.4095 / 1.9854 = 1.2136. Check: r_I = 0.10 in, lam = 15 deg: L_z = 0.5324 x 0.10 x 0.2588 x (-0.2136) = -0.00294 N in. `off_design` gives -0.002944 N in.
+Swirl number of the two-element exit: S = sum L_z / (sum M_z R) = L_z / (M_z R). Reported at Pc 4.
+
+**20.6 Two elements, axial net exit.**
+Element 2 = element 1 rotated 180 deg about the axis, as in section 19.4. Rotation preserves L_z (element 2 meets the axis at the same Zf), and the horizontal momenta are opposite, so the net lateral momentum is zero at every Pc. At Pc 4 the two equal L_z add, which is the swirl in 20.5. Mirror placement is not used (it adds lateral momentum).
+
+**20.7 Fan, wall, coverage, fan-fan contact.**
+The sheet spreads in its own plane along +-f, with straight edges at the ASSUMED half-angle phi (CORRELATIONS.md 5): half-width w = l tan(phi), l the path length from I along I -> C -> axis point. With chi = 0, f is tangential at I (Lemma 4 of 18.11). With chi != 0, f gains a radial component, so the fan also spreads radially.
+Wall clearance = R - max over the path of the horizontal radius of both edges P +- w f. Coverage at Zf = 2 w(Zf) |f_h| / D, the horizontal span of the fan at the axis divided by the bore (same definition as 18.11, it reduces to it at chi = 0).
+Fan-fan contact: the fan of element 2 is the 180 deg image of element 1's fan. At any point of the path the two spread segments are images, so their distance is twice the horizontal distance of segment P +- w f from the axis. They touch where that reaches 0. Reported as the touch depth; at b40e1d7 it equals Zf.
+
+**20.8 GOX on the sheet, 3D.**
+The GOX jet is a cylinder of radius a = d_ox / 2 along d through C. On the transverse sheet line C + u f, the distance from the GOX axis is |u| sqrt(1 - (f.d)^2), so the GOX covers |u| <= a / sqrt(1 - (f.d)^2) on that line. The sheet covers |u| <= w_C = |C - I| tan(phi). GOX-on-sheet fraction = min(1, w_C sqrt(1 - (f.d)^2) / a). Sheet width hit = min(1, a / (w_C sqrt(1 - (f.d)^2))). Offset of the hit from the centreline = 0 by construction.
+Grazing angle between the GOX and the sheet plane = asin|d . n|. b40e1d7: 35.0 deg.
+Validity: chord on the transverse line through C only, round unspread GOX jet, flat sheet.
+
+**20.9 Webs and clearances.**
+All six holes (both elements) are checked pairwise with the exit-ellipse extents of section 19.5, plus each hole to the wall. GOX jet to diesel jet clearance is the 3D segment distance minus radii (section 19.5), for the element's own diesel jets and for element 2's jets.
+
+**20.10 Assumptions and validity.** As 19.7, plus: compound-angle holes drilled straight; the 1 mm web and 0.5 mm jet clearance floors are ASSUMED (section 18); the screening tolerances in `gen3d_pick.py` (grazing angle within 5 deg of b40e1d7, maximum hole tilt ladder) are design choices, not physics. The Sweeney breakup length l_s = 29.6 mm (section 18.9) is used only for s/l_s. The fan model is geometric and straight-ray; jet-plane yaw changes the fan direction but no correlation here says whether it changes the fan angle.
