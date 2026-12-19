@@ -1,0 +1,85 @@
+name: MR-02_A_Pc5bar
+injector_type: mr02_doublet_gox
+operating_point:
+  name: MR-02_Pc5bar
+  pc_pa: 500000.0
+  mdot_fuel_kg_s: 0.078
+  mdot_ox_kg_s: 0.022
+  fuel:
+    name: Diesel_No2
+    phase: liquid
+    rho: 846.9
+    mu: 0.0023713199999999997
+    sigma: 0.0279
+    gamma: null
+    R: null
+    cp: null
+    mol_weight: null
+    Pr: 0.71
+    T_ref: 293.15
+    source: MR-02 DIESEL_PROPERTIES.md / options.py / breakup.py
+  ox:
+    name: GOX
+    phase: gas
+    rho: 6.28650376597987
+    mu: 2.08e-05
+    sigma: null
+    gamma: 1.395
+    R: 259.84
+    cp: 917.6627848101265
+    mol_weight: 31.9988
+    Pr: 0.71
+    T_ref: 306.094
+    source: MR-02 orifice.py / Tenkara GG_hardware_definition.yaml / NIST O2 mu
+  chamber_id_m: 0.03175
+  T_fuel_k: 293.15
+  T_ox_k: 306.094
+fuel_orifice:
+  name: diesel_doublet
+  drill_label: 1/16 in
+  diameter_m: 0.0015875
+  count: 4
+  l_over_d: 4.0
+  cd_assumed: 0.738
+  tilt_deg: 0.0
+ox_orifice:
+  name: gox_jet
+  drill_label: 5/32 in
+  diameter_m: 0.00396875
+  count: 2
+  l_over_d: 4.0
+  cd_assumed: 0.738
+  tilt_deg: 0.0
+extra:
+  angled_row_key: A yaw only (recommended)
+  angled_row:
+    r_i: 0.155
+    td: -13
+    lam: 0
+    chi: 40
+    lmax: 4.0
+    psi: 0.0
+    s_b: 0.24
+    rho: 0.4368809003735605
+    web_min: 0.09755030045990623
+    gap: 0.049021268997606504
+    H1:
+    - 0.012995321373753782
+    - -0.08034845121081739
+    - 0.0
+    H2:
+    - 0.19133422952930812
+    - 0.06546029194975247
+    - 0.0
+    G:
+    - 0.4368809003735605
+    - 0.0
+    - 0.0
+    C:
+    - 0.2089882530425276
+    - 0.0
+    - 0.4232658096019981
+    I:
+    - 0.155
+    - 0.0
+    - 0.18941699405354162

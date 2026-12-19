@@ -1,0 +1,156 @@
+{
+  "openfoam": {
+    "flavor": "esi",
+    "version": "v1912"
+  },
+  "validation1": [
+    {
+      "l_over_d": 1.0,
+      "Re_d": 6595.3953211575645,
+      "cells": 4440,
+      "iterations": 1200,
+      "converged": true,
+      "mass_error_pct": 0.014946268123339998,
+      "dP_bar": 1.2077591162793342,
+      "Cd_cfd": 0.6878279880236494,
+      "Cd_lichtarowicz": 0.7445948415301393,
+      "Cd_sp8089": 0.75,
+      "diff_vs_lichtarowicz_pct": -7.623858015163557,
+      "diff_vs_sp8089_pct": -8.289601596846746,
+      "u_vena_max_m_s": 18.432404,
+      "x_vena_over_d": 0.37876439870866146,
+      "u_bulk_m_s": 11.63282324361649
+    },
+    {
+      "l_over_d": 2.0,
+      "Re_d": 6595.3953211575645,
+      "cells": 4824,
+      "iterations": 1200,
+      "converged": true,
+      "mass_error_pct": 0.005609601623675816,
+      "dP_bar": 1.063767266305696,
+      "Cd_cfd": 0.7329717681471583,
+      "Cd_lichtarowicz": 0.7994286749017799,
+      "Cd_sp8089": 0.81,
+      "diff_vs_lichtarowicz_pct": -8.313050162078158,
+      "diff_vs_sp8089_pct": -9.509658253437259,
+      "u_vena_max_m_s": 18.438496,
+      "x_vena_over_d": 0.34949870472440947,
+      "u_bulk_m_s": 11.63282324361649
+    },
+    {
+      "l_over_d": 4.0,
+      "Re_d": 6595.3953211575645,
+      "cells": 5592,
+      "iterations": 1200,
+      "converged": true,
+      "mass_error_pct": 0.02479579095537139,
+      "dP_bar": 1.030812487443086,
+      "Cd_cfd": 0.7448224512868195,
+      "Cd_lichtarowicz": 0.7748018966484335,
+      "Cd_sp8089": 0.82,
+      "diff_vs_lichtarowicz_pct": -3.869304591444126,
+      "diff_vs_sp8089_pct": -9.167993745509817,
+      "u_vena_max_m_s": 18.453101,
+      "x_vena_over_d": 0.383706142456693,
+      "u_bulk_m_s": 11.63282324361649
+    },
+    {
+      "l_over_d": 6.0,
+      "Re_d": 6595.3953211575645,
+      "cells": 6360,
+      "iterations": 1200,
+      "converged": true,
+      "mass_error_pct": 0.01614293206379393,
+      "dP_bar": 1.0534704284533136,
+      "Cd_cfd": 0.7367053926497291,
+      "Cd_lichtarowicz": 0.7509924817668759,
+      "Cd_sp8089": 0.81,
+      "diff_vs_lichtarowicz_pct": -1.9024277158585245,
+      "diff_vs_sp8089_pct": -9.048716956823572,
+      "u_vena_max_m_s": 18.45503,
+      "x_vena_over_d": 0.37839230617322833,
+      "u_bulk_m_s": 11.63282324361649
+    }
+  ],
+  "mr02_diesel_1_16_Ld4": {
+    "l_over_d": 4.0,
+    "Re_d": 6595.3953211575645,
+    "cells": 5592,
+    "iterations": 1200,
+    "converged": true,
+    "mass_error_pct": 0.02479579095537139,
+    "dP_bar": 1.030812487443086,
+    "Cd_cfd": 0.7448224512868195,
+    "Cd_lichtarowicz": 0.7748018966484335,
+    "Cd_sp8089": 0.82,
+    "diff_vs_lichtarowicz_pct": -3.869304591444126,
+    "diff_vs_sp8089_pct": -9.167993745509817,
+    "u_vena_max_m_s": 18.453101,
+    "x_vena_over_d": 0.383706142456693,
+    "u_bulk_m_s": 11.63282324361649
+  },
+  "mr02_gox_5_32_Ld4": {
+    "time": "4500",
+    "p0_run_bar": 6.174778000000001,
+    "pc_bar": 5.0,
+    "mdot_cfd_kg_s": 0.011515923234720001,
+    "mass_error_pct": 0.796770358599546,
+    "Cd_cfd": 0.7727226522099732,
+    "p_min_bar": 4.2833479,
+    "p_max_bar": 6.1747084999999995,
+    "T_min_k": 282.66846,
+    "T_max_k": 314.58026,
+    "mach_max_orifice": 0.6575098825028208,
+    "mach_exit_centerline": 0.5493931859912623,
+    "u_exit_centerline_m_s": 178.52532,
+    "required_P0_bar_for_target_mdot": 6.070213212347724,
+    "required_dP_bar_for_target_mdot": 1.0702132123477244,
+    "cells": 5592,
+    "iterations": 13500,
+    "converged": true
+  },
+  "splash_plate_tier1": {
+    "time": "1200",
+    "mass_error_pct": 3.6006370272009446e-06,
+    "q_dyn_bar": 0.5730234506856354,
+    "p_stag_bar": 0.741213307971,
+    "Cp_stag": 1.2935130439847125,
+    "ur_outlet_max_m_s": 4.2022605,
+    "cells": 2816,
+    "iterations": 1200,
+    "converged": true
+  },
+  "platelet_tier1": {
+    "time": "1200",
+    "mdot_cfd_kg_s": 0.015000025004291699,
+    "mass_error_pct": 0.00016595287676917638,
+    "dP_bar": 0.7987355973978761,
+    "Cd_overall": 0.6716734317116225,
+    "port_flow_pct": [
+      29.367951820909067,
+      34.31011518171812,
+      36.32193299737281
+    ],
+    "port_mdot_g_s": [
+      4.405200116384699,
+      5.146525856258999,
+      5.448299031647999
+    ],
+    "maldistribution_pct": 20.861943529391247,
+    "cells": 4848,
+    "iterations": 1200,
+    "converged": true
+  },
+  "tier2_vof_scaffold_mesh": {
+    "ok": true,
+    "cells": 12000,
+    "max_non_orthogonality": 0.0,
+    "max_skewness": 2.69408e-14,
+    "max_aspect_ratio": 1.0
+  },
+  "plots": [
+    "/workspace/mr02/work/sizing/cfd/plots/validation1_and_mr02_tier1.png",
+    "/workspace/mr02/work/sizing/cfd/plots/splash_and_platelet_tier1.png"
+  ]
+}
