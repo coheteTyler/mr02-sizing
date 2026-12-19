@@ -59,3 +59,64 @@ CFD reproduces the non-monotonic reattachment peak near L/d = 4 and wall-frictio
 ## 4. Running Locally or on WSL computadora
 - Run all Milestone 1 cases + plots on this box: PYTHONPATH=/workspace/mr02/work/sizing python3 /workspace/mr02/work/sizing/cfd/run_milestone1.py
 - Run any generated case on WSL computadora: cd runs/<case_name> && ./Allclean && ./Allrun
+
+
+---
+
+## 5. Milestone 2 Governing Equations: Multiphase VOF (interFoam & compressibleInterFoam)
+
+### 5.1 Algebraic Volume-of-Fluid (VOF) Formulation
+Assumptions: Two immiscible isothermal Newtonian fluids (liquid No. 2 diesel: rho_l = 846.9 kg/m^3, nu_l = 2.8e-6 m^2/s, sigma = 0.0279 N/m; ambient 5-bar GOX: rho_g = 6.286 kg/m^3, nu_g = 3.31e-6 m^2/s), zero gravity (g = 0, Froude number Fr = u^2/(g*d) > 1.5e4), no phase change or reaction (cold-flow atomization / sheet-formation stage).
+- Phase fraction alpha in [0, 1] (alpha = 1 diesel, alpha = 0 gas):
+  d(alpha)/dt + div(alpha * u) + div(u_r * alpha * (1 - alpha)) = 0
+  where u_r = min(c_alpha * |u|, max|u|) * (grad(alpha)/|grad(alpha)|) is the MULES artificial interface compression velocity (c_alpha = 1, vanLeer divergence, 2 alpha sub-cycles).
+- Mixture density and viscosity:
+  rho = alpha * rho_l + (1 - alpha) * rho_g,   mu = alpha * mu_l + (1 - alpha) * mu_g
+- Momentum with Continuum Surface Force (CSF, Brackbill et al. 1992):
+  d(rho u)/dt + div(rho u u) = -grad(p_rgh) + div(mu * (grad(u) + grad(u)^T)) + sigma * kappa * grad(alpha)
+  where curvature kappa = -div(grad(alpha) / |grad(alpha)|).
+- Solver: interFoam (PIMPLE, nCorrectors = 3, adaptive time step maxCo = 0.5, maxAlphaCo = 0.5), parallelized across 8 cores via hierarchical (2 x 2 x 2) decomposePar + mpirun.
+
+### 5.2 Momentum Flux Ratio Matching & Compressibility / Grid-Resolution Caveats
+- **Exact momentum flux ratio J:** Setting gas density in interFoam to the 5-bar GOX density (rho_g = 6.286 kg/m^3) with v_g = 180.5 m/s and v_l = 15.76 m/s matches J = (rho_g * v_g^2) / (rho_l * v_l^2) = 0.973 identically.
+- **Incompressible-gas M = 0.55 approximation:** At M = 0.55, stagnation-to-static density ratio is (1 + 0.5*(gamma-1)*M^2)^(1/(gamma-1)) = 1.160 (16% peak compressibility at stagnation on the liquid sheet). Treating GOX as constant-density rho_g = 6.286 kg/m^3 captures bulk jet momentum J exactly but omits local stagnation compression and acoustic waves. A portable compressible_toggle=True option in geometries/mr02_vof.py generates compressibleInterFoam case decks for finer compressible runs on WSL computadora.
+- **Sub-cell sheet-thickness grid caveat (3D Tier 2):** On the 0.40 mm uniform 3D grid (148.5k–159.3k cells), the undisturbed diesel sheet thickness at s_b ~ 6 mm is ~0.15–0.25 mm (~0.5 cells thick). Numerical VOF diffusion smears alpha across ~2 cells, making absolute GOX bypass percentages and center punch-through depth grid-sensitive. Relative panel rankings driven by resolved 3D jet momentum vectors (oblique cross-sheet sweep vs normal impingement) are physically robust; finer AMR / compressibleInterFoam runs on computadora are required to lock absolute bypass numbers.
+
+---
+
+## 6. Milestone 2 Results (PREDICTED, OpenFOAM ESI v1912)
+
+### 6.1 Validation 2 — Like-Doublet VOF Sheet Benchmark (Sweeney 2016 / Ryan 1995 / Taylor 1960)
+Quarter-domain symmetric 60-deg included-angle (theta = 30 deg) diesel like-doublet (d = 1/16 in = 1.588 mm, u = 15.76 m/s, Re_d = 8935, We_d = 11,950, z_imp = 5.20 mm) in 5-bar quiescent gas.
+- Mesh: 119,808 hex cells (0.0 deg non-orthogonality, max skewness 6.1e-14), 8 cores, endTime = 3.0 ms (750 steps), maxCo = 0.553, maxAlphaCo = 0.525, wall time = 70.5 s. Time-averaged over [2.0, 2.5, 3.0] ms.
+- Result: Real sheet is leaf-shaped (oval with surface-tension rims), NOT a 30-deg straight-ray wedge. At MR-02 GOX hit stations (s = 5.74–6.35 mm), measured half-angle is **phi_CFD = 38.3 deg** (alpha >= 0.5) and **38.8 deg** (90% axial mass flux) — ~8 deg wider than our assumed 30 deg fan — then contracts via surface-tension rims to 30.6 deg at s = 10 mm and 26.2 deg at s = 12 mm. Taylor (1960) / Hasson & Peck (1964) inviscid theory predicts 77.6% of mass within +/-30 deg and 90% within +/-48.3 deg; finite-We rims pull the 90% flux boundary inward to 38.3 deg (mean over s = 4–10 mm).
+
+### 6.2 MR-02 Tier 2 — Single-Element Doublet + Aimed GOX 3D VOF (Panels a, c, e)
+All three panels run on uniform 0.40 mm Cartesian hex grids with exact angled_rows.json inlets (H1, H2, G, I, C), 8 cores, endTime = 1.8 ms, time-averaged over [1.2, 1.5, 1.8] ms, Pc = 5 bar, J = 0.973.
+
+| Panel | Cells | Max Co | Wall [s] | Geometric 30-deg bypass | VOF GOX bypass (alpha<0.05) | Spray deflection | Sheet normal shift | Diesel wall clear (R=15.88 mm) | GOX wall clear |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| a (b40e1d7) | 148,500 | 0.526 | 345 | 0.0% | 51.8% | 31.6 deg | -2.17 mm | 3.54 mm | 3.53 mm |
+| c (yaw 40 deg) | 148,500 | 0.513 | 346 | 3.0% | 30.9% | 49.2 deg | -1.51 mm | 1.18 mm | 4.32 mm |
+| e (L/d 5, 20 deg lean) | 159,300 | 0.521 | 455 | 0.3% | 24.0% | 46.8 deg | -1.99 mm | 0.30 mm (borderline) | 5.04 mm |
+
+Key physical finding vs geometric 30-deg prior-art table:
+- **Panel a** suffers dead-center sheet punch-through from normal-symmetric 180.5 m/s GOX impingement, splitting the thin sheet into two side wings and yielding the highest VOF GOX bypass (51.8%), while maintaining the largest wall clearance (3.54 mm).
+- **Panel c** and **Panel e** sweep the GOX jet obliquely across the yawed sheet width, cutting VOF GOX bypass sharply (30.9% for c, 24.0% for e). However, **Panel e**'s 20-deg lean + oblique shear pushes the outer diesel wing to r = 15.58 mm (0.30 mm wall clearance — borderline fuel-on-wall impingement).
+- **Panel c** is the best 3D VOF compromise among the three: nearly halves VOF bypass vs panel a while keeping both diesel (1.18 mm) and GOX (4.32 mm) off the chamber wall.
+- Plot: plots/mr02_tier2_vof_sheets.png
+
+### 6.3 Splash-Plate Tier 2 — Axisymmetric VOF Liquid Film & Rim Detachment
+Axisymmetric 5-deg wedge interFoam run: 1/16 in (1.588 mm) diesel jet at 15.76 m/s (Re_d = 8935, We_d = 11,950), H/d = 2 (3.175 mm), D/d = 8 (R_p = 6.35 mm) in 5-bar gas.
+- Mesh: 10,656 cells (0.0 deg non-orthogonality, max skewness 0.331, ~0.015 mm axial cells at plate face), 4 cores, endTime = 2.5 ms (2,101 steps), maxCo = 0.544, maxAlphaCo = 0.514, wall time = 48.2 s.
+
+| Radius r [mm] | h_CFD [mm] | h_inviscid d^2/(8r) [mm] | h_Watson (1964) [mm] | Diff vs Watson | u_r CFD [m/s] | u_r Watson [m/s] |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2.04 | 0.160 | 0.155 | 0.165 | -3.0% | 14.10 | 14.74 |
+| 3.00 | 0.118 | 0.105 | 0.118 | 0.0% | 12.75 | 14.03 |
+| 3.99 | 0.094 | 0.079 | 0.094 | 0.0% | 11.65 | 13.26 |
+| 5.01 | 0.081 | 0.063 | 0.080 | +1.3% | 10.53 | 12.45 |
+| 5.97 | 0.074 | 0.053 | 0.071 | +4.2% | 9.59 | 11.71 |
+
+- Rim detachment past R_p = 6.35 mm: detachment angle = -0.03 deg (clean horizontal tangent detachment, zero Coanda wrap-around), mean free-sheet radial speed u_r = 10.96 m/s (u_x = 0.01 m/s).
+- Plot: plots/splash_plate_tier2_vof.png

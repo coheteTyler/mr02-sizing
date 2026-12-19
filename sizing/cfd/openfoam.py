@@ -88,7 +88,13 @@ def foam_header(foam_class: str, obj: str, location: str | None = None) -> str:
     )
 
 
-def write_case_files(case_dir: Path, files: dict[str, str], solver: str = "simpleFoam") -> Path:
+def write_case_files(
+    case_dir: Path,
+    files: dict[str, str],
+    solver: str = "simpleFoam",
+    use_topo_set: bool = False,
+    n_procs: int = 1,
+) -> Path:
     """Write dictionary files under case_dir plus portable Allrun and Allclean scripts."""
     case_dir = Path(case_dir)
     if case_dir.exists():
@@ -112,8 +118,13 @@ def write_case_files(case_dir: Path, files: dict[str, str], solver: str = "simpl
         "    done\n"
         "fi\n"
         "blockMesh > log.blockMesh 2>&1\n"
-        "checkMesh > log.checkMesh 2>&1\n"
-        f"{solver} -noFunctionObjects > log.{solver} 2>&1\n"
+        + ("topoSet > log.topoSet 2>&1\ncreatePatch -overwrite > log.createPatch 2>&1\n" if use_topo_set else "")
+        + "checkMesh > log.checkMesh 2>&1\n"
+        + (
+            f"decomposePar > log.decomposePar 2>&1\nmpirun -np {n_procs} {solver} -parallel -noFunctionObjects > log.{solver} 2>&1\nreconstructPar > log.reconstructPar 2>&1\n"
+            if n_procs > 1
+            else f"{solver} -noFunctionObjects > log.{solver} 2>&1\n"
+        )
     )
     allclean = (
         "#!/bin/bash\n"
@@ -233,13 +244,20 @@ def read_cell_centers(case_dir: Path) -> np.ndarray:
 
     f_txt = (poly / "faces").read_text()
     fm = re.search(r"\n(\d+)\s*\n\((.*?)\n\)", f_txt, re.S)
-    face_lines = [ln.strip() for ln in fm.group(2).splitlines() if "(" in ln]
-    n_faces = len(face_lines)
-    face_centers = np.zeros((n_faces, 3))
-    for i, ln in enumerate(face_lines):
-        idx_str = ln[ln.find("(") + 1 : ln.find(")")]
-        idx = np.fromstring(idx_str, dtype=int, sep=" ")
-        face_centers[i] = pts[idx].mean(axis=0)
+    n_faces = int(fm.group(1))
+    body = fm.group(2)
+    # Fast vectorized path for pure-quad hex meshes (all faces start with 4(...))
+    raw_nums = np.fromstring(body.replace("(", " ").replace(")", " "), dtype=int, sep=" ")
+    if raw_nums.size == n_faces * 5 and np.all(raw_nums[::5] == 4):
+        quads = raw_nums.reshape(n_faces, 5)[:, 1:]
+        face_centers = pts[quads].mean(axis=1)
+    else:
+        face_lines = [ln.strip() for ln in body.splitlines() if "(" in ln]
+        face_centers = np.zeros((len(face_lines), 3))
+        for i, ln in enumerate(face_lines):
+            idx_str = ln[ln.find("(") + 1 : ln.find(")")]
+            idx = np.fromstring(idx_str, dtype=int, sep=" ")
+            face_centers[i] = pts[idx].mean(axis=0)
 
     owner = read_owner(case_dir)
     n_txt = (poly / "neighbour").read_text()
@@ -350,4 +368,123 @@ def run_case(
         "final_residuals": final_res,
         "iterations": max((len(v) for v in residuals.values()), default=0),
         "converged": converged,
+    }
+
+
+def list_time_dirs(case_dir: Path, include_zero: bool = False) -> list[tuple[float, Path]]:
+    """Return sorted list of (time_float, Path) numeric time directories in case_dir."""
+    cands: list[tuple[float, Path]] = []
+    for p in Path(case_dir).iterdir():
+        if p.is_dir() and re.match(r"^[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?$", p.name):
+            val = float(p.name)
+            if include_zero or val > 0:
+                cands.append((val, p))
+    cands.sort(key=lambda t: t[0])
+    return cands
+
+
+def read_patch_area(case_dir: Path, patch_name: str) -> float:
+    """Compute exact geometric surface area of a boundary patch from polyMesh."""
+    poly = Path(case_dir) / "constant/polyMesh"
+    binfo = read_boundary_info(case_dir)
+    if patch_name not in binfo:
+        return 0.0
+    n_f, s_f = binfo[patch_name]
+    if n_f == 0:
+        return 0.0
+    pt_txt = (poly / "points").read_text()
+    pm = re.search(r"\n(\d+)\s*\n\((.*?)\n\)", pt_txt, re.S)
+    n_pts = int(pm.group(1))
+    pts = np.fromstring(pm.group(2).replace("(", " ").replace(")", " "), sep=" ").reshape(n_pts, 3)
+
+    f_txt = (poly / "faces").read_text()
+    fm = re.search(r"\n(\d+)\s*\n\((.*?)\n\)", f_txt, re.S)
+    face_lines = [ln.strip() for ln in fm.group(2).splitlines() if "(" in ln]
+    area = 0.0
+    for ln in face_lines[s_f : s_f + n_f]:
+        idx = np.fromstring(ln[ln.find("(") + 1 : ln.find(")")], dtype=int, sep=" ")
+        p0 = pts[idx[0]]
+        for k in range(1, len(idx) - 1):
+            area += 0.5 * float(np.linalg.norm(np.cross(pts[idx[k]] - p0, pts[idx[k + 1]] - p0)))
+    return area
+
+
+def parse_vof_log(log_text: str) -> dict[str, Any]:
+    """Parse interFoam/compressibleInterFoam log for Co, alphaCo, end time, steps, and wall time."""
+    co_max_list = [float(m) for m in re.findall(r"Courant Number mean: [0-9.eE+-]+ max: ([0-9.eE+-]+)", log_text)]
+    aco_max_list = [float(m) for m in re.findall(r"Interface Courant Number mean: [0-9.eE+-]+ max: ([0-9.eE+-]+)", log_text)]
+    times = [float(m) for m in re.findall(r"^Time = ([0-9.eE+-]+)", log_text, re.M)]
+    exec_times = [float(m) for m in re.findall(r"ExecutionTime = ([0-9.eE+-]+) s", log_text)]
+    clock_times = [float(m) for m in re.findall(r"ClockTime = ([0-9.eE+-]+) s", log_text)]
+    return {
+        "n_steps": len(times),
+        "end_time_s": times[-1] if times else 0.0,
+        "max_co": max(co_max_list) if co_max_list else 0.0,
+        "mean_max_co": float(np.mean(co_max_list)) if co_max_list else 0.0,
+        "max_alpha_co": max(aco_max_list) if aco_max_list else 0.0,
+        "execution_time_s": exec_times[-1] if exec_times else 0.0,
+        "clock_time_s": clock_times[-1] if clock_times else 0.0,
+        "completed": "End" in log_text[-400:],
+    }
+
+
+def run_parallel_vof_case(
+    case_dir: Path,
+    solver: str = "interFoam",
+    n_procs: int = 8,
+    use_topo_set: bool = False,
+    of_env: OpenFOAMEnv | None = None,
+    timeout_s: int = 600,
+) -> dict[str, Any]:
+    """Execute blockMesh -> (topoSet+createPatch) -> checkMesh -> (decomposePar -> mpirun -> reconstructPar)."""
+    import time as _time
+
+    of_env = of_env or detect_openfoam()
+    t0 = _time.monotonic()
+
+    rc_bm, log_bm = run_foam_cmd(case_dir, ["blockMesh"], "log.blockMesh", of_env, timeout_s=120)
+    if rc_bm != 0:
+        raise RuntimeError(f"blockMesh failed in {case_dir}:\n{log_bm[-1500:]}")
+
+    if use_topo_set:
+        rc_ts, log_ts = run_foam_cmd(case_dir, ["topoSet"], "log.topoSet", of_env, timeout_s=120)
+        if rc_ts != 0:
+            raise RuntimeError(f"topoSet failed in {case_dir}:\n{log_ts[-1500:]}")
+        rc_cp, log_cp = run_foam_cmd(case_dir, ["createPatch", "-overwrite"], "log.createPatch", of_env, timeout_s=120)
+        if rc_cp != 0:
+            raise RuntimeError(f"createPatch failed in {case_dir}:\n{log_cp[-1500:]}")
+
+    rc_cm, log_cm = run_foam_cmd(case_dir, ["checkMesh"], "log.checkMesh", of_env, timeout_s=120)
+    mesh_info = parse_check_mesh(log_cm)
+    if rc_cm != 0 or not mesh_info["ok"]:
+        raise RuntimeError(f"checkMesh failed in {case_dir}: {mesh_info}\n{log_cm[-1500:]}")
+
+    if n_procs > 1:
+        rc_dp, log_dp = run_foam_cmd(case_dir, ["decomposePar", "-force"], "log.decomposePar", of_env, timeout_s=120)
+        if rc_dp != 0:
+            raise RuntimeError(f"decomposePar failed in {case_dir}:\n{log_dp[-1500:]}")
+        cmd = ["mpirun", "-np", str(n_procs)] + of_env.solver_cmd(solver) + ["-parallel"]
+        rc_s, log_s = run_foam_cmd(case_dir, cmd, f"log.{solver}", of_env, timeout_s=timeout_s)
+        if rc_s != 0:
+            raise RuntimeError(f"parallel {solver} failed in {case_dir}:\n{log_s[-1500:]}")
+        rc_rp, log_rp = run_foam_cmd(case_dir, ["reconstructPar"], "log.reconstructPar", of_env, timeout_s=180)
+        if rc_rp != 0:
+            raise RuntimeError(f"reconstructPar failed in {case_dir}:\n{log_rp[-1500:]}")
+    else:
+        cmd = of_env.solver_cmd(solver)
+        rc_s, log_s = run_foam_cmd(case_dir, cmd, f"log.{solver}", of_env, timeout_s=timeout_s)
+        if rc_s != 0:
+            raise RuntimeError(f"{solver} failed in {case_dir}:\n{log_s[-1500:]}")
+
+    wall_s = _time.monotonic() - t0
+    vof_stats = parse_vof_log(log_s)
+    vof_stats["wall_time_s"] = wall_s
+
+    return {
+        "case_dir": str(case_dir),
+        "solver": solver,
+        "n_procs": n_procs,
+        "mesh": mesh_info,
+        "vof": vof_stats,
+        "completed": vof_stats["completed"],
     }

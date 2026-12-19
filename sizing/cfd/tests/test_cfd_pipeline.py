@@ -109,3 +109,97 @@ def test_milestone1_validation_and_tier1_results():
     assert len(pl["port_flow_pct"]) == 3
     assert sum(pl["port_flow_pct"]) == pytest.approx(100.0, abs=0.05)
     assert pl["port_flow_pct"][2] > pl["port_flow_pct"][0]
+
+
+M2_SUMMARY_PATH = Path("/workspace/mr02/work/sizing/cfd/results/milestone2_summary.json")
+
+
+@pytest.mark.parametrize("panel_id", ["a", "c", "e"])
+def test_angled_rows_ingestion_and_panel_frame(panel_id):
+    from cfd.geometries.mr02_vof import load_angled_panel
+
+    g = load_angled_panel(panel_id)
+    assert g["panel_id"] == panel_id
+    assert g["theta_half_deg"] == pytest.approx(30.0, abs=0.2)
+    assert 25.0 < g["graze_deg"] < 40.0
+    assert 5.0e-3 < g["s_b_m"] < 7.0e-3
+    # Orthonormal sheet basis (b, f, n)
+    assert abs(float(g["b"] @ g["n"])) < 1e-6
+    assert abs(float(g["b"] @ g["f"])) < 1e-6
+    assert abs(float(g["f"] @ g["n"])) < 1e-6
+
+
+@pytest.mark.parametrize(
+    "mode",
+    ["val2_doublet", "mr02_panel_c_incomp", "mr02_panel_a_comp", "splash_plate_vof"],
+)
+def test_vof_case_generators_mesh_valid(tmp_path, mode):
+    from cfd.geometries.mr02_vof import build_doublet_validation_vof_case, build_mr02_tier2_vof_case
+    from cfd.geometries.splash_plate import build_splash_plate_vof_case
+    from cfd.schema import IN_TO_M
+
+    of_env = detect_openfoam()
+    case_dir = tmp_path / mode
+    use_topo = False
+
+    if mode == "val2_doublet":
+        build_doublet_validation_vof_case(case_dir, nx=12, ny=16, nz=20, n_procs=1)
+        use_topo = True
+    elif mode == "mr02_panel_c_incomp":
+        meta = build_mr02_tier2_vof_case(case_dir, panel_id="c", dx_target_m=1.2e-3, n_procs=1)
+        assert meta["solver"] == "interFoam"
+        assert 0.90 < meta["momentum_flux_ratio_J"] < 1.05
+        use_topo = True
+    elif mode == "mr02_panel_a_comp":
+        meta = build_mr02_tier2_vof_case(
+            case_dir, panel_id="a", dx_target_m=1.2e-3, n_procs=1, compressible_toggle=True
+        )
+        assert meta["solver"] == "compressibleInterFoam"
+        assert (case_dir / "constant/thermophysicalProperties.diesel").exists()
+        assert (case_dir / "0/T").exists()
+        use_topo = True
+    elif mode == "splash_plate_vof":
+        build_splash_plate_vof_case(case_dir, jet_diameter_m=(1.0 / 16.0) * IN_TO_M, n_procs=1)
+
+    assert (case_dir / "Allrun").exists()
+    rc_bm, _ = run_foam_cmd(case_dir, ["blockMesh"], "log.blockMesh", of_env)
+    assert rc_bm == 0
+    if use_topo:
+        rc_ts, _ = run_foam_cmd(case_dir, ["topoSet"], "log.topoSet", of_env)
+        assert rc_ts == 0
+        rc_cp, _ = run_foam_cmd(case_dir, ["createPatch", "-overwrite"], "log.createPatch", of_env)
+        assert rc_cp == 0
+    rc_cm, log_cm = run_foam_cmd(case_dir, ["checkMesh"], "log.checkMesh", of_env)
+    info = parse_check_mesh(log_cm)
+    assert rc_cm == 0
+    assert info["ok"] is True
+    assert info["cells"] > 1000
+
+
+def test_milestone2_vof_results_and_plots():
+    assert M2_SUMMARY_PATH.exists(), "Run python3 -m cfd.postprocess_m2 first"
+    data = json.loads(M2_SUMMARY_PATH.read_text())
+
+    v2 = data["validation2_doublet_vof"]
+    assert v2["vof"]["completed"] is True
+    assert v2["vof"]["max_co"] < 1.0
+    assert 30.0 < v2["phi_at_gox_station_alpha05_deg"] < 48.0
+
+    panels = data["mr02_tier2_panels"]
+    for pid in ("a", "c", "e"):
+        p = panels[pid]
+        assert p["mesh"]["ok"] is True
+        assert p["vof"]["completed"] is True
+        assert p["vof"]["max_co"] < 1.0
+        assert 0.0 <= p["gox_bypass_vof_a005_pct"] <= 100.0
+    # Oblique sweep reduces bypass vs normal-symmetric panel a
+    assert panels["e"]["gox_bypass_vof_a005_pct"] < panels["c"]["gox_bypass_vof_a005_pct"] < panels["a"]["gox_bypass_vof_a005_pct"]
+
+    sp = data["splash_plate_tier2_vof"]
+    assert sp["vof"]["completed"] is True
+    assert abs(sp["rim_detachment_angle_deg"]) < 5.0
+    for row in sp["film_profile"]:
+        assert abs(row["diff_vs_watson_pct"]) < 5.0
+
+    assert Path("/workspace/mr02/work/sizing/cfd/plots/mr02_tier2_vof_sheets.png").exists()
+    assert Path("/workspace/mr02/work/sizing/cfd/plots/splash_plate_tier2_vof.png").exists()

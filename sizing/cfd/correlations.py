@@ -104,3 +104,66 @@ def solve_gas_p0(mdot: float, cd: float, area: float, pb: float, t0: float, gamm
     me = math.sqrt(max(2.0 / (gamma - 1.0) * (r ** (-(gamma - 1.0) / gamma) - 1.0), 0.0))
     ue = me * math.sqrt(gamma * R * te)
     return {"P0_pa": p0, "dP_pa": p0 - pb, "M_ideal": me, "u_ideal": ue, "Te_k": te, "Pe_pa": pe}
+
+
+def taylor_hasson_sheet_mass_fraction(phi_deg: float, half_angle_deg: float) -> float:
+    """Inviscid impinging-jet sheet mass fraction within +/- phi_deg of bisector.
+
+    From Taylor (1960) / Hasson & Peck (1964) thickness distribution:
+        h(psi) * r / d^2 = (sin(theta)^3) / (4 * (1 - cos(psi) * cos(theta))^2)
+    where theta is the impingement half-angle (30 deg for MR-02 60-deg doublet)
+    and psi is azimuth in the sheet plane from the bisector.
+    Integrates h(psi) from -phi to +phi normalized by integral over [-pi, pi].
+    """
+    import numpy as np
+
+    th = math.radians(half_angle_deg)
+    phi = math.radians(phi_deg)
+    psi_all = np.linspace(-math.pi, math.pi, 4001)
+    h_all = (math.sin(th) ** 3) / (4.0 * (1.0 - np.cos(psi_all) * math.cos(th)) ** 2)
+    total = float(np.trapezoid(h_all, psi_all))
+    psi_sub = np.linspace(-phi, phi, 2001)
+    h_sub = (math.sin(th) ** 3) / (4.0 * (1.0 - np.cos(psi_sub) * math.cos(th)) ** 2)
+    sub = float(np.trapezoid(h_sub, psi_sub))
+    return sub / total
+
+
+def taylor_hasson_half_angle_for_fraction(mass_frac: float, half_angle_deg: float) -> float:
+    """Solve sheet half-angle phi [deg] enclosing mass_frac of inviscid sheet mass."""
+    return float(
+        brentq(
+            lambda p: taylor_hasson_sheet_mass_fraction(p, half_angle_deg) - mass_frac,
+            0.1,
+            179.9,
+        )
+    )
+
+
+def watson_radial_film(
+    r_m: float,
+    d_jet_m: float,
+    u_jet_m_s: float,
+    nu_m2_s: float,
+) -> dict[str, float]:
+    """Watson (1964) / Taylor radial liquid film thickness & velocity on a flat splash plate.
+
+    - Inviscid continuity: h_inv(r) = d^2 / (8 * r), u_inv = u_jet.
+    - Laminar boundary-layer transition radius (Watson 1964, J. Fluid Mech. 20:481-499):
+      r_0 = 0.183 * d * Re_d^(1/3), where Q = (pi/4) * d^2 * u_jet, Re_d = u_jet * d / nu.
+    - Developing Blasius estimate: h(r) = d^2 / (8 * r) + 0.56 * sqrt(nu * r / u_jet),
+      u_mean(r) = Q / (2 * pi * r * h(r)).
+    """
+    q = 0.25 * math.pi * (d_jet_m ** 2) * u_jet_m_s
+    re_d = u_jet_m_s * d_jet_m / nu_m2_s
+    h_inv = (d_jet_m ** 2) / (8.0 * r_m)
+    r_0 = 0.183 * d_jet_m * (re_d ** (1.0 / 3.0))
+    h_dev = h_inv + 0.56 * math.sqrt(nu_m2_s * r_m / u_jet_m_s)
+    u_dev = q / (2.0 * math.pi * r_m * h_dev)
+    return {
+        "r_m": r_m,
+        "re_d": re_d,
+        "r_0_m": r_0,
+        "h_inviscid_m": h_inv,
+        "h_watson_dev_m": h_dev,
+        "u_watson_dev_m_s": u_dev,
+    }
