@@ -362,7 +362,7 @@ def make_gci_offdesign_plot(summary: dict[str, Any], out_path: Path) -> None:
 
     # Panel 2: GCI Pre-hit sheet half-angle vs h
     ax = axes[0, 1]
-    ax.plot(hs, phi, "D-", color="#2ca02c", lw=2, ms=7, label=r"$\phi_{\mathrm{pre}}$ ($\alpha \ge 0.5$)")
+    ax.plot(hs, phi, "D-", color="#2ca02c", lw=2, ms=7, label=r"$\phi_{\mathrm{pre}}$ ($\alpha \geq 0.5$)")
     if gci["phi_pre_alpha05_deg"].get("phi_ext") is not None:
         ax.scatter([0.0], [gci["phi_pre_alpha05_deg"]["phi_ext"]], marker="*", s=130, color="#2ca02c", label=r"Richardson $\phi_{\mathrm{ext}}$")
     for h_v, p_v, lbl in zip(hs, phi, ["Fine (0.30 mm)", "Med (0.40 mm)", "Coarse (0.55 mm)"]):

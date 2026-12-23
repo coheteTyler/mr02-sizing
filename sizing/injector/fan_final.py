@@ -1,6 +1,6 @@
 """Final row for Laser's pick (1.25 in bore, L/d 4, 5/32 GOX, design Pc 5 bar) and the fan half-angle tradeoff. PREDICTED.
 Run: python fan_final.py   (needs fan_rows_pc5.pkl from fan_cand2.py)"""
-import math, pickle, json
+import math, pickle, json, os
 import numpy as np
 import twofam as T, twofam_report as TR
 from fan_balance import path, R, BORE, D_OX
@@ -31,7 +31,7 @@ def save_candidates(pkl="fan_rows_pc5.pkl", js="fan_candidates.json"):
 
 
 def candidates():
-    rows = json.load(open("fan_candidates.json"))
+    rows = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fan_candidates.json")))
     for r in rows:
         r["C"] = tuple(r["gk"]["C"])
     out = []

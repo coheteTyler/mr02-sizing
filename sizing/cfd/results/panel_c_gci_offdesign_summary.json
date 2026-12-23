@@ -1,0 +1,492 @@
+{
+  "status": "PREDICTED",
+  "openfoam_version": "v1912",
+  "gci_grids": {
+    "fine": {
+      "status": "PREDICTED",
+      "case_name": "panel_c_gci_fine",
+      "mesh": {
+        "ok": true,
+        "cells": 352152,
+        "max_non_orthogonality": 0.0,
+        "max_skewness": 9.298118e-14,
+        "max_aspect_ratio": 1.009589
+      },
+      "vof": {
+        "n_steps": 3864,
+        "end_time_s": 0.0018,
+        "max_co": 0.5263114,
+        "mean_max_co": 0.3798846791007892,
+        "max_alpha_co": 0.4765581,
+        "execution_time_s": 1481.22,
+        "clock_time_s": 1500.0,
+        "completed": true
+      },
+      "snapshots_ms": [
+        1.2,
+        1.5,
+        1.8
+      ],
+      "patch_areas_mm2": {
+        "diesel1": 2.43,
+        "diesel2": 2.16,
+        "gox": 14.129
+      },
+      "phi_pre_alpha05_deg": 50.03,
+      "phi_pre_alpha01_deg": 69.75,
+      "phi_post_alpha01_deg": 40.03,
+      "gox_bypass_vof_a005_pct": 35.99,
+      "gox_bypass_vof_a010_pct": 43.95,
+      "spray_deflection_deg": 51.99,
+      "sheet_normal_shift_mm": -1.78,
+      "max_diesel_r_mm": 16.98,
+      "diesel_wall_clearance_mm": -1.11,
+      "wall_hit_diesel": true,
+      "wall_time_s": 1526.6,
+      "h_mm": 0.3
+    },
+    "medium": {
+      "status": "PREDICTED",
+      "case_name": "mr02_tier2_panel_c",
+      "mesh": {
+        "ok": true,
+        "cells": 148500,
+        "max_non_orthogonality": 0.0,
+        "max_skewness": 5.204206e-14,
+        "max_aspect_ratio": 1.004651
+      },
+      "vof": {
+        "n_steps": 2770,
+        "end_time_s": 0.0018,
+        "max_co": 0.5125078,
+        "mean_max_co": 0.37442302895506224,
+        "max_alpha_co": 0.4292625,
+        "execution_time_s": 337.0,
+        "clock_time_s": 346.0,
+        "completed": true
+      },
+      "snapshots_ms": [
+        1.2,
+        1.5,
+        1.8
+      ],
+      "patch_areas_mm2": {
+        "diesel1": 2.548,
+        "diesel2": 2.07,
+        "gox": 13.856
+      },
+      "phi_pre_alpha05_deg": 51.16,
+      "phi_pre_alpha01_deg": 66.9,
+      "phi_post_alpha01_deg": 44.79,
+      "gox_bypass_vof_a005_pct": 30.87,
+      "gox_bypass_vof_a010_pct": 43.53,
+      "spray_deflection_deg": 49.22,
+      "sheet_normal_shift_mm": -1.51,
+      "max_diesel_r_mm": 14.69,
+      "diesel_wall_clearance_mm": 1.18,
+      "wall_hit_diesel": false,
+      "h_mm": 0.4
+    },
+    "coarse": {
+      "status": "PREDICTED",
+      "case_name": "panel_c_gci_coarse",
+      "mesh": {
+        "ok": true,
+        "cells": 56160,
+        "max_non_orthogonality": 0.0,
+        "max_skewness": 3.747003e-14,
+        "max_aspect_ratio": 1.010101
+      },
+      "vof": {
+        "n_steps": 1927,
+        "end_time_s": 0.0018,
+        "max_co": 0.5350545,
+        "mean_max_co": 0.37083610598184175,
+        "max_alpha_co": 0.4210388,
+        "execution_time_s": 213.96,
+        "clock_time_s": 246.0,
+        "completed": true
+      },
+      "snapshots_ms": [
+        1.2,
+        1.5,
+        1.8
+      ],
+      "patch_areas_mm2": {
+        "diesel1": 2.426,
+        "diesel2": 1.516,
+        "gox": 14.554
+      },
+      "phi_pre_alpha05_deg": 51.38,
+      "phi_pre_alpha01_deg": 51.38,
+      "phi_post_alpha01_deg": 41.73,
+      "gox_bypass_vof_a005_pct": 23.76,
+      "gox_bypass_vof_a010_pct": 49.93,
+      "spray_deflection_deg": 53.59,
+      "sheet_normal_shift_mm": -0.31,
+      "max_diesel_r_mm": 11.69,
+      "diesel_wall_clearance_mm": 4.19,
+      "wall_hit_diesel": false,
+      "wall_time_s": 251.6,
+      "h_mm": 0.55
+    }
+  },
+  "gci_analysis": {
+    "gox_bypass_vof_a005_pct": {
+      "quantity": "gox_bypass_vof_a005_pct",
+      "n_grids": 3,
+      "h": [
+        0.0002999568306087742,
+        0.0004000000000000002,
+        0.0005531290180183165
+      ],
+      "phi": [
+        35.99,
+        30.87,
+        23.76
+      ],
+      "r21": 1.3335252249071456,
+      "r32": 1.3828225450457907,
+      "eps21": -5.120000000000001,
+      "eps32": -7.109999999999999,
+      "convergence": "monotonic",
+      "oscillatory": false,
+      "oscillatory_fraction": 0.0,
+      "order_used": 0.6835076206725902,
+      "observed_order": 0.6835076206725902,
+      "formal_order": null,
+      "order_iterations": 11,
+      "safety_factor": 1.25,
+      "phi_ext": 59.53923624591172,
+      "phi_ext_32": 59.53923624591228,
+      "e_a_21": 0.1422617393720478,
+      "e_ext_21": 0.39552466122755703,
+      "e_a_32": 0.23032069970845478,
+      "gci_fine": 0.8179090110416686,
+      "gci_coarse": 0.9957361852567284,
+      "gci_32": 1.1608858214250188,
+      "asymptotic_ratio": 1.1658568189180654,
+      "asymptotic_identity": 1.1658568189180434,
+      "in_asymptotic_range": false,
+      "ratios_meet_recommendation": true,
+      "gci_reliable": true,
+      "input_reordered": false,
+      "phi_fine_low": 6.553454692610348,
+      "phi_fine_high": 65.42654530738966,
+      "notes": [
+        "For a monotonic triplet, once p is the Celik fixed point of these same three grids, GCI_32 / (r21^p \u00b7 GCI_21) equals |\u03c61/\u03c62|. A value near 1 means the fine and medium solutions are close, which is the practical asymptotic check."
+      ],
+      "references": [
+        "Roache, P. J. (1994). Perspective: A method for uniform reporting of grid refinement studies. ASME J. Fluids Eng. 116(3), 405-413.",
+        "Roache, P. J. (1998). Verification and Validation in Computational Science and Engineering. Hermosa Publishers. Fs = 1.25 (three or more grids) and Fs = 3 (two grids).",
+        "Celik, I. B., Ghia, U., Roache, P. J., Freitas, C. J., Coleman, H. W. and Raad, P. E. (2008). Procedure for estimation and reporting of uncertainty due to discretization in CFD applications. ASME J. Fluids Eng. 130(7), 078001. ASME V&V 20 procedure."
+      ]
+    },
+    "diesel_wall_clearance_mm": {
+      "quantity": "diesel_wall_clearance_mm",
+      "n_grids": 3,
+      "h": [
+        0.0002999568306087742,
+        0.0004000000000000002,
+        0.0005531290180183165
+      ],
+      "phi": [
+        -1.11,
+        1.18,
+        4.19
+      ],
+      "r21": 1.3335252249071456,
+      "r32": 1.3828225450457907,
+      "eps21": 2.29,
+      "eps32": 3.0100000000000007,
+      "convergence": "monotonic",
+      "oscillatory": false,
+      "oscillatory_fraction": 0.0,
+      "order_used": 0.5045298906098387,
+      "observed_order": 0.5045298906098387,
+      "formal_order": null,
+      "order_iterations": 11,
+      "safety_factor": 1.25,
+      "phi_ext": -15.76222661146133,
+      "phi_ext_32": -15.7622266114616,
+      "e_a_21": 2.063063063063063,
+      "e_ext_21": 0.9295784772442699,
+      "e_a_32": 2.5508474576271194,
+      "gci_fine": 16.50025519308708,
+      "gci_coarse": 19.07908402191591,
+      "gci_32": 17.947273952819494,
+      "asymptotic_ratio": 0.9406779661017101,
+      "asymptotic_identity": 0.9406779661016951,
+      "in_asymptotic_range": true,
+      "ratios_meet_recommendation": true,
+      "gci_reliable": true,
+      "input_reordered": false,
+      "phi_fine_low": 17.205283264326663,
+      "phi_fine_high": -19.425283264326662,
+      "notes": [
+        "For a monotonic triplet, once p is the Celik fixed point of these same three grids, GCI_32 / (r21^p \u00b7 GCI_21) equals |\u03c61/\u03c62|. A value near 1 means the fine and medium solutions are close, which is the practical asymptotic check."
+      ],
+      "references": [
+        "Roache, P. J. (1994). Perspective: A method for uniform reporting of grid refinement studies. ASME J. Fluids Eng. 116(3), 405-413.",
+        "Roache, P. J. (1998). Verification and Validation in Computational Science and Engineering. Hermosa Publishers. Fs = 1.25 (three or more grids) and Fs = 3 (two grids).",
+        "Celik, I. B., Ghia, U., Roache, P. J., Freitas, C. J., Coleman, H. W. and Raad, P. E. (2008). Procedure for estimation and reporting of uncertainty due to discretization in CFD applications. ASME J. Fluids Eng. 130(7), 078001. ASME V&V 20 procedure."
+      ]
+    },
+    "phi_pre_alpha05_deg": {
+      "quantity": "phi_pre_alpha05_deg",
+      "n_grids": 3,
+      "h": [
+        0.0002999568306087742,
+        0.0004000000000000002,
+        0.0005531290180183165
+      ],
+      "phi": [
+        50.03,
+        51.16,
+        51.38
+      ],
+      "r21": 1.3335252249071456,
+      "r32": 1.3828225450457907,
+      "eps21": 1.1299999999999955,
+      "eps32": 0.22000000000000597,
+      "convergence": "divergent",
+      "oscillatory": false,
+      "oscillatory_fraction": 0.0,
+      "order_used": 6.650517584482555,
+      "observed_order": 6.650517584482555,
+      "formal_order": null,
+      "order_iterations": 13,
+      "safety_factor": 1.25,
+      "phi_ext": 49.834547486250486,
+      "phi_ext_32": 51.13117838267707,
+      "e_a_21": 0.022586448131121237,
+      "e_ext_21": 0.003922028464358813,
+      "e_a_32": 0.0043002345582487484,
+      "gci_fine": 0.004883382814049182,
+      "gci_coarse": 0.03311644297795072,
+      "gci_32": 0.000704202925208332,
+      "asymptotic_ratio": 0.02126444937571338,
+      "asymptotic_identity": 0.9779124315871776,
+      "in_asymptotic_range": false,
+      "ratios_meet_recommendation": true,
+      "gci_reliable": false,
+      "input_reordered": false,
+      "phi_fine_low": 49.78568435781312,
+      "phi_fine_high": 50.27431564218688,
+      "notes": [
+        "Monotonic but |\u03b521| > |\u03b532|: the fine-pair change exceeds the coarse-pair change. Celik's absolute value still returns a positive p; the GCI is not treated as reliable."
+      ],
+      "references": [
+        "Roache, P. J. (1994). Perspective: A method for uniform reporting of grid refinement studies. ASME J. Fluids Eng. 116(3), 405-413.",
+        "Roache, P. J. (1998). Verification and Validation in Computational Science and Engineering. Hermosa Publishers. Fs = 1.25 (three or more grids) and Fs = 3 (two grids).",
+        "Celik, I. B., Ghia, U., Roache, P. J., Freitas, C. J., Coleman, H. W. and Raad, P. E. (2008). Procedure for estimation and reporting of uncertainty due to discretization in CFD applications. ASME J. Fluids Eng. 130(7), 078001. ASME V&V 20 procedure."
+      ]
+    }
+  },
+  "offdesign_pc_sweep": [
+    {
+      "flow": {
+        "pc_bar": 4.0,
+        "rho_diesel_kg_m3": 846.9,
+        "rho_gox_kg_m3": 5.0292030127838965,
+        "u_diesel_m_s": 15.76,
+        "u_gox_m_s": 225.625,
+        "J": 1.2171078019815236,
+        "VR": 14.316307106598986
+      },
+      "cfd": {
+        "status": "PREDICTED",
+        "case_name": "panel_c_pc4",
+        "mesh": {
+          "ok": true,
+          "cells": 148500,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 5.204206e-14,
+          "max_aspect_ratio": 1.004651
+        },
+        "vof": {
+          "n_steps": 3472,
+          "end_time_s": 0.0018,
+          "max_co": 0.5117728,
+          "mean_max_co": 0.3684841057508999,
+          "max_alpha_co": 0.4216204,
+          "execution_time_s": 638.88,
+          "clock_time_s": 687.0,
+          "completed": true
+        },
+        "snapshots_ms": [
+          1.2,
+          1.5,
+          1.8
+        ],
+        "patch_areas_mm2": {
+          "diesel1": 2.548,
+          "diesel2": 2.07,
+          "gox": 13.856
+        },
+        "phi_pre_alpha05_deg": 51.16,
+        "phi_pre_alpha01_deg": 61.63,
+        "phi_post_alpha01_deg": 45.49,
+        "gox_bypass_vof_a005_pct": 28.88,
+        "gox_bypass_vof_a010_pct": 46.37,
+        "spray_deflection_deg": 51.29,
+        "sheet_normal_shift_mm": -1.1,
+        "max_diesel_r_mm": 13.17,
+        "diesel_wall_clearance_mm": 2.7,
+        "wall_hit_diesel": false,
+        "wall_time_s": 699.2
+      },
+      "stability": {
+        "status": "PREDICTED",
+        "pc_bar": 4.0,
+        "dp_diesel_bar": 4.5,
+        "dp_over_pc": 1.125,
+        "flow_sensitivity_dmdot_dpc": 0.4444,
+        "stiffness_screen": "warn",
+        "helmholtz_chug_hz": 2.93,
+        "sound_speed_m_s": 588.6,
+        "mode_1T_hz": 10865.7,
+        "mode_1L_hz": 2452.7,
+        "hewitt_do_over_v_us": 100.73,
+        "hewitt_f_inj_hz": 992.8,
+        "hewitt_status": "pass"
+      }
+    },
+    {
+      "flow": {
+        "pc_bar": 5.0,
+        "rho_diesel_kg_m3": 846.9,
+        "rho_gox_kg_m3": 6.28650376597987,
+        "u_diesel_m_s": 15.76,
+        "u_gox_m_s": 180.5,
+        "J": 0.9736862415852189,
+        "VR": 11.453045685279188
+      },
+      "cfd": {
+        "status": "PREDICTED",
+        "case_name": "mr02_tier2_panel_c",
+        "mesh": {
+          "ok": true,
+          "cells": 148500,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 5.204206e-14,
+          "max_aspect_ratio": 1.004651
+        },
+        "vof": {
+          "n_steps": 2770,
+          "end_time_s": 0.0018,
+          "max_co": 0.5125078,
+          "mean_max_co": 0.37442302895506224,
+          "max_alpha_co": 0.4292625,
+          "execution_time_s": 337.0,
+          "clock_time_s": 346.0,
+          "completed": true
+        },
+        "snapshots_ms": [
+          1.2,
+          1.5,
+          1.8
+        ],
+        "patch_areas_mm2": {
+          "diesel1": 2.548,
+          "diesel2": 2.07,
+          "gox": 13.856
+        },
+        "phi_pre_alpha05_deg": 51.16,
+        "phi_pre_alpha01_deg": 66.9,
+        "phi_post_alpha01_deg": 44.79,
+        "gox_bypass_vof_a005_pct": 30.87,
+        "gox_bypass_vof_a010_pct": 43.53,
+        "spray_deflection_deg": 49.22,
+        "sheet_normal_shift_mm": -1.51,
+        "max_diesel_r_mm": 14.69,
+        "diesel_wall_clearance_mm": 1.18,
+        "wall_hit_diesel": false,
+        "h_mm": 0.4
+      },
+      "stability": {
+        "status": "PREDICTED",
+        "pc_bar": 5.0,
+        "dp_diesel_bar": 4.5,
+        "dp_over_pc": 0.9,
+        "flow_sensitivity_dmdot_dpc": 0.5556,
+        "stiffness_screen": "warn",
+        "helmholtz_chug_hz": 3.28,
+        "sound_speed_m_s": 588.6,
+        "mode_1T_hz": 10865.7,
+        "mode_1L_hz": 2452.7,
+        "hewitt_do_over_v_us": 100.73,
+        "hewitt_f_inj_hz": 992.8,
+        "hewitt_status": "pass"
+      }
+    },
+    {
+      "flow": {
+        "pc_bar": 6.0,
+        "rho_diesel_kg_m3": 846.9,
+        "rho_gox_kg_m3": 7.543804519175844,
+        "u_diesel_m_s": 15.76,
+        "u_gox_m_s": 150.41666666666669,
+        "J": 0.811405201321016,
+        "VR": 9.544204737732658
+      },
+      "cfd": {
+        "status": "PREDICTED",
+        "case_name": "panel_c_pc6",
+        "mesh": {
+          "ok": true,
+          "cells": 148500,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 5.204206e-14,
+          "max_aspect_ratio": 1.004651
+        },
+        "vof": {
+          "n_steps": 2312,
+          "end_time_s": 0.0018,
+          "max_co": 0.5232932,
+          "mean_max_co": 0.378142916467027,
+          "max_alpha_co": 0.4165001,
+          "execution_time_s": 347.35,
+          "clock_time_s": 352.0,
+          "completed": true
+        },
+        "snapshots_ms": [
+          1.2,
+          1.5,
+          1.8
+        ],
+        "patch_areas_mm2": {
+          "diesel1": 2.548,
+          "diesel2": 2.07,
+          "gox": 13.856
+        },
+        "phi_pre_alpha05_deg": 47.29,
+        "phi_pre_alpha01_deg": 66.1,
+        "phi_post_alpha01_deg": 44.46,
+        "gox_bypass_vof_a005_pct": 7.68,
+        "gox_bypass_vof_a010_pct": 13.09,
+        "spray_deflection_deg": 44.37,
+        "sheet_normal_shift_mm": -1.96,
+        "max_diesel_r_mm": 14.13,
+        "diesel_wall_clearance_mm": 1.74,
+        "wall_hit_diesel": false,
+        "wall_time_s": 363.5
+      },
+      "stability": {
+        "status": "PREDICTED",
+        "pc_bar": 6.0,
+        "dp_diesel_bar": 4.5,
+        "dp_over_pc": 0.75,
+        "flow_sensitivity_dmdot_dpc": 0.6667,
+        "stiffness_screen": "warn",
+        "helmholtz_chug_hz": 3.59,
+        "sound_speed_m_s": 588.6,
+        "mode_1T_hz": 10865.7,
+        "mode_1L_hz": 2452.7,
+        "hewitt_do_over_v_us": 100.73,
+        "hewitt_f_inj_hz": 992.8,
+        "hewitt_status": "pass"
+      }
+    }
+  ]
+}

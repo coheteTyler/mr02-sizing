@@ -197,3 +197,64 @@ Avulapati, Anand and Ravikrishna (ICLASS 2012) 90 deg GOX-assisted doublet, quar
 - **Track 8, Tenkara bridge and comparison report** (`tenkara_bridge.py`, `dashboard_report.py`): read-only Tenkara YAML bridge. `results/cfd_comparison_report.md` is the cross-injector report. Fix in this milestone: the Tier 3 `panels` key was being filed under the Tier 2 panel section, which left section 9 empty and put `bypass None` in the Tier 2 matrix row. Tier 3 panels now render in section 9.
 - **Track 9, stability, acoustics, wall audit** (`stability_and_acoustic.py`, `prior_art_audit.py`): SP-8089 stiffness band, Helmholtz chug, Hewitt d_o/v, 1.25 in bore Bessel modes, Rupe E_m, SP-8089 fuel-near-wall rule, Tenkara film-cooling screen.
 - Test import fix: `tests/conftest.py` puts the sizing root on `sys.path`, so `pytest sizing/cfd/tests/` collects every module from any working directory.
+
+## 9. Multi-injector CFD comparison and panel c GCI / off-design sweep (PREDICTED, OpenFOAM ESI v1912)
+
+All numbers in this section are read from `results/multi_injector_cfd_summary.json` and `results/panel_c_gci_offdesign_summary.json`. Every CFD value is PREDICTED: cold flow, not validated against MR-01 hot-fire data. All solver logs for these runs record `-noFunctionObjects`.
+
+### 9.1 Four alternative injector architectures (`run_multi_injector_cfd.py`)
+
+| Architecture | Geometry (drill sizes) | Solver / cells | Key PREDICTED result | Comparison |
+|---|---|---|---|---|
+| Coax shear | post ID 1/16 in (1.587 mm), lip 1/64 in (0.397 mm), GOX gap 1/16 in (1.587 mm) | tier 1 simpleFoam 1,536 cells; tier 2 interFoam 1,536 cells, 2.0 ms | VOF intact core L_b/d_i = 11.57 (18.36 mm); spray half-angle 0.00 deg; dP fuel 2.49 bar, Cd fuel 0.9585; dP ox 0.970 bar | Lasheras-Hopfinger L_b/d_i = 9.16 (14.55 mm); J = 0.429, VR = 7.60, We_g = 8433 |
+| Pintle | OD 1/4 in (6.350 mm), slot 1/64 in (0.397 mm), GOX annulus 1/16 in (1.587 mm), skip 1/8 in (3.175 mm) | tier 1 simpleFoam 1,512 cells; tier 2 interFoam 1,512 cells, 2.0 ms | VOF spray half-angle 53.55 deg; max liquid radius 8.33 mm; dP fuel 10.75 bar, Cd fuel 0.9237; dP ox 6.13 bar, Cd ox 0.8006 | Cheng/Sakaki half-angle 47.01 deg (TMR = 0.467), difference 6.54 deg |
+| Platelet 3D | 3 slots 0.020 x 0.060 in (0.508 x 1.524 mm), D_h 0.762 mm | simpleFoam 6,744 cells, converged | dP 0.7375 bar, Cd 0.5779; slot flows 3.750, 5.528, 5.854 g/s; maldistribution 41.7% | expected dP 0.533 bar; 2D side-fed 24.4%, 2D tapered optimum 5.6%, 2D dual-end 2.87% |
+| Splash plate 3D | diesel 1/16 in (1.587 mm), 4 GOX ports 3/32 in (2.381 mm), H/d 2.0, plate width 4 d, GOX cant 15 deg | interFoam 13,764 cells, 4 ranks, 1.5 ms | plate film wetted fraction 0.633; rim detachment 29.72 deg; max liquid radius 7.44 mm; wall clearance 8.44 mm; interfacial mix cell fraction 0.0381; Cd diesel 1.0002, Cd GOX 1.0024 | none stored |
+
+Caveats (PREDICTED):
+- The coax shear and pintle meshes have about 1,500 cells, so they are screening runs, not grid-converged results.
+- The coax tier 1 steady run reports dP fuel = -15.90 bar and Cd fuel = 0.0, which is not physical for an orifice. Use the tier 2 VOF values for coax.
+- Pintle tier 1 steady gives dP fuel 43.43 bar and Cd 0.4595, against 10.75 bar and 0.9237 in tier 2 VOF. The two tiers disagree by a factor of about 4 in dP.
+- Splash plate 3D Cd values of 1.0002 and 1.0024 sit at or slightly above the ideal 1.0, so the pressure-drop extraction is not resolving losses on that mesh.
+- The 3D platelet maldistribution of 41.7% is far above the 2D results and above the 5% target.
+
+Plot: `plots/multi_injector_cfd.png`.
+
+### 9.2 Panel c 3-grid GCI (Pc = 5 bar, interFoam, 1.8 ms, averaged over 1.2, 1.5, 1.8 ms)
+
+Roache/Celik procedure (`mesh_convergence.grid_convergence`), refinement ratios r21 = 1.334, r32 = 1.383, Fs = 1.25.
+
+| Grid | h mm | cells | GOX bypass alpha<0.05 % | Diesel wall clearance mm | Pre-hit half-angle (alpha>=0.5) deg | diesel2 patch area mm2 |
+|---|---:|---:|---:|---:|---:|---:|
+| coarse | 0.55 | 56,160 | 23.76 | 4.19 | 51.38 | 1.516 |
+| medium (baseline panel c) | 0.40 | 148,500 | 30.87 | 1.18 | 51.16 | 2.070 |
+| fine | 0.30 | 352,152 | 35.99 | -1.11 | 50.03 | 2.160 |
+
+| Quantity | Convergence | Observed order p | Richardson phi_ext | GCI_fine | In asymptotic range | GCI reliable |
+|---|---|---:|---:|---:|---|---|
+| GOX bypass | monotonic | 0.684 | 59.54 % | 81.79 % | no | yes (per code flag) |
+| Diesel wall clearance | monotonic | 0.505 | -15.76 mm | 1650.03 % | yes | yes (per code flag) |
+| Pre-hit half-angle | divergent (fine-pair change 1.13 deg exceeds coarse-pair change 0.22 deg) | 6.65 | 49.83 deg | 0.49 % | no | no |
+
+What the GCI shows (PREDICTED):
+- GOX bypass rises with every refinement (23.76, 30.87, 35.99%) and has not reached an asymptote. The extrapolated 59.5% is far outside the computed range, and GCI_fine = 81.8%. The bypass values reported for panels a, c, e and lean25 on the 0.40 mm grid are therefore grid dependent; compare panels only on the same grid.
+- Diesel wall clearance falls with refinement (4.19, 1.18, -1.11 mm). On the fine grid the outermost diesel cell (alpha >= 0.05, z = 4-19 mm) is at r = 16.98 mm, past the 15.875 mm chamber radius, at (x, y, z) = (13.07, -10.85, 9.70) mm with alpha = 0.068, and 51 such cells lie beyond 15.875 mm. The relative GCI of 1650% and phi_ext = -15.76 mm are artifacts of dividing by a fine value near zero; the absolute fine-medium change is 2.29 mm. The medium-grid statement "panel c, no wall contact, 1.18 mm" does not hold on the fine grid.
+- The clearance metric is also sensitive to time and threshold. Per snapshot at 1.2, 1.5, 1.8 ms, medium gives 2.90, 0.88, -1.42 mm and fine gives 2.70, 0.23, -1.34 mm. At alpha >= 0.10 the fine clearance is +1.84 mm; at alpha >= 0.50 it is +9.25 mm.
+- Pre-hit half-angle is stable in absolute terms (51.38, 51.16, 50.03 deg, spread 1.35 deg), but the fine-pair change exceeds the coarse-pair change, so the code marks the GCI unreliable.
+- Inlet discretization changes with the grid: the diesel2 patch area is 1.516, 2.070, 2.160 mm2 against the geometric 1.979 mm2 of a 1/16 in hole. The three grids therefore do not impose identical diesel inlet conditions, which adds to the grid dependence above.
+
+### 9.3 Panel c off-design Pc = 4-6 bar (0.40 mm grid, constant mass flows)
+
+At constant GOX mass flow and temperature, rho_GOX scales with Pc, u_GOX with 1/Pc, and J with 1/Pc.
+
+| Pc bar | rho_GOX kg/m3 | u_GOX m/s | J | GOX bypass alpha<0.05 % | GOX bypass alpha<0.10 % | Diesel wall clearance mm | Pre-hit half-angle deg | Spray deflection deg | dP_diesel/Pc | Stiffness screen | Helmholtz chug Hz | Hewitt |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|
+| 4.0 | 5.029 | 225.6 | 1.217 | 28.88 | 46.37 | 2.70 | 51.16 | 51.29 | 1.125 | warn (above 25% band) | 2.93 | pass |
+| 5.0 | 6.287 | 180.5 | 0.974 | 30.87 | 43.53 | 1.18 | 51.16 | 49.22 | 0.900 | warn (above 25% band) | 3.28 | pass |
+| 6.0 | 7.544 | 150.4 | 0.811 | 7.68 | 13.09 | 1.74 | 47.29 | 44.37 | 0.750 | warn (above 25% band) | 3.59 | pass |
+
+The stiffness screen "warn" means dP/Pc is above the SP-8089 like-impinging 15-25% band, not that it is unstable. Given the grid dependence in 9.2, the bypass drop at Pc = 6 bar (30.87% to 7.68%) is larger than the grid spread between 0.40 and 0.30 mm (5.12 points), but it is on the 0.40 mm grid only. Treat the off-design trend as PREDICTED.
+
+Plot: `plots/panel_c_gci_and_offdesign.png`. The first run of the driver finished all five solves but crashed while drawing this plot because the legend used the mathtext command for >= written as \ge, which matplotlib mathtext does not accept. The label was changed to \geq, and the driver was rerun with all solved cases reused (no new solves). The summary JSON is the one written by the first run, which keeps the solver wall times.
+
+`results/cfd_comparison_report.md` now has section 10a for this GCI and off-design data. Before this change the dashboard filed the GCI file under the Tier 2 panels because its name contains "panel".

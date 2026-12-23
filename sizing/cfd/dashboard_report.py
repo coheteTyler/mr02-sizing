@@ -227,6 +227,19 @@ def classify_documents(documents: list[dict[str, Any]]) -> dict[str, list[dict[s
             if guessed:
                 add(guessed, filename, key, value)
                 consumed.add(key)
+        if "gci" in filename.lower():
+            # The panel c GCI / off-design file is named after panel c but holds
+            # grid-convergence objects, not Tier 2 panel rows.
+            for bucket in list(buckets):
+                buckets[bucket] = [
+                    item for item in buckets[bucket]
+                    if not (item["filename"] == filename and item["key"] != "<file>")
+                ]
+            for key in list(consumed):
+                consumed.discard(key)
+            add("gci_offdesign", filename, "<file>", data)
+            consumed = set(data)
+            continue
         if "panels" in data and "tier3" in filename.lower():
             # Tier 3 stores its panel results under the generic key "panels",
             # which the name guess otherwise files under the Tier 2 panels.
@@ -814,7 +827,17 @@ def _architecture_blob(title: str, items: list[dict[str, Any]], empty_note: str)
                 lines.append("")
             length_bits = []
             metric_rows = []
+            flat: dict[str, Any] = {}
             for key, item_value in block.items():
+                if isinstance(item_value, dict) and key not in ("kind", "architecture", "injector_family"):
+                    # Nested result groups (geometry, theory, tier1_steady, tier2_vof)
+                    # are shown with a "group.key" name instead of being dropped.
+                    for sub_key, sub_value in item_value.items():
+                        if isinstance(sub_value, (int, float, str, bool)):
+                            flat[f"{key}.{sub_key}"] = sub_value
+                else:
+                    flat[key] = item_value
+            for key, item_value in flat.items():
                 if key in ("kind", "architecture", "injector_family", "stations", "film_profile", "cases"):
                     continue
                 rendered = _length_from_pair(key, item_value)
@@ -1095,6 +1118,67 @@ def _dimension_section(buckets: dict[str, list[dict[str, Any]]]) -> str:
     return "\n".join(lines)
 
 
+
+def _gci_offdesign_section(items: list[dict[str, Any]]) -> str:
+    """Panel c 3-grid GCI and Pc = 4-6 bar off-design sweep, read from the JSON."""
+    title = "10a. Panel c grid convergence (GCI) and Pc = 4-6 bar off-design sweep"
+    if not items:
+        return ""
+    lines = [f"## {title}", "", f"Status: {PREDICTED}. Cold-flow 3D VOF (interFoam).", ""]
+    for item in items:
+        data = item["value"]
+        lines.append(_source_line(item))
+        lines.append("")
+        grids = data.get("gci_grids", {})
+        rows = []
+        for name in ("coarse", "medium", "fine"):
+            g = grids.get(name, {})
+            rows.append([
+                name, g.get("case_name"), g.get("h_mm"), (g.get("mesh") or {}).get("cells"),
+                g.get("gox_bypass_vof_a005_pct"), g.get("diesel_wall_clearance_mm"),
+                g.get("phi_pre_alpha05_deg"), "yes" if g.get("wall_hit_diesel") else "no",
+            ])
+        lines.append(_table(
+            ["grid", "case", "h mm", "cells", "GOX bypass alpha<0.05 %", "diesel wall clearance mm",
+             "pre-hit half-angle deg", "diesel wall contact"],
+            rows,
+        ))
+        lines.append("")
+        rows = []
+        for key, g in data.get("gci_analysis", {}).items():
+            rows.append([
+                key, g.get("convergence"), _fmt_key("p", g.get("observed_order")),
+                _fmt_key("ext", g.get("phi_ext")),
+                _fmt_key("gci", None if g.get("gci_fine") is None else 100.0 * g["gci_fine"]),
+                "yes" if g.get("in_asymptotic_range") else "no",
+                "yes" if g.get("gci_reliable") else "no",
+            ])
+        lines.append(_table(
+            ["quantity", "convergence", "observed order p", "Richardson phi_ext", "GCI_fine %",
+             "in asymptotic range", "GCI reliable"],
+            rows,
+        ))
+        lines.append("")
+        rows = []
+        for r in data.get("offdesign_pc_sweep", []):
+            f, c, st = r.get("flow", {}), r.get("cfd", {}), r.get("stability", {})
+            rows.append([
+                f.get("pc_bar"), _fmt_key("u", f.get("u_gox_m_s")), _fmt_key("J", f.get("J")),
+                c.get("gox_bypass_vof_a005_pct"), c.get("diesel_wall_clearance_mm"),
+                c.get("phi_pre_alpha05_deg"), st.get("dp_over_pc"), st.get("stiffness_screen"),
+                st.get("helmholtz_chug_hz"), st.get("hewitt_status"),
+            ])
+        lines.append(_table(
+            ["Pc bar", "u_GOX m/s", "J", "GOX bypass alpha<0.05 %", "diesel wall clearance mm",
+             "pre-hit half-angle deg", "dP/Pc", "stiffness screen", "Helmholtz chug Hz", "Hewitt"],
+            rows,
+        ))
+        lines.append("")
+    lines.append(f"Metrics in this section are {PREDICTED}.")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def render_comparison_report(results_dir: str | Path | None = None) -> str:
     """Build the Markdown report. Does not write a file."""
     directory = Path(results_dir) if results_dir is not None else DEFAULT_RESULTS_DIR
@@ -1176,6 +1260,7 @@ def render_comparison_report(results_dir: str | Path | None = None) -> str:
             "No Tier 3 mixing index is stated by the scanned JSON.",
         )
     )
+    parts.append(_gci_offdesign_section(_records(buckets.get("gci_offdesign"))))
     parts.append(_other_section(_records(buckets.get("other"))))
     parts.append(_tradeoff(buckets))
     parts.append(_dimension_section(buckets))

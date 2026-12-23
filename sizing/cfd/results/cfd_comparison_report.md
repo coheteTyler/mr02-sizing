@@ -3,7 +3,7 @@
 Status: PREDICTED. This note compares cold-flow OpenFOAM results. It is not a hot-fire measurement and it does not add numbers that are absent from the JSON.
 
 Scanned directory: `/workspace/mr02/work/sizing/cfd/results`
-JSON files read: `lean25_avulapati_summary.json`, `milestone1_summary.json`, `milestone2_summary.json`, `multi_injector_cfd_summary.json`, `platelet_splash_sweep.json`, `tier3_mixing_summary.json`
+JSON files read: `lean25_avulapati_summary.json`, `milestone1_summary.json`, `milestone2_summary.json`, `multi_injector_cfd_summary.json`, `panel_c_gci_offdesign_summary.json`, `platelet_splash_sweep.json`, `tier3_mixing_summary.json`
 
 ## Run context stored in the JSON
 
@@ -373,10 +373,43 @@ Platelet CFD metrics are PREDICTED.
 Status: PREDICTED.
 
 Source: `multi_injector_cfd_summary.json` key `coax_shear`.
+Holes, posts, and gaps: theory.lasheras_hopfinger_Lb_mm: 14.548 mm (0.5727 in); nearest fractional drill 37/64 in (14.684 mm), 0.137 mm off the stated length; tier2_vof.vof_Lb_mm: 18.362 mm (0.7229 in); nearest fractional drill 23/32 in (18.256 mm), 0.106 mm off the stated length.
 
 | field | value |
 | --- | --- |
 | status | PREDICTED |
+| geometry.d_post_id | 1/16 in (1.587 mm) |
+| geometry.lip_thickness | 1/64 in (0.397 mm) |
+| geometry.gox_annulus_gap | 1/16 in (1.587 mm) |
+| theory.status | PREDICTED |
+| theory.d_post_id_callout | 0.0625 in (1.587 mm) |
+| theory.lip_callout | 0.0156 in (0.397 mm) |
+| theory.gox_gap_callout | 0.0625 in (1.587 mm) |
+| theory.u_fuel_m_s | 23.2656 |
+| theory.u_ox_m_s | 176.806 |
+| theory.J | 0.428686 |
+| theory.VR | 7.59943 |
+| theory.We_g | 8432.61 |
+| theory.Oh | 0.0122438 |
+| theory.lasheras_hopfinger_Lb_over_di | 9.16393 |
+| theory.recess_note | flush |
+| theory.citation | Lasheras & Hopfinger (2000), Annu. Rev. Fluid Mech. 32:275-308 |
+| tier1_steady.solver | simpleFoam |
+| tier1_steady.cells | 1536 |
+| tier1_steady.wall_time_s | 6.98 |
+| tier1_steady.converged | yes |
+| tier1_steady.dp_fuel_bar | -15.8955 |
+| tier1_steady.cd_fuel | 0.0000 |
+| tier2_vof.solver | interFoam |
+| tier2_vof.cells | 1536 |
+| tier2_vof.wall_time_s | 22.82 |
+| tier2_vof.dp_fuel_bar | 2.4947 |
+| tier2_vof.cd_fuel | 0.9585 |
+| tier2_vof.dp_ox_bar | 0.9696 |
+| tier2_vof.cd_ox | 1.0067 |
+| tier2_vof.vof_Lb_over_di | 11.566 |
+| tier2_vof.lasheras_hopfinger_Lb_over_di | 9.164 |
+| tier2_vof.spray_half_angle_deg | 0.00 |
 
 Metrics in this section are PREDICTED.
 
@@ -385,10 +418,43 @@ Metrics in this section are PREDICTED.
 Status: PREDICTED.
 
 Source: `multi_injector_cfd_summary.json` key `pintle`.
+Holes, posts, and gaps: tier2_vof.max_r_mm: 8.330 mm (0.3280 in); nearest fractional drill 21/64 in (8.334 mm), 0.004 mm off the stated length.
 
 | field | value |
 | --- | --- |
 | status | PREDICTED |
+| geometry.pintle_od | 1/4 in (6.350 mm) |
+| geometry.slot_height | 1/64 in (0.397 mm) |
+| geometry.gox_annulus_gap | 1/16 in (1.587 mm) |
+| geometry.skip_distance | 1/8 in (3.175 mm) |
+| theory.status | PREDICTED |
+| theory.pintle_od_callout | 0.2500 in (6.350 mm) |
+| theory.slot_height_callout | 0.0156 in (0.397 mm) |
+| theory.gox_annulus_callout | 0.0625 in (1.587 mm) |
+| theory.v_radial_m_s | 46.5313 |
+| theory.v_axial_m_s | 353.611 |
+| theory.TMR | 0.466542 |
+| theory.LMR | 0.466542 |
+| theory.blockage_factor | 1 |
+| theory.spray_half_angle_deg | 47.01 |
+| theory.formula | cos(alpha) = 1 / (1 + TMR) |
+| theory.citation | Cheng et al. (2017) / Sakaki et al. (2017), pintle momentum balance |
+| tier1_steady.solver | simpleFoam |
+| tier1_steady.cells | 1512 |
+| tier1_steady.wall_time_s | 6.75 |
+| tier1_steady.converged | yes |
+| tier1_steady.dp_fuel_bar | 43.4305 |
+| tier1_steady.cd_fuel | 0.4595 |
+| tier2_vof.solver | interFoam |
+| tier2_vof.cells | 1512 |
+| tier2_vof.wall_time_s | 175.64 |
+| tier2_vof.dp_fuel_bar | 10.7453 |
+| tier2_vof.cd_fuel | 0.9237 |
+| tier2_vof.dp_ox_bar | 6.1319 |
+| tier2_vof.cd_ox | 0.8006 |
+| tier2_vof.vof_spray_half_angle_deg | 53.55 |
+| tier2_vof.cheng_sakaki_half_angle_deg | 47.01 |
+| tier2_vof.angle_diff_deg | 6.54 |
 
 Metrics in this section are PREDICTED.
 
@@ -403,6 +469,32 @@ Source: `tier3_mixing_summary.json` key `panels`.
 | a | b40e1d7 | yes | yes | steady | 0.783306 | 0.998177 | 0.2474 | 0.2761 | 0.2761 | 0.4414 |
 | c | A yaw only (recommended) | yes | yes | steady | 0.777711 | 0.99569 | 0.1842 | 0.2563 | 0.2563 | 0.2599 |
 | e | C L/d 5 | yes | yes | transient mean | 0.791317 | 0.99642 | 0.2300 | 0.2608 | 0.2608 | 0.2642 |
+
+Metrics in this section are PREDICTED.
+
+## 10a. Panel c grid convergence (GCI) and Pc = 4-6 bar off-design sweep
+
+Status: PREDICTED. Cold-flow 3D VOF (interFoam).
+
+Source: `panel_c_gci_offdesign_summary.json` key `<file>`.
+
+| grid | case | h mm | cells | GOX bypass alpha<0.05 % | diesel wall clearance mm | pre-hit half-angle deg | diesel wall contact |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| coarse | panel_c_gci_coarse | 0.55 | 56160 | 23.76 | 4.19 | 51.38 | no |
+| medium | mr02_tier2_panel_c | 0.4 | 148500 | 30.87 | 1.18 | 51.16 | no |
+| fine | panel_c_gci_fine | 0.3 | 352152 | 35.99 | -1.11 | 50.03 | yes |
+
+| quantity | convergence | observed order p | Richardson phi_ext | GCI_fine % | in asymptotic range | GCI reliable |
+| --- | --- | --- | --- | --- | --- | --- |
+| gox_bypass_vof_a005_pct | monotonic | 0.683508 | 59.5392 | 81.7909 | no | yes |
+| diesel_wall_clearance_mm | monotonic | 0.50453 | -15.7622 | 1650.03 | yes | yes |
+| phi_pre_alpha05_deg | divergent | 6.65052 | 49.8345 | 0.488338 | no | no |
+
+| Pc bar | u_GOX m/s | J | GOX bypass alpha<0.05 % | diesel wall clearance mm | pre-hit half-angle deg | dP/Pc | stiffness screen | Helmholtz chug Hz | Hewitt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4.0 | 225.625 | 1.21711 | 28.88 | 2.7 | 51.16 | 1.125 | warn | 2.93 | pass |
+| 5.0 | 180.5 | 0.973686 | 30.87 | 1.18 | 51.16 | 0.9 | warn | 3.28 | pass |
+| 6.0 | 150.417 | 0.811405 | 7.68 | 1.74 | 47.29 | 0.75 | warn | 3.59 | pass |
 
 Metrics in this section are PREDICTED.
 
