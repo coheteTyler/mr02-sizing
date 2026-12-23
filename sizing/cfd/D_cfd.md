@@ -120,3 +120,80 @@ Axisymmetric 5-deg wedge interFoam run: 1/16 in (1.588 mm) diesel jet at 15.76 m
 
 - Rim detachment past R_p = 6.35 mm: detachment angle = -0.03 deg (clean horizontal tangent detachment, zero Coanda wrap-around), mean free-sheet radial speed u_r = 10.96 m/s (u_x = 0.01 m/s).
 - Plot: plots/splash_plate_tier2_vof.png
+
+---
+
+## 7. Milestone 3 Results (PREDICTED, OpenFOAM ESI v1912)
+
+All numbers below are read from `results/tier3_mixing_summary.json`, `results/platelet_splash_sweep.json`, and `results/lean25_avulapati_summary.json`. Every CFD value is PREDICTED (cold flow, not validated against MR-01 hot-fire data).
+
+### 7.1 Tier 3 full-chamber cold-flow mixing and wall O/F (panels a, c, e)
+Model: two elements (0 deg and 180 deg) in the 1.25 in (31.75 mm) ID chamber, 75 mm long, Pc = 5 bar, design O/F = 0.2821 (0.078 kg/s diesel, 0.022 kg/s GOX). Constant-density simpleFoam with k-omega SST; jet speeds scaled by sqrt(rho_stream / rho_ref) so the momentum-flux ratio J = 1.097 is the physical one. Two passive mass-flux markers give Yf = s_f / (s_f + s_o), O/F = (1 - Yf) / Yf, DT = max(<nut>, nu) / 0.7. Mesh: 34,560 cells per panel, 2 ranks, `-noFunctionObjects`.
+
+| Panel | Flow solution | Flow converged | Exit mixing index (z = 70 mm) | Wall mean O/F z = 5 mm | Wall mean O/F exit | Peak wall mean O/F | Peak wall max O/F | Imposed O/F (mesh inlet patches) |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| a (b40e1d7) | steady simpleFoam | yes | 0.9982 | 0.2474 | 0.2761 | 0.2761 | 0.4414 (at z = 5 mm) | 0.2800 |
+| c (yaw 40 deg) | steady simpleFoam | yes | 0.9957 | 0.1842 | 0.2563 | 0.2563 | 0.2599 | 0.2552 |
+| e (L/d 5, 20 deg lean) | transient pimpleFoam, mean over 10-30 ms | yes (time-mean stationarity) | 0.9964 | 0.2300 | 0.2608 | 0.2608 | 0.2642 | 0.2645 |
+
+**Panel e convergence.** Steady simpleFoam with the same linearUpwindV scheme as a and c did not converge for panel e. At 2000 iterations the residuals were p 1.97e-2, Ux 3.84e-3, Uy 4.78e-3, Uz 2.79e-3, k 2.75e-3, omega 1.76e-3, against limits p 2.5e-3 and 1e-3 for the others. Continuing to 4000 iterations made them worse (p 3.50e-2). The velocity field changed by 58% (relative RMS) between iterations 2000 and 4000. Lower relaxation (p 0.2, U/k/omega 0.4), limitedLinearV 1, and LUST did not converge either. First-order upwind did converge, but it adds numerical diffusion and is not comparable with a and c. A transient pimpleFoam run (Euler, maxCo 0.8, 2 ranks, started from the iteration-2000 field, run to 30 ms) shows a self-sustained oscillation with a period of about 5.5-6 ms and intermittent backflow through up to about 23% of the outlet faces. Panel e is therefore reported from the time-averaged fields over 10-30 ms (80 snapshots), with the same scalarTransportFoam marker passes. Window sensitivity of the averaged result: exit mixing index 0.9959-0.9964, exit wall mean O/F 0.2607-0.2610, peak wall p95 O/F 0.2635-0.2645 across windows 10-30, 18.5-30, 7.5-24.5, and 20-30 ms. The earlier summary entry for panel e (exit mixing index 0.9915) came from an unconverged steady iterate and is superseded.
+
+**Caveat on panel ranking.** The staircased inlet patches do not match the geometric hole areas (for example panel e diesel1 patch area is 1.768 times the geometric area), so the imposed mass flow and O/F differ by panel: imposed O/F is 0.2800 (a), 0.2552 (c), 0.2645 (e), against the design 0.2821. Each panel's exit wall mean O/F sits close to its own imposed O/F, so wall O/F differences between panels partly reflect the inlet discretization, not only the element geometry. Treat the Tier 3 panel ranking as PREDICTED and provisional until the inlet patches are corrected to the design mass flows.
+
+Plot: `plots/mr02_tier3_wall_of.png`.
+
+### 7.2 Platelet header taper optimizer and splash-plate VOF sweep
+Source: `results/platelet_splash_sweep.json`. 3-port platelet header, diesel, 0.015 kg/s total. Maldistribution is the port-to-port spread.
+
+| Case | Feed | Taper ratio | Maldistribution % | Cd overall | dP bar |
+|---|---|---:|---:|---:|---:|
+| opt_platelet_side_r1000 | side | 1.000 | 24.411 | 0.6716 | 0.799 |
+| opt_platelet_side_r0700 | side | 0.700 | 24.682 | 0.6635 | 0.819 |
+| opt_platelet_side_r0500 | side | 0.500 | 22.866 | 0.6525 | 0.846 |
+| opt_platelet_side_r0350 | side | 0.350 | 18.872 | 0.6390 | 0.883 |
+| opt_platelet_side_r0250 | side | 0.250 | 12.729 | 0.6253 | 0.922 |
+| opt_platelet_side_r0200 | side | 0.200 | 7.064 | 0.6156 | 0.951 |
+| opt_platelet_side_r0175 | side | 0.175 | 5.602 | 0.6102 | 0.968 |
+| opt_platelet_side_r0150 | side | 0.150 | 5.808 | 0.6040 | 0.988 |
+| opt_platelet_side_r0120 | side | 0.120 | 11.563 | 0.5957 | 1.015 |
+| opt_platelet_center_r1000 | center | 1.000 | 34.405 | 0.6466 | 0.862 |
+| opt_platelet_center_r0175 | center | 0.175 | 36.060 | 0.6450 | 0.866 |
+| opt_platelet_dual_r1000 | dual-end | 1.000 | 2.871 | 0.7381 | 0.661 |
+
+All 12 runs converged. The best side-fed taper (0.175) gives 5.602%, just above the 5% target. Dual-end feed with a uniform header gives 2.871% and meets the target (stored optimum `opt_platelet_dual_r1000`).
+
+Splash-plate axisymmetric VOF, 1/16 in (1.588 mm) diesel jet at 15.76 m/s, 2.5 ms:
+
+| Case | H/d | Cone half-angle | GOX co-flow | Rim detachment angle deg | Mean Watson error % |
+|---|---:|---:|---:|---:|---:|
+| sweep_splash_Hd15_a0 | 1.5 | 0 | 0 | 0.081 | 13.63 |
+| sweep_splash_Hd20_a0 | 2.0 | 0 | 0 | 0.092 | 13.64 |
+| sweep_splash_Hd30_a0 | 3.0 | 0 | 0 | -1.373 | 13.03 |
+| sweep_splash_Hd20_a15 | 2.0 | 15 | 0 | 13.249 | 14.61 |
+| sweep_splash_Hd20_coflow | 2.0 | 0 | 20 m/s | 19.923 | 11.35 |
+
+Flat plates release the sheet nearly tangent; the 15 deg cone and the 20 m/s annular co-flow turn the sheet downstream. No case wraps around the plate back face.
+
+### 7.3 2.5 deg lean candidate and Avulapati 2012 GOX-assisted doublet benchmark
+Source: `results/lean25_avulapati_summary.json`. 3D VOF, 148,500 cells, 0.40 mm grid, 1.8 ms, J = 0.974.
+
+| Panel | GOX bypass alpha<0.05 % | GOX bypass alpha<0.10 % | Spray deflection deg | Diesel wall clearance mm | Diesel wall contact |
+|---|---:|---:|---:|---:|---|
+| e | 24.04 | 34.57 | 46.8 | 0.30 | yes |
+| c | 30.87 | 43.53 | 49.2 | 1.18 | no |
+| lean25 | 41.54 | 56.90 | 39.7 | -1.12 | yes |
+| a | 51.78 | 64.44 | 31.6 | 3.54 | no |
+
+The 2.5 deg lean candidate has more GOX bypass than panel c and puts diesel on the wall, so panel c stays the best of the four in this coarse-grid VOF comparison (PREDICTED; sheet thickness is sub-cell on the 0.40 mm grid).
+
+Avulapati, Anand and Ravikrishna (ICLASS 2012) 90 deg GOX-assisted doublet, quarter domain, 16,128 cells, 1.5 ms. Sheet thickness at s = 1.5 mm: at u_l = 5.0 m/s (J = 1.484) h_CFD = 0.1492 mm versus Taylor 0.3967 mm (ratio 0.376); at u_l = 15.76 m/s (J = 0.1494) h_CFD = 0.3862 mm (ratio 0.973). Normal deflection 8.54 deg and 21.32 deg. The low-speed case is far from the inviscid Taylor thickness on this grid. A 0.20 mm compressibleInterFoam deck for WSL is exported under `wsl_export/` but has not been solved.
+
+## 8. Tracks 4-9 Modules
+
+- **Track 4, coax shear and pintle generators** (`geometries/coax_shear.py`, `geometries/pintle.py`): axisymmetric wedge case generators. Default coax shear element: post ID 1/16 in (1.587 mm), lip 1/64 in (0.397 mm), GOX gap 1/16 in (1.587 mm); J = 0.429, VR = 7.60, We_g = 8433, Lasheras-Hopfinger L_b/d_i = 9.16 (14.55 mm). Default pintle: OD 1/4 in (6.350 mm), slot 1/64 in (0.397 mm), TMR = 0.467, predicted spray half-angle 47.0 deg. Mesh-verified only at the time of writing.
+- **Track 5, prior-art correlations and benchmarks** (`correlations_prior_art.py`, `literature_benchmarks.py`): cited correlations (SP-8089, Lichtarowicz 1965, Taylor/Hasson-Peck, Ryan, Sweeney, Lefebvre, Avulapati, Xia, Watson 1964, Bajura-Jones, Rupe 1953) with stated validity bounds.
+- **Track 6, 3D platelet and splash-plate generators** (`geometries/platelet_3d.py`, `geometries/splash_plate_3d.py`): 3-shim platelet stack (default slot hydraulic diameter 0.762 mm, Re_dh = 2075) and a 3D splash plate with 4 outer GOX ports of 3/32 in (2.381 mm). Mesh-verified only at the time of writing.
+- **Track 7, mesh convergence and AMR** (`mesh_convergence.py`, `amr_templates.py`): Roache/Celik GCI and `dynamicRefineFvMesh` templates for the alpha.diesel interface.
+- **Track 8, Tenkara bridge and comparison report** (`tenkara_bridge.py`, `dashboard_report.py`): read-only Tenkara YAML bridge. `results/cfd_comparison_report.md` is the cross-injector report. Fix in this milestone: the Tier 3 `panels` key was being filed under the Tier 2 panel section, which left section 9 empty and put `bypass None` in the Tier 2 matrix row. Tier 3 panels now render in section 9.
+- **Track 9, stability, acoustics, wall audit** (`stability_and_acoustic.py`, `prior_art_audit.py`): SP-8089 stiffness band, Helmholtz chug, Hewitt d_o/v, 1.25 in bore Bessel modes, Rupe E_m, SP-8089 fuel-near-wall rule, Tenkara film-cooling screen.
+- Test import fix: `tests/conftest.py` puts the sizing root on `sys.path`, so `pytest sizing/cfd/tests/` collects every module from any working directory.

@@ -1,0 +1,14 @@
+# Etched platelet Tier 1: side-fed manifold feeding three micro-orifices.
+# Only Tier 1 is defined for this family.
+name: platelet_default
+injector_type: platelet
+tier: 1
+n_ports: 3
+orifice_width_m: 0.0008
+orifice_length_m: 0.0032
+pitch_m: 0.0032
+header_height_m: 0.0032
+mdot_total_kg_s: 0.015
+n_procs: 1
+description: >
+  Three-port side-fed etched platelet, diesel, k-omega SST, L/w = 4.

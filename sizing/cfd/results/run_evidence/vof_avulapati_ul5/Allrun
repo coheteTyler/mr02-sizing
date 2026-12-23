@@ -1,0 +1,18 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")" || exit 1
+if [ -f /usr/share/openfoam/etc/controlDict ]; then
+    export WM_PROJECT_DIR=/usr/share/openfoam
+    export FOAM_ETC=/usr/share/openfoam/etc
+else
+    for rc in /usr/lib/openfoam/openfoam*/etc/bashrc /opt/openfoam*/etc/bashrc; do
+        if [ -f "$rc" ]; then source "$rc"; break; fi
+    done
+fi
+blockMesh > log.blockMesh 2>&1
+topoSet > log.topoSet 2>&1
+createPatch -overwrite > log.createPatch 2>&1
+checkMesh > log.checkMesh 2>&1
+decomposePar > log.decomposePar 2>&1
+mpirun -np 4 interFoam -parallel -noFunctionObjects > log.interFoam 2>&1
+reconstructPar > log.reconstructPar 2>&1

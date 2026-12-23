@@ -1,0 +1,19 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p_rgh;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions [1 -1 -2 0 0 0 0];
+internalField uniform 500000.00;
+boundaryField {
+    diesel1 { type fixedFluxPressure; value uniform 500000.00; }
+    diesel2 { type fixedFluxPressure; value uniform 500000.00; }
+    gox { type fixedFluxPressure; value uniform 500000.00; }
+    injectorFace { type fixedFluxPressure; value uniform 500000.00; }
+    outlet { type totalPressure; p0 uniform 500000.00; value uniform 500000.00; }
+}

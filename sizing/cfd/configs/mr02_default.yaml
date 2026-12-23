@@ -1,0 +1,17 @@
+# MR-02 Tier 3 full-chamber cold-flow mixing at the Pc = 5 bar design point.
+# Two elements (0 deg and 180 deg) use hole positions from angled_rows.json.
+name: mr02_default
+injector_type: mr02_doublet_gox
+tier: 3
+pc_bar: 5.0
+panels: [a, c, e]
+chamber_length_m: 0.075
+chamber_id_in: 1.25
+n_procs: 2
+flow_iterations: 400
+scalar_iterations: 120
+sc_t: 0.7
+description: >
+  Steady k-omega SST cold flow (simpleFoam) plus passive fuel mass fraction
+  (scalarTransportFoam) in the 31.75 mm chamber. Diesel inlets are Yf = 1,
+  GOX inlets are Yf = 0, walls are zeroGradient.

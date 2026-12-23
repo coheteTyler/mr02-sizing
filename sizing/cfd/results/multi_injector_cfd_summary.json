@@ -1,0 +1,233 @@
+{
+  "status": "PREDICTED",
+  "openfoam_version": "v1912",
+  "coax_shear": {
+    "status": "PREDICTED",
+    "geometry": {
+      "d_post_id": "1/16 in (1.587 mm)",
+      "lip_thickness": "1/64 in (0.397 mm)",
+      "gox_annulus_gap": "1/16 in (1.587 mm)"
+    },
+    "theory": {
+      "status": "PREDICTED",
+      "d_post_id_callout": "0.0625 in (1.587 mm)",
+      "lip_callout": "0.0156 in (0.397 mm)",
+      "gox_gap_callout": "0.0625 in (1.587 mm)",
+      "u_fuel_m_s": 23.26564648723298,
+      "u_ox_m_s": 176.80565499153772,
+      "J": 0.4286858024052336,
+      "VR": 7.599430133547322,
+      "We_g": 8432.606433213356,
+      "Oh": 0.012243769052859548,
+      "lasheras_hopfinger_Lb_over_di": 9.163928672219486,
+      "lasheras_hopfinger_Lb_mm": 14.547736767148434,
+      "recess_note": "flush",
+      "citation": "Lasheras & Hopfinger (2000), Annu. Rev. Fluid Mech. 32:275-308"
+    },
+    "tier1_steady": {
+      "solver": "simpleFoam",
+      "cells": 1536,
+      "wall_time_s": 6.98,
+      "final_residuals": {
+        "Ux": 9.447343e-08,
+        "Uy": 1.840044e-07,
+        "Uz": 4.082092e-05,
+        "p": 2.55219e-08,
+        "omega": 8.95593e-08,
+        "k": 1.024488e-07
+      },
+      "converged": true,
+      "dp_fuel_bar": -15.8955,
+      "cd_fuel": 0.0
+    },
+    "tier2_vof": {
+      "solver": "interFoam",
+      "cells": 1536,
+      "wall_time_s": 22.82,
+      "vof_log": {
+        "n_steps": 2130,
+        "end_time_s": 0.002,
+        "max_co": 0.976445,
+        "mean_max_co": 0.32508481631072517,
+        "max_alpha_co": 0.494503,
+        "execution_time_s": 22.06,
+        "clock_time_s": 22.0,
+        "completed": true
+      },
+      "snapshots_ms": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "dp_fuel_bar": 2.4947,
+      "cd_fuel": 0.9585,
+      "dp_ox_bar": 0.9696,
+      "cd_ox": 1.0067,
+      "vof_Lb_over_di": 11.566,
+      "vof_Lb_mm": 18.362,
+      "lasheras_hopfinger_Lb_over_di": 9.164,
+      "spray_half_angle_deg": 0.0
+    }
+  },
+  "pintle": {
+    "status": "PREDICTED",
+    "geometry": {
+      "pintle_od": "1/4 in (6.350 mm)",
+      "slot_height": "1/64 in (0.397 mm)",
+      "gox_annulus_gap": "1/16 in (1.587 mm)",
+      "skip_distance": "1/8 in (3.175 mm)"
+    },
+    "theory": {
+      "status": "PREDICTED",
+      "pintle_od_callout": "0.2500 in (6.350 mm)",
+      "slot_height_callout": "0.0156 in (0.397 mm)",
+      "gox_annulus_callout": "0.0625 in (1.587 mm)",
+      "v_radial_m_s": 46.53129297446596,
+      "v_axial_m_s": 353.61130998307556,
+      "TMR": 0.46654215949736866,
+      "LMR": 0.46654215949736866,
+      "blockage_factor": 1.0,
+      "spray_half_angle_deg": 47.00957993737601,
+      "formula": "cos(alpha) = 1 / (1 + TMR)",
+      "citation": "Cheng et al. (2017) / Sakaki et al. (2017), pintle momentum balance"
+    },
+    "tier1_steady": {
+      "solver": "simpleFoam",
+      "cells": 1512,
+      "wall_time_s": 6.75,
+      "final_residuals": {
+        "Ux": 9.586213e-08,
+        "Uy": 2.155219e-06,
+        "Uz": 0.0003299946,
+        "p": 1.839516e-07,
+        "omega": 1.240436e-07,
+        "k": 9.652223e-08
+      },
+      "converged": true,
+      "dp_fuel_bar": 43.4305,
+      "cd_fuel": 0.4595
+    },
+    "tier2_vof": {
+      "solver": "interFoam",
+      "cells": 1512,
+      "wall_time_s": 175.64,
+      "vof_log": {
+        "n_steps": 17180,
+        "end_time_s": 0.002,
+        "max_co": 2.99127,
+        "mean_max_co": 0.3246697304909636,
+        "max_alpha_co": 0.495795,
+        "execution_time_s": 171.84,
+        "clock_time_s": 175.0,
+        "completed": true
+      },
+      "snapshots_ms": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "dp_fuel_bar": 10.7453,
+      "cd_fuel": 0.9237,
+      "dp_ox_bar": 6.1319,
+      "cd_ox": 0.8006,
+      "vof_spray_half_angle_deg": 53.55,
+      "cheng_sakaki_half_angle_deg": 47.01,
+      "angle_diff_deg": 6.54,
+      "max_r_mm": 8.33
+    }
+  },
+  "platelet_3d": {
+    "status": "PREDICTED",
+    "geometry": {
+      "n_slots": 3,
+      "slot_width": "0.020 in (0.508 mm)",
+      "slot_length": "0.060 in (1.524 mm)",
+      "shims": "header 0.020 in / meter 0.015 in / exit 0.040 in"
+    },
+    "theory": {
+      "status": "PREDICTED",
+      "n_slots": 3,
+      "hydraulic_diameter_mm": 0.762,
+      "u_slot_m_s": 7.6258663951184715,
+      "Re_dh": 2075.3250689572415,
+      "expected_dP_bar": 0.5325528291102012,
+      "etch_aspect_ratio": 0.75
+    },
+    "solver": "simpleFoam",
+    "cells": 6744,
+    "wall_time_s": 19.73,
+    "final_residuals": {
+      "Ux": 0.0001858151,
+      "Uy": 0.0007368827,
+      "Uz": 0.0002510352,
+      "p": 7.03819e-06,
+      "omega": 0.0001316278,
+      "k": 0.0003880698
+    },
+    "converged": true,
+    "dp_3d_bar": 0.7375,
+    "cd_3d": 0.5779,
+    "slot_x_centers_mm": [
+      1.016,
+      3.048,
+      5.08
+    ],
+    "slot_uz_mean_m_s": [
+      5.72,
+      8.432,
+      8.928
+    ],
+    "slot_flows_g_s": [
+      3.7504,
+      5.5283,
+      5.8538
+    ],
+    "maldistribution_3d_pct": 41.7,
+    "comparison_2d_baseline": {
+      "tier1_2d_side_fed_pct": 24.4,
+      "tier1_2d_tapered_opt_pct": 5.6,
+      "tier1_2d_dual_end_pct": 2.87
+    }
+  },
+  "splash_plate_3d": {
+    "status": "PREDICTED",
+    "geometry": {
+      "d_diesel": "1/16 in (1.587 mm)",
+      "d_gox_port": "3/32 in (2.381 mm) x 4",
+      "standoff_over_d": 2.0,
+      "plate_width_over_d": 4.0,
+      "gox_cant_deg": 15.0
+    },
+    "solver": "interFoam",
+    "n_procs": 4,
+    "cells": 13764,
+    "wall_time_s": 80.71,
+    "vof_log": {
+      "n_steps": 2866,
+      "end_time_s": 0.0015,
+      "max_co": 0.594494,
+      "mean_max_co": 0.3718750540380254,
+      "max_alpha_co": 0.344503,
+      "execution_time_s": 70.89,
+      "clock_time_s": 79.0,
+      "completed": true
+    },
+    "snapshots_ms": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "u_diesel_m_s": 36.55,
+    "u_gox_m_s": 231.44,
+    "dp_diesel_bar": 5.6548,
+    "cd_diesel": 1.0002,
+    "dp_gox_bar": 1.6756,
+    "cd_gox": 1.0024,
+    "plate_film_wetted_frac": 0.633,
+    "rim_detachment_angle_deg": 29.72,
+    "max_liquid_r_mm": 7.44,
+    "wall_clearance_mm": 8.44,
+    "interfacial_mix_cell_frac": 0.0381,
+    "downstream_gox_ux_mean_m_s": 21.02
+  }
+}

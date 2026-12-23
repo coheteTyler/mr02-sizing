@@ -1,0 +1,15 @@
+# Splash-plate Tier 1: axisymmetric diesel jet onto a flat plate (simpleFoam).
+# Tier 2 VOF is selected by setting tier: 2. This family has no Tier 3.
+name: splash_plate_default
+injector_type: splash_plate
+tier: 1
+pc_bar: 5.0
+jet_drill: 1/16 in
+jet_diameter_m: 0.0015875
+l_over_d: 4.0
+standoff_over_d: 2.0
+plate_diameter_over_d: 8.0
+mdot_kg_s: 0.0195
+n_procs: 1
+description: >
+  1/16 in diesel jet, L/d = 4, H/d = 2, plate D/d = 8, k-omega SST.

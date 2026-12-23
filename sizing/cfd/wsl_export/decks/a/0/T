@@ -1,0 +1,19 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions [0 0 0 1 0 0 0];
+internalField uniform 306.094;
+boundaryField {
+    diesel1 { type fixedValue; value uniform 293.150; }
+    diesel2 { type fixedValue; value uniform 293.150; }
+    gox { type fixedValue; value uniform 306.094; }
+    injectorFace { type zeroGradient; }
+    outlet { type inletOutlet; inletValue uniform 306.094; value uniform 306.094; }
+}

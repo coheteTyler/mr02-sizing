@@ -1,0 +1,22 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+scale 1;
+vertices (
+    (-5.000000e-03 -1.100000e-02 0.000000e+00) (1.650000e-02 -1.100000e-02 0.000000e+00) (1.650000e-02 1.100000e-02 0.000000e+00) (-5.000000e-03 1.100000e-02 0.000000e+00)
+    (-5.000000e-03 -1.100000e-02 2.000000e-02) (1.650000e-02 -1.100000e-02 2.000000e-02) (1.650000e-02 1.100000e-02 2.000000e-02) (-5.000000e-03 1.100000e-02 2.000000e-02)
+);
+blocks ( hex (0 1 2 3 4 5 6 7) (54 55 50) simpleGrading (1 1 1) );
+edges ();
+boundary (
+    injectorFace { type wall; faces ((0 3 2 1)); }
+    outlet { type patch; faces ((4 5 6 7) (0 4 7 3) (1 2 6 5) (0 1 5 4) (3 7 6 2)); }
+);
+mergePatchPairs ();

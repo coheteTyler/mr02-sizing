@@ -1,0 +1,506 @@
+{
+ "openfoam": {
+  "flavor": "esi",
+  "version": "v1912",
+  "n_procs": 4,
+  "flag": "-noFunctionObjects"
+ },
+ "lean25": {
+  "case_dir": "/workspace/mr02/work/sizing/cfd/runs/vof_lean25_lam2p5",
+  "geometry": {
+   "spec": {
+    "lam_deg": 2.5,
+    "chi_deg": 35.0,
+    "td_deg": -15.0,
+    "r_I_in": 0.165,
+    "l_over_d": 4.0,
+    "s_mm": 5.84,
+    "zf_in": 1.0,
+    "pc_bar": 5.0,
+    "psi_deg": 3.060413631547357,
+    "rho_gox_in": 0.45212887633331506
+   },
+   "screen": {
+    "feasible": true,
+    "strict": true,
+    "spacing_score": 2.1096997636453114,
+    "web_min_mm": 2.1096997636453114,
+    "gap_mm": 1.329794265892985,
+    "gap_other_mm": 7.548665996160036,
+    "graze_deg": 37.83681392350623,
+    "on30": 1.0,
+    "on20": 1.0,
+    "hit30": 0.6268486005946176,
+    "cov30": 0.7982859135461995,
+    "clear30_mm": 3.202211122454083,
+    "L1_over_d": 4.0,
+    "L2_over_d": 3.004704738677106,
+    "psi_deg": 3.060413631547357,
+    "rho_in": 0.45212887633331506,
+    "s_over_ls": 0.19742264702551537
+   },
+   "theta_half_deg": 29.999999999999993,
+   "graze_deg": 37.836813923506234,
+   "s_b_m": 0.00584,
+   "points_m": {
+    "H1": [
+     0.0002566821693851662,
+     -0.0020287553902741,
+     0.0
+    ],
+    "H2": [
+     0.005010082560396412,
+     0.001163576846267464,
+     0.0
+    ],
+    "G": [
+     0.011467694824131994,
+     0.0006131220345179174,
+     0.0
+    ],
+    "C": [
+     0.005701064607251738,
+     0.0002547372222135622,
+     0.010188416633945069
+    ],
+    "I": [
+     0.004191,
+     0.0,
+     0.004552778796970041
+    ]
+   },
+   "unit_vectors": {
+    "d1": [
+     0.6195776111204463,
+     0.3194890378384409,
+     0.7169730388929197
+    ],
+    "d2": [
+     -0.171716545628742,
+     -0.24393804272665104,
+     0.9544672122540526
+    ],
+    "d_ox": [
+     -0.4923418306796169,
+     -0.030598083792713747,
+     0.8698639428274157
+    ],
+    "b": [
+     0.2585727067211881,
+     0.04361938736533597,
+     0.9650064789340801
+    ],
+    "f": [
+     0.5540701334970775,
+     -0.8250134992421457,
+     -0.11117109891856308
+    ],
+    "n": [
+     0.7912941567491885,
+     0.5634270805650922,
+     -0.23749417336113296
+    ]
+   },
+   "row_key": "lean25"
+  },
+  "grid": {
+   "dx_target_m": 0.0004,
+   "dims": [
+    54,
+    55,
+    50
+   ],
+   "cells_expected": 148500,
+   "end_time_s": 0.0018,
+   "u_diesel_m_s": 15.76,
+   "u_gox_m_s": 180.5,
+   "momentum_flux_ratio_J": 0.9736862415852189
+  },
+  "row_key": "lean25",
+  "mesh": {
+   "ok": true,
+   "cells": 148500,
+   "max_non_orthogonality": 0.0,
+   "max_skewness": 5.204206e-14,
+   "max_aspect_ratio": 1.004651
+  },
+  "vof": {
+   "n_steps": 2845,
+   "end_time_s": 0.0018,
+   "max_co": 0.5149338,
+   "mean_max_co": 0.37288486374978036,
+   "max_alpha_co": 0.4388649,
+   "execution_time_s": 1362.85,
+   "clock_time_s": 2558.0,
+   "completed": true
+  },
+  "snapshots_ms": [
+   1.2,
+   1.5,
+   1.8
+  ],
+  "patch_areas_mm2": {
+   "diesel1": 3.026,
+   "diesel2": 2.23,
+   "gox": 14.493
+  },
+  "s_b_mm": 5.84,
+  "graze_deg": 37.8,
+  "phi_pre_alpha05_deg": 57.4,
+  "phi_pre_alpha01_deg": 68.0,
+  "phi_post_alpha01_deg": 49.4,
+  "gox_bypass_vof_a005_pct": 41.54,
+  "gox_bypass_vof_a010_pct": 56.9,
+  "gox_fast_momentum_past_sheet_pct": 87.1,
+  "spray_deflection_deg": 39.7,
+  "sheet_normal_shift_mm": -1.39,
+  "max_diesel_r_mm": 16.99,
+  "diesel_wall_clearance_mm": -1.12,
+  "max_gox_r_mm": 11.59,
+  "gox_wall_clearance_mm": 4.29,
+  "wall_hit_diesel": true,
+  "alpha_min": -3.221113523333334e-07,
+  "alpha_max": 1.0
+ },
+ "comparison_to_milestone2": {
+  "source": "results/milestone2_summary.json",
+  "panels": {
+   "a": {
+    "phi_pre_alpha05_deg": 64.1,
+    "phi_pre_alpha01_deg": 67.4,
+    "phi_post_alpha01_deg": 42.1,
+    "gox_bypass_vof_a005_pct": 51.78,
+    "gox_bypass_vof_a010_pct": 64.44,
+    "spray_deflection_deg": 31.6,
+    "diesel_wall_clearance_mm": 3.54,
+    "gox_wall_clearance_mm": 3.53,
+    "sheet_normal_shift_mm": -2.17,
+    "wall_hit_diesel": false
+   },
+   "c": {
+    "phi_pre_alpha05_deg": 51.2,
+    "phi_pre_alpha01_deg": 66.9,
+    "phi_post_alpha01_deg": 44.8,
+    "gox_bypass_vof_a005_pct": 30.87,
+    "gox_bypass_vof_a010_pct": 43.53,
+    "spray_deflection_deg": 49.2,
+    "diesel_wall_clearance_mm": 1.18,
+    "gox_wall_clearance_mm": 4.32,
+    "sheet_normal_shift_mm": -1.51,
+    "wall_hit_diesel": false
+   },
+   "e": {
+    "phi_pre_alpha05_deg": 55.2,
+    "phi_pre_alpha01_deg": 66.0,
+    "phi_post_alpha01_deg": 38.8,
+    "gox_bypass_vof_a005_pct": 24.04,
+    "gox_bypass_vof_a010_pct": 34.57,
+    "spray_deflection_deg": 46.8,
+    "diesel_wall_clearance_mm": 0.3,
+    "gox_wall_clearance_mm": 5.04,
+    "sheet_normal_shift_mm": -1.99,
+    "wall_hit_diesel": true
+   },
+   "lean25": {
+    "phi_pre_alpha05_deg": 57.4,
+    "phi_pre_alpha01_deg": 68.0,
+    "phi_post_alpha01_deg": 49.4,
+    "gox_bypass_vof_a005_pct": 41.54,
+    "gox_bypass_vof_a010_pct": 56.9,
+    "spray_deflection_deg": 39.7,
+    "diesel_wall_clearance_mm": -1.12,
+    "gox_wall_clearance_mm": 4.29,
+    "sheet_normal_shift_mm": -1.39,
+    "wall_hit_diesel": true
+   }
+  },
+  "lean25_minus_panel": {
+   "a": {
+    "phi_pre_alpha05_deg": -6.7,
+    "phi_pre_alpha01_deg": 0.6,
+    "phi_post_alpha01_deg": 7.3,
+    "gox_bypass_vof_a005_pct": -10.24,
+    "gox_bypass_vof_a010_pct": -7.54,
+    "spray_deflection_deg": 8.1,
+    "diesel_wall_clearance_mm": -4.66,
+    "gox_wall_clearance_mm": 0.76,
+    "sheet_normal_shift_mm": 0.78
+   },
+   "c": {
+    "phi_pre_alpha05_deg": 6.2,
+    "phi_pre_alpha01_deg": 1.1,
+    "phi_post_alpha01_deg": 4.6,
+    "gox_bypass_vof_a005_pct": 10.67,
+    "gox_bypass_vof_a010_pct": 13.37,
+    "spray_deflection_deg": -9.5,
+    "diesel_wall_clearance_mm": -2.3,
+    "gox_wall_clearance_mm": -0.03,
+    "sheet_normal_shift_mm": 0.12
+   },
+   "e": {
+    "phi_pre_alpha05_deg": 2.2,
+    "phi_pre_alpha01_deg": 2.0,
+    "phi_post_alpha01_deg": 10.6,
+    "gox_bypass_vof_a005_pct": 17.5,
+    "gox_bypass_vof_a010_pct": 22.33,
+    "spray_deflection_deg": -7.1,
+    "diesel_wall_clearance_mm": -1.42,
+    "gox_wall_clearance_mm": -0.75,
+    "sheet_normal_shift_mm": 0.6
+   }
+  },
+  "bypass_a005_ascending": [
+   "e",
+   "c",
+   "lean25",
+   "a"
+  ]
+ },
+ "avulapati_2012": {
+  "reference": "Avulapati, Anand and Ravikrishna, ICLASS 2012, Contribution 1215",
+  "paper_inputs": {
+   "d_liquid_m": 0.00076,
+   "d_gas_m": 0.0011,
+   "included_angles_deg": [
+    60,
+    90,
+    120
+   ],
+   "simulated_included_angle_deg": 90,
+   "liquid_speed_range_m_s": [
+    1.8,
+    7.3
+   ],
+   "gas_flow_lpm_at_90deg_smd": 10.0
+  },
+  "modeling": {
+   "free_jet_l_over_d": 4.0,
+   "free_jet_length_note": "Abstract does not state the orifice-to-impingement distance; L/d = 4 matches the MR-02 diesel jets.",
+   "liquid": "water at 20 C, 1 atm (abstract does not name the liquid)",
+   "gas": "dry air at 20 C, 1 atm; speed = 10 L/min divided by the 1.1 mm orifice area",
+   "gravity": "omitted, consistent with the MR-02 VOF cases",
+   "domain": "quarter domain, symmetry on the sheet plane and the jet plane",
+   "h_definition": "symmetry-completed integral of alpha along the sheet normal (mass thickness)",
+   "deflection_definition": "atan2(alpha-weighted |U_normal|, alpha-weighted downstream U) for liquid downstream of impingement",
+   "breakup_definition": "first station along the centerline where max alpha falls below 0.1 after the sheet has reached alpha 0.2"
+  },
+  "inputs_low_5ms": {
+   "u_liquid_m_s": 5.0,
+   "u_gas_m_s": 175.37734775966427,
+   "d_liquid_m": 0.00076,
+   "d_gas_m": 0.0011,
+   "included_angle_deg": 90.0,
+   "half_angle_deg": 45.0,
+   "l_over_d": 4.0,
+   "free_jet_length_m": 0.00304,
+   "gas_flow_lpm": 10.0,
+   "gas_flow_m3_s": 0.00016666666666666666,
+   "gas_area_m2": 9.503317777109124e-07,
+   "z_imp_m": 0.002149604614807105,
+   "x_h_m": 0.0021496046148071044,
+   "d_liquid": [
+    -0.7071067811865475,
+    0.0,
+    0.7071067811865476
+   ],
+   "dx_m": 0.0003,
+   "grid": [
+    18,
+    28,
+    32
+   ],
+   "x_max_m": 0.005399999999999999,
+   "y_max_m": 0.0084,
+   "z_max_m": 0.0096,
+   "end_time_s": 0.0015,
+   "station_m": 0.0015,
+   "rho_liquid": 998.2,
+   "mu_liquid": 0.0010016,
+   "sigma_liquid": 0.07275,
+   "nu_liquid": 1.0034061310358645e-06,
+   "rho_gas": 1.2040847588826422,
+   "mu_gas": 1.813322120356043e-05,
+   "nu_gas": 1.505975478037573e-05,
+   "momentum_flux_ratio_J": 1.4840429866634677,
+   "we_liquid": 260.6982817869416,
+   "re_liquid": 3787.1006389776358,
+   "liquid": "water_20C_1atm",
+   "gas": "air_20C_1atm",
+   "kinematic_sheet_reach_mm": 4.46
+  },
+  "inputs_15p76ms": {
+   "u_liquid_m_s": 15.76,
+   "u_gas_m_s": 175.37734775966427,
+   "d_liquid_m": 0.00076,
+   "d_gas_m": 0.0011,
+   "included_angle_deg": 90.0,
+   "half_angle_deg": 45.0,
+   "l_over_d": 4.0,
+   "free_jet_length_m": 0.00304,
+   "gas_flow_lpm": 10.0,
+   "gas_flow_m3_s": 0.00016666666666666666,
+   "gas_area_m2": 9.503317777109124e-07,
+   "z_imp_m": 0.002149604614807105,
+   "x_h_m": 0.0021496046148071044,
+   "d_liquid": [
+    -0.7071067811865475,
+    0.0,
+    0.7071067811865476
+   ],
+   "dx_m": 0.0003,
+   "grid": [
+    18,
+    28,
+    32
+   ],
+   "x_max_m": 0.005399999999999999,
+   "y_max_m": 0.0084,
+   "z_max_m": 0.0096,
+   "end_time_s": 0.0015,
+   "station_m": 0.0015,
+   "rho_liquid": 998.2,
+   "mu_liquid": 0.0010016,
+   "sigma_liquid": 0.07275,
+   "nu_liquid": 1.0034061310358645e-06,
+   "rho_gas": 1.2040847588826422,
+   "mu_gas": 1.813322120356043e-05,
+   "nu_gas": 1.505975478037573e-05,
+   "momentum_flux_ratio_J": 0.1493736740615365,
+   "we_liquid": 2590.0645421745708,
+   "re_liquid": 11936.941214057508,
+   "liquid": "water_20C_1atm",
+   "gas": "air_20C_1atm",
+   "kinematic_sheet_reach_mm": 20.6
+  },
+  "low_5ms": {
+   "mesh": {
+    "ok": true,
+    "cells": 16128,
+    "max_non_orthogonality": 0.0,
+    "max_skewness": 2.424252e-14,
+    "max_aspect_ratio": 1.0
+   },
+   "vof": {
+    "n_steps": 1965,
+    "end_time_s": 0.0015,
+    "max_co": 0.5094034,
+    "mean_max_co": 0.31158905616128213,
+    "max_alpha_co": 0.2657715,
+    "execution_time_s": 42.54,
+    "clock_time_s": 42.0,
+    "completed": true
+   },
+   "time_s": 0.0015,
+   "u_liquid_m_s": 5.0,
+   "u_gas_m_s": 175.377,
+   "momentum_flux_ratio_J": 1.484,
+   "we_liquid": 260.7,
+   "re_liquid": 3787.1,
+   "station_mm": 1.5,
+   "h_cfd_mm": 0.1492,
+   "h_taylor_mm": 0.3967,
+   "h_cfd_over_taylor": 0.376,
+   "phi_sheet_plane_deg": 47.73,
+   "phi_jet_plane_deg": 26.57,
+   "y_half_mm": 1.65,
+   "x_half_mm": 0.75,
+   "spread_clipped": false,
+   "normal_deflection_deg": 8.54,
+   "sheet_uz_m_s": 7.051,
+   "liquid_speed_m_s": 8.368,
+   "centerline_breakup_s_mm": 1.6,
+   "centerline_intact_through_window": false,
+   "liquid_max_s_mm": 4.9,
+   "alpha_min": -1.253213e-12,
+   "alpha_max": 1.0,
+   "patch_areas_mm2": {
+    "liquidInlet": 0.27,
+    "gasInlet": 0.27
+   },
+   "kinematic_sheet_reach_mm": 4.46,
+   "dx_mm": 0.3,
+   "grid": [
+    18,
+    28,
+    32
+   ]
+  },
+  "mr02_15p76ms": {
+   "mesh": {
+    "ok": true,
+    "cells": 16128,
+    "max_non_orthogonality": 0.0,
+    "max_skewness": 2.424252e-14,
+    "max_aspect_ratio": 1.0
+   },
+   "vof": {
+    "n_steps": 2009,
+    "end_time_s": 0.0015,
+    "max_co": 0.5092976,
+    "mean_max_co": 0.3361245119905449,
+    "max_alpha_co": 0.2762787,
+    "execution_time_s": 43.15,
+    "clock_time_s": 43.0,
+    "completed": true
+   },
+   "time_s": 0.0015,
+   "u_liquid_m_s": 15.76,
+   "u_gas_m_s": 175.377,
+   "momentum_flux_ratio_J": 0.1494,
+   "we_liquid": 2590.06,
+   "re_liquid": 11936.9,
+   "station_mm": 1.5,
+   "h_cfd_mm": 0.3862,
+   "h_taylor_mm": 0.3967,
+   "h_cfd_over_taylor": 0.973,
+   "phi_sheet_plane_deg": 47.73,
+   "phi_jet_plane_deg": 16.7,
+   "y_half_mm": 1.65,
+   "x_half_mm": 0.45,
+   "spread_clipped": false,
+   "normal_deflection_deg": 21.32,
+   "sheet_uz_m_s": 11.83,
+   "liquid_speed_m_s": 14.158,
+   "centerline_breakup_s_mm": 6.4,
+   "centerline_intact_through_window": false,
+   "liquid_max_s_mm": 7.3,
+   "alpha_min": -2.134964e-09,
+   "alpha_max": 1.0,
+   "patch_areas_mm2": {
+    "liquidInlet": 0.27,
+    "gasInlet": 0.27
+   },
+   "kinematic_sheet_reach_mm": 20.6,
+   "dx_mm": 0.3,
+   "grid": [
+    18,
+    28,
+    32
+   ]
+  }
+ },
+ "wsl_fine_grid": {
+  "dx_m": 0.0002,
+  "solver": "compressibleInterFoam",
+  "panels": [
+   "a",
+   "c",
+   "e",
+   "lean25"
+  ],
+  "core_counts": [
+   8,
+   16
+  ],
+  "validated_panel": "lean25",
+  "validated_case": "/workspace/mr02/work/sizing/cfd/wsl_export/decks/lean25",
+  "mesh": {
+   "ok": true,
+   "cells": 1188000,
+   "max_non_orthogonality": 0.0,
+   "max_skewness": 1.040836e-13,
+   "max_aspect_ratio": 1.004651
+  },
+  "cells_expected": 1188000
+ }
+}

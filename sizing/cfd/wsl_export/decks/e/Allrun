@@ -1,0 +1,27 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")" || exit 1
+if [ -f /usr/share/openfoam/etc/controlDict ]; then
+    export WM_PROJECT_DIR=/usr/share/openfoam
+    export FOAM_ETC=/usr/share/openfoam/etc
+else
+    for rc in /usr/lib/openfoam/openfoam*/etc/bashrc /opt/openfoam*/etc/bashrc "$HOME"/OpenFOAM/OpenFOAM-*/etc/bashrc; do
+        if [ -f "$rc" ]; then
+            source "$rc"
+            break
+        fi
+    done
+fi
+NP="${NP:-8}"
+case "$NP" in
+    8|16) cp "system/decomposeParDict.${NP}" system/decomposeParDict ;;
+    *) echo "Set NP to 8 or 16 (got ${NP})" >&2; exit 1 ;;
+esac
+blockMesh > log.blockMesh 2>&1
+topoSet > log.topoSet 2>&1
+createPatch -overwrite > log.createPatch 2>&1
+checkMesh > log.checkMesh 2>&1
+decomposePar -force > log.decomposePar 2>&1
+# Debian OpenFOAM v1912: OSHA1stream aborts if runtime functionObjects load.
+mpirun -np "$NP" compressibleInterFoam -parallel -noFunctionObjects > log.compressibleInterFoam 2>&1
+reconstructPar > log.reconstructPar 2>&1

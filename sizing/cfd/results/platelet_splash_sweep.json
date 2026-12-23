@@ -1,0 +1,2715 @@
+{
+  "schema": "platelet_splash_sweep_v1",
+  "openfoam": {
+    "flavor": "esi",
+    "version": "v1912"
+  },
+  "fluid_liquid": {
+    "name": "Diesel_No2",
+    "rho": 846.9,
+    "nu": 2.8e-06,
+    "sigma": 0.0279
+  },
+  "config": {
+    "platelet": {
+      "n_ports": 3,
+      "orifice_width_m": 0.0008,
+      "orifice_length_m": 0.0032,
+      "pitch_m": 0.0032,
+      "header_height_m": 0.0032,
+      "channel_depth_m": 0.0008,
+      "mdot_total_kg_s": 0.015,
+      "max_iter": 700,
+      "taper_ratios": [
+        1.0,
+        0.7,
+        0.5,
+        0.35,
+        0.25,
+        0.15
+      ],
+      "center_taper_ratios": [
+        1.0
+      ],
+      "dual_taper_ratios": [
+        1.0
+      ],
+      "maldistribution_target_pct": 5.0
+    },
+    "splash": {
+      "jet_diameter_m": 0.0015875,
+      "u_jet_m_s": 15.76,
+      "plate_diameter_over_d": 8.0,
+      "end_time_s": 0.0025,
+      "n_procs": 1,
+      "cases": [
+        {
+          "name": "sweep_splash_Hd15_a0",
+          "standoff_over_d": 1.5,
+          "cone_half_angle_deg": 0.0,
+          "u_coflow_m_s": 0.0
+        },
+        {
+          "name": "sweep_splash_Hd20_a0",
+          "standoff_over_d": 2.0,
+          "cone_half_angle_deg": 0.0,
+          "u_coflow_m_s": 0.0
+        },
+        {
+          "name": "sweep_splash_Hd30_a0",
+          "standoff_over_d": 3.0,
+          "cone_half_angle_deg": 0.0,
+          "u_coflow_m_s": 0.0
+        },
+        {
+          "name": "sweep_splash_Hd20_a15",
+          "standoff_over_d": 2.0,
+          "cone_half_angle_deg": 15.0,
+          "u_coflow_m_s": 0.0
+        },
+        {
+          "name": "sweep_splash_Hd20_coflow",
+          "standoff_over_d": 2.0,
+          "cone_half_angle_deg": 0.0,
+          "u_coflow_m_s": 20.0
+        }
+      ]
+    }
+  },
+  "platelet_optimizer": {
+    "target_maldistribution_pct": 5.0,
+    "target_met": true,
+    "optimum_name": "opt_platelet_dual_r1000",
+    "cases": [
+      {
+        "name": "opt_platelet_side_r0150",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_side_r0150",
+        "feed": "side-fed",
+        "feed_key": "side",
+        "taper_ratio": 0.15,
+        "geometry": {
+          "feed": "side-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 0.15,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.00048,
+            "mm": 0.48000000000000004,
+            "in": 0.01889763779527559,
+            "nearest_64th_in": "1/64 in"
+          },
+          "header_length": {
+            "m": 0.012800000000000002,
+            "mm": 12.800000000000002,
+            "in": 0.5039370078740159,
+            "nearest_64th_in": "1/2 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": 0.0,
+          "x_max_mm": 12.800000000000002,
+          "x_stations_mm": [
+            0.0,
+            3.2,
+            4.0,
+            6.4,
+            7.200000000000001,
+            9.600000000000001,
+            10.400000000000002,
+            12.800000000000002
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            2.897777777777778,
+            1.9911111111111115,
+            1.688888888888889,
+            0.7822222222222224,
+            0.48000000000000004,
+            0.48000000000000004
+          ],
+          "ports": [
+            {
+              "x_left_mm": 3.2,
+              "x_right_mm": 4.0,
+              "width": {
+                "m": 0.0007999999999999999,
+                "mm": 0.7999999999999999,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 6.4,
+              "x_right_mm": 7.200000000000001,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 9.600000000000001,
+              "x_right_mm": 10.400000000000002,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.014999999255991,
+        "Cd_overall": 0.6040183871656774,
+        "dP_bar": 0.9876829809548261,
+        "dP_pa": 98768.2980954826,
+        "mass_error_pct": 7.960859774445857e-06,
+        "port_flow_pct": [
+          32.82163066877858,
+          34.55717127716443,
+          32.621198054057
+        ],
+        "maldistribution_pct": 5.807919669322289,
+        "converged": true,
+        "iterations": 675,
+        "final_residuals": {
+          "Ux": 6.2846982e-06,
+          "Uy": 9.9245789e-06,
+          "p": 2.4406568e-07,
+          "omega": 6.1866839e-06,
+          "k": 4.1077283e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2176,
+          "max_non_orthogonality": 20.01596,
+          "max_skewness": 0.74921797,
+          "max_aspect_ratio": 2.9166667
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 1.6916138279993902
+      },
+      {
+        "name": "opt_platelet_side_r0250",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_side_r0250",
+        "feed": "side-fed",
+        "feed_key": "side",
+        "taper_ratio": 0.25,
+        "geometry": {
+          "feed": "side-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 0.25,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "header_length": {
+            "m": 0.012800000000000002,
+            "mm": 12.800000000000002,
+            "in": 0.5039370078740159,
+            "nearest_64th_in": "1/2 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": 0.0,
+          "x_max_mm": 12.800000000000002,
+          "x_stations_mm": [
+            0.0,
+            3.2,
+            4.0,
+            6.4,
+            7.200000000000001,
+            9.600000000000001,
+            10.400000000000002,
+            12.800000000000002
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            2.9333333333333336,
+            2.1333333333333333,
+            1.866666666666667,
+            1.0666666666666667,
+            0.8,
+            0.8
+          ],
+          "ports": [
+            {
+              "x_left_mm": 3.2,
+              "x_right_mm": 4.0,
+              "width": {
+                "m": 0.0007999999999999999,
+                "mm": 0.7999999999999999,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 6.4,
+              "x_right_mm": 7.200000000000001,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 9.600000000000001,
+              "x_right_mm": 10.400000000000002,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.0149999989536477,
+        "Cd_overall": 0.6253047402182405,
+        "dP_bar": 0.9215829465145402,
+        "dP_pa": 92158.29465145402,
+        "mass_error_pct": 9.976481711110241e-06,
+        "port_flow_pct": [
+          31.1315323404687,
+          33.49388117499264,
+          35.37458648453866
+        ],
+        "maldistribution_pct": 12.72916243220988,
+        "converged": true,
+        "iterations": 696,
+        "final_residuals": {
+          "Ux": 5.1594513e-06,
+          "Uy": 9.7432183e-06,
+          "p": 4.4181655e-07,
+          "omega": 8.5567358e-06,
+          "k": 3.8405841e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2176,
+          "max_non_orthogonality": 17.818889,
+          "max_skewness": 0.68040389,
+          "max_aspect_ratio": 2.5952381
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 1.643888522999987
+      },
+      {
+        "name": "opt_platelet_side_r0350",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_side_r0350",
+        "feed": "side-fed",
+        "feed_key": "side",
+        "taper_ratio": 0.35,
+        "geometry": {
+          "feed": "side-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 0.35,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.00112,
+            "mm": 1.1199999999999999,
+            "in": 0.04409448818897638,
+            "nearest_64th_in": "3/64 in"
+          },
+          "header_length": {
+            "m": 0.012800000000000002,
+            "mm": 12.800000000000002,
+            "in": 0.5039370078740159,
+            "nearest_64th_in": "1/2 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": 0.0,
+          "x_max_mm": 12.800000000000002,
+          "x_stations_mm": [
+            0.0,
+            3.2,
+            4.0,
+            6.4,
+            7.200000000000001,
+            9.600000000000001,
+            10.400000000000002,
+            12.800000000000002
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            2.968888888888889,
+            2.275555555555556,
+            2.0444444444444447,
+            1.3511111111111112,
+            1.1199999999999999,
+            1.1199999999999999
+          ],
+          "ports": [
+            {
+              "x_left_mm": 3.2,
+              "x_right_mm": 4.0,
+              "width": {
+                "m": 0.0007999999999999999,
+                "mm": 0.7999999999999999,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 6.4,
+              "x_right_mm": 7.200000000000001,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 9.600000000000001,
+              "x_right_mm": 10.400000000000002,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.015000001243665299,
+        "Cd_overall": 0.6389656986002593,
+        "dP_bar": 0.882597950882969,
+        "dP_pa": 88259.7950882969,
+        "mass_error_pct": 5.290301819191408e-06,
+        "port_flow_pct": [
+          30.18579982802655,
+          33.33758739260663,
+          36.47661277936683
+        ],
+        "maldistribution_pct": 18.872438854020828,
+        "converged": true,
+        "iterations": 993,
+        "final_residuals": {
+          "Ux": 1.3753661e-06,
+          "Uy": 1.7350515e-06,
+          "p": 2.7982043e-07,
+          "omega": 3.4229347e-06,
+          "k": 1.1192295e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2176,
+          "max_non_orthogonality": 15.566318,
+          "max_skewness": 0.60519605,
+          "max_aspect_ratio": 2.5539683
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 2.0749094120001246
+      },
+      {
+        "name": "opt_platelet_side_r0500",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_side_r0500",
+        "feed": "side-fed",
+        "feed_key": "side",
+        "taper_ratio": 0.5,
+        "geometry": {
+          "feed": "side-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 0.5,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.0016,
+            "mm": 1.6,
+            "in": 0.06299212598425197,
+            "nearest_64th_in": "1/16 in"
+          },
+          "header_length": {
+            "m": 0.012800000000000002,
+            "mm": 12.800000000000002,
+            "in": 0.5039370078740159,
+            "nearest_64th_in": "1/2 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": 0.0,
+          "x_max_mm": 12.800000000000002,
+          "x_stations_mm": [
+            0.0,
+            3.2,
+            4.0,
+            6.4,
+            7.200000000000001,
+            9.600000000000001,
+            10.400000000000002,
+            12.800000000000002
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            3.0222222222222226,
+            2.488888888888889,
+            2.3111111111111113,
+            1.777777777777778,
+            1.6,
+            1.6
+          ],
+          "ports": [
+            {
+              "x_left_mm": 3.2,
+              "x_right_mm": 4.0,
+              "width": {
+                "m": 0.0007999999999999999,
+                "mm": 0.7999999999999999,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 6.4,
+              "x_right_mm": 7.200000000000001,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 9.600000000000001,
+              "x_right_mm": 10.400000000000002,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.014999998409091,
+        "Cd_overall": 0.6525185937299093,
+        "dP_bar": 0.8463150362808977,
+        "dP_pa": 84631.50362808976,
+        "mass_error_pct": 1.3606859601589785e-05,
+        "port_flow_pct": [
+          29.401040712272014,
+          33.57576723534602,
+          37.02319205238196
+        ],
+        "maldistribution_pct": 22.866454020329837,
+        "converged": true,
+        "iterations": 934,
+        "final_residuals": {
+          "Ux": 1.3693545e-06,
+          "Uy": 1.2000805e-06,
+          "p": 4.3158619e-06,
+          "omega": 2.7584571e-06,
+          "k": 2.5510328e-06
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2176,
+          "max_non_orthogonality": 12.094757,
+          "max_skewness": 0.48119345,
+          "max_aspect_ratio": 2.4920635
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 2.4579780640005993
+      },
+      {
+        "name": "opt_platelet_side_r0700",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_side_r0700",
+        "feed": "side-fed",
+        "feed_key": "side",
+        "taper_ratio": 0.7,
+        "geometry": {
+          "feed": "side-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 0.7,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.00224,
+            "mm": 2.2399999999999998,
+            "in": 0.08818897637795275,
+            "nearest_64th_in": "3/32 in"
+          },
+          "header_length": {
+            "m": 0.012800000000000002,
+            "mm": 12.800000000000002,
+            "in": 0.5039370078740159,
+            "nearest_64th_in": "1/2 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": 0.0,
+          "x_max_mm": 12.800000000000002,
+          "x_stations_mm": [
+            0.0,
+            3.2,
+            4.0,
+            6.4,
+            7.200000000000001,
+            9.600000000000001,
+            10.400000000000002,
+            12.800000000000002
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            3.0933333333333333,
+            2.7733333333333334,
+            2.6666666666666665,
+            2.3466666666666667,
+            2.2399999999999998,
+            2.2399999999999998
+          ],
+          "ports": [
+            {
+              "x_left_mm": 3.2,
+              "x_right_mm": 4.0,
+              "width": {
+                "m": 0.0007999999999999999,
+                "mm": 0.7999999999999999,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 6.4,
+              "x_right_mm": 7.200000000000001,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 9.600000000000001,
+              "x_right_mm": 10.400000000000002,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.014999999208564601,
+        "Cd_overall": 0.6635057790015162,
+        "dP_bar": 0.8185184377591833,
+        "dP_pa": 81851.84377591833,
+        "mass_error_pct": 8.277035751757932e-06,
+        "port_flow_pct": [
+          28.931929828160897,
+          33.90886167849156,
+          37.159208493347535
+        ],
+        "maldistribution_pct": 24.681835995559904,
+        "converged": true,
+        "iterations": 1120,
+        "final_residuals": {
+          "Ux": 2.2207745e-06,
+          "Uy": 1.9729974e-06,
+          "p": 3.2776712e-06,
+          "omega": 3.3649091e-06,
+          "k": 2.3373494e-06
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2176,
+          "max_non_orthogonality": 7.3264067,
+          "max_skewness": 0.29811926,
+          "max_aspect_ratio": 2.4095238
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 2.833906660000139
+      },
+      {
+        "name": "opt_platelet_side_r1000",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_side_r1000",
+        "feed": "side-fed",
+        "feed_key": "side",
+        "taper_ratio": 1.0,
+        "geometry": {
+          "feed": "side-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 1.0,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "header_length": {
+            "m": 0.012800000000000002,
+            "mm": 12.800000000000002,
+            "in": 0.5039370078740159,
+            "nearest_64th_in": "1/2 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": 0.0,
+          "x_max_mm": 12.800000000000002,
+          "x_stations_mm": [
+            0.0,
+            3.2,
+            4.0,
+            6.4,
+            7.200000000000001,
+            9.600000000000001,
+            10.400000000000002,
+            12.800000000000002
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2
+          ],
+          "ports": [
+            {
+              "x_left_mm": 3.2,
+              "x_right_mm": 4.0,
+              "width": {
+                "m": 0.0007999999999999999,
+                "mm": 0.7999999999999999,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 6.4,
+              "x_right_mm": 7.200000000000001,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 9.600000000000001,
+              "x_right_mm": 10.400000000000002,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.0150000267997197,
+        "Cd_overall": 0.6715701141247867,
+        "dP_bar": 0.798981570247469,
+        "dP_pa": 79898.15702474689,
+        "mass_error_pct": 0.00017566399271250665,
+        "port_flow_pct": [
+          28.80516540356742,
+          34.25280128498178,
+          36.94203331145081
+        ],
+        "maldistribution_pct": 24.410603723650166,
+        "converged": true,
+        "iterations": 700,
+        "final_residuals": {
+          "Ux": 5.5408259e-06,
+          "Uy": 5.9880751e-06,
+          "p": 0.00025893357,
+          "omega": 7.0156195e-06,
+          "k": 2.0154593e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2176,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 8.9253072e-14,
+          "max_aspect_ratio": 2.2857143
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 3.018617961000018
+      },
+      {
+        "name": "opt_platelet_side_r0120",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_side_r0120",
+        "feed": "side-fed",
+        "feed_key": "side",
+        "taper_ratio": 0.12,
+        "geometry": {
+          "feed": "side-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 0.12,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.000384,
+            "mm": 0.384,
+            "in": 0.015118110236220473,
+            "nearest_64th_in": "1/64 in"
+          },
+          "header_length": {
+            "m": 0.012800000000000002,
+            "mm": 12.800000000000002,
+            "in": 0.5039370078740159,
+            "nearest_64th_in": "1/2 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": 0.0,
+          "x_max_mm": 12.800000000000002,
+          "x_stations_mm": [
+            0.0,
+            3.2,
+            4.0,
+            6.4,
+            7.200000000000001,
+            9.600000000000001,
+            10.400000000000002,
+            12.800000000000002
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            2.887111111111111,
+            1.9484444444444449,
+            1.6355555555555559,
+            0.6968888888888892,
+            0.384,
+            0.384
+          ],
+          "ports": [
+            {
+              "x_left_mm": 3.2,
+              "x_right_mm": 4.0,
+              "width": {
+                "m": 0.0007999999999999999,
+                "mm": 0.7999999999999999,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 6.4,
+              "x_right_mm": 7.200000000000001,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 9.600000000000001,
+              "x_right_mm": 10.400000000000002,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.0150000000724026,
+        "Cd_overall": 0.5957348987162252,
+        "dP_bar": 1.015340832454469,
+        "dP_pa": 101534.0832454469,
+        "mass_error_pct": 2.5181159299840657e-06,
+        "port_flow_pct": [
+          33.542616602939155,
+          35.155901998470085,
+          31.301481398590752
+        ],
+        "maldistribution_pct": 11.563261799638,
+        "converged": true,
+        "iterations": 738,
+        "final_residuals": {
+          "Ux": 6.5458427e-06,
+          "Uy": 9.8679347e-06,
+          "p": 4.2858587e-07,
+          "omega": 5.1608739e-06,
+          "k": 3.5602905e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2176,
+          "max_non_orthogonality": 20.663609,
+          "max_skewness": 0.76858448,
+          "max_aspect_ratio": 3.6458333
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 1.7901009280003564
+      },
+      {
+        "name": "opt_platelet_side_r0200",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_side_r0200",
+        "feed": "side-fed",
+        "feed_key": "side",
+        "taper_ratio": 0.2,
+        "geometry": {
+          "feed": "side-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 0.2,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.00064,
+            "mm": 0.64,
+            "in": 0.02519685039370079,
+            "nearest_64th_in": "1/32 in"
+          },
+          "header_length": {
+            "m": 0.012800000000000002,
+            "mm": 12.800000000000002,
+            "in": 0.5039370078740159,
+            "nearest_64th_in": "1/2 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": 0.0,
+          "x_max_mm": 12.800000000000002,
+          "x_stations_mm": [
+            0.0,
+            3.2,
+            4.0,
+            6.4,
+            7.200000000000001,
+            9.600000000000001,
+            10.400000000000002,
+            12.800000000000002
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            2.9155555555555557,
+            2.062222222222222,
+            1.7777777777777781,
+            0.9244444444444447,
+            0.64,
+            0.64
+          ],
+          "ports": [
+            {
+              "x_left_mm": 3.2,
+              "x_right_mm": 4.0,
+              "width": {
+                "m": 0.0007999999999999999,
+                "mm": 0.7999999999999999,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 6.4,
+              "x_right_mm": 7.200000000000001,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 9.600000000000001,
+              "x_right_mm": 10.400000000000002,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.0149999978450556,
+        "Cd_overall": 0.6156327347387999,
+        "dP_bar": 0.9507676552713976,
+        "dP_pa": 95076.76552713977,
+        "mass_error_pct": 1.7367095491632574e-05,
+        "port_flow_pct": [
+          31.873135899293047,
+          33.898901432576515,
+          34.22796266813044
+        ],
+        "maldistribution_pct": 7.064480306512168,
+        "converged": true,
+        "iterations": 681,
+        "final_residuals": {
+          "Ux": 6.0730309e-06,
+          "Uy": 9.9996986e-06,
+          "p": 4.1935674e-07,
+          "omega": 1.2428017e-05,
+          "k": 4.0134378e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2176,
+          "max_non_orthogonality": 18.924645,
+          "max_skewness": 0.71562503,
+          "max_aspect_ratio": 2.615873
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 1.6512061260000337
+      },
+      {
+        "name": "opt_platelet_side_r0175",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_side_r0175",
+        "feed": "side-fed",
+        "feed_key": "side",
+        "taper_ratio": 0.175,
+        "geometry": {
+          "feed": "side-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 0.175,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.00056,
+            "mm": 0.5599999999999999,
+            "in": 0.02204724409448819,
+            "nearest_64th_in": "1/64 in"
+          },
+          "header_length": {
+            "m": 0.012800000000000002,
+            "mm": 12.800000000000002,
+            "in": 0.5039370078740159,
+            "nearest_64th_in": "1/2 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": 0.0,
+          "x_max_mm": 12.800000000000002,
+          "x_stations_mm": [
+            0.0,
+            3.2,
+            4.0,
+            6.4,
+            7.200000000000001,
+            9.600000000000001,
+            10.400000000000002,
+            12.800000000000002
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            2.9066666666666667,
+            2.0266666666666673,
+            1.7333333333333336,
+            0.8533333333333335,
+            0.5599999999999999,
+            0.5599999999999999
+          ],
+          "ports": [
+            {
+              "x_left_mm": 3.2,
+              "x_right_mm": 4.0,
+              "width": {
+                "m": 0.0007999999999999999,
+                "mm": 0.7999999999999999,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 6.4,
+              "x_right_mm": 7.200000000000001,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 9.600000000000001,
+              "x_right_mm": 10.400000000000002,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.014999996253730502,
+        "Cd_overall": 0.6102321568258247,
+        "dP_bar": 0.9676705772783261,
+        "dP_pa": 96767.05772783261,
+        "mass_error_pct": 2.797592915736696e-05,
+        "port_flow_pct": [
+          32.309018606843395,
+          34.176291971517344,
+          33.514689421639254
+        ],
+        "maldistribution_pct": 5.601820094021847,
+        "converged": true,
+        "iterations": 660,
+        "final_residuals": {
+          "Ux": 5.4635625e-06,
+          "Uy": 9.8654754e-06,
+          "p": 3.0840302e-07,
+          "omega": 6.3720044e-06,
+          "k": 3.7665845e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2176,
+          "max_non_orthogonality": 19.472139,
+          "max_skewness": 0.73262638,
+          "max_aspect_ratio": 2.6261905
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 1.68284485499953
+      },
+      {
+        "name": "opt_platelet_center_r0175",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_center_r0175",
+        "feed": "center-fed",
+        "feed_key": "center",
+        "taper_ratio": 0.175,
+        "geometry": {
+          "feed": "center-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 0.175,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.00056,
+            "mm": 0.5599999999999999,
+            "in": 0.02204724409448819,
+            "nearest_64th_in": "1/64 in"
+          },
+          "header_length": {
+            "m": 0.013600000000000001,
+            "mm": 13.600000000000001,
+            "in": 0.5354330708661418,
+            "nearest_64th_in": "17/32 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": -6.800000000000001,
+          "x_max_mm": 6.800000000000001,
+          "x_stations_mm": [
+            -6.800000000000001,
+            -3.6000000000000005,
+            -2.8,
+            -1.6,
+            -0.4,
+            0.4,
+            1.6,
+            2.8,
+            3.6000000000000005,
+            6.800000000000001
+          ],
+          "header_height_at_stations_mm": [
+            0.5600000000000002,
+            0.5600000000000002,
+            1.146666666666667,
+            2.0266666666666673,
+            2.9066666666666667,
+            2.9066666666666667,
+            2.0266666666666673,
+            1.146666666666667,
+            0.5600000000000002,
+            0.5600000000000002
+          ],
+          "ports": [
+            {
+              "x_left_mm": -3.6000000000000005,
+              "x_right_mm": -2.8,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": -0.4,
+              "x_right_mm": 0.4,
+              "width": {
+                "m": 0.0008,
+                "mm": 0.8,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 2.8,
+              "x_right_mm": 3.6000000000000005,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.014999999609995198,
+        "Cd_overall": 0.6449668839843247,
+        "dP_bar": 0.8662496599430448,
+        "dP_pa": 86624.96599430448,
+        "mass_error_pct": 3.3424319777457403e-06,
+        "port_flow_pct": [
+          29.326288912974903,
+          41.34614835737309,
+          29.327562729652012
+        ],
+        "maldistribution_pct": 36.059578333194565,
+        "converged": true,
+        "iterations": 987,
+        "final_residuals": {
+          "Ux": 9.9188008e-06,
+          "Uy": 5.3481396e-06,
+          "p": 2.6588793e-06,
+          "omega": 6.9533281e-06,
+          "k": 2.7485381e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2608,
+          "max_non_orthogonality": 36.174481,
+          "max_skewness": 0.83234355,
+          "max_aspect_ratio": 5.0333333
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 2.3627799369996865
+      },
+      {
+        "name": "opt_platelet_center_r1000",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_center_r1000",
+        "feed": "center-fed",
+        "feed_key": "center",
+        "taper_ratio": 1.0,
+        "geometry": {
+          "feed": "center-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 1.0,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "header_length": {
+            "m": 0.013600000000000001,
+            "mm": 13.600000000000001,
+            "in": 0.5354330708661418,
+            "nearest_64th_in": "17/32 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": -6.800000000000001,
+          "x_max_mm": 6.800000000000001,
+          "x_stations_mm": [
+            -6.800000000000001,
+            -3.6000000000000005,
+            -2.8,
+            -1.6,
+            -0.4,
+            0.4,
+            1.6,
+            2.8,
+            3.6000000000000005,
+            6.800000000000001
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2
+          ],
+          "ports": [
+            {
+              "x_left_mm": -3.6000000000000005,
+              "x_right_mm": -2.8,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": -0.4,
+              "x_right_mm": 0.4,
+              "width": {
+                "m": 0.0008,
+                "mm": 0.8,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 2.8,
+              "x_right_mm": 3.6000000000000005,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 6.918614948636202,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.0150000124583151,
+        "Cd_overall": 0.6466170312005068,
+        "dP_bar": 0.8618354916959824,
+        "dP_pa": 86183.54916959823,
+        "mass_error_pct": 8.231303339637263e-05,
+        "port_flow_pct": [
+          29.51681168047196,
+          40.97580097395067,
+          29.507387345577374
+        ],
+        "maldistribution_pct": 34.405240885119866,
+        "converged": true,
+        "iterations": 700,
+        "final_residuals": {
+          "Ux": 4.0573351e-05,
+          "Uy": 1.1437737e-05,
+          "p": 7.122089e-05,
+          "omega": 1.0130161e-05,
+          "k": 2.7315597e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2608,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 4.4626536e-14,
+          "max_aspect_ratio": 3.2
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 6.918614948636202,
+          "inlet_patches": [
+            "inlet"
+          ]
+        },
+        "wall_time_s": 3.5418643940001857
+      },
+      {
+        "name": "opt_platelet_dual_r1000",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_dual_r1000",
+        "feed": "dual-fed",
+        "feed_key": "dual",
+        "taper_ratio": 1.0,
+        "geometry": {
+          "feed": "dual-fed",
+          "n_ports": 3,
+          "taper_ratio_h_end_over_h_inlet": 1.0,
+          "orifice_width": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "orifice_length": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "orifice_l_over_w": 4.0,
+          "pitch": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "channel_depth": {
+            "m": 0.0008,
+            "mm": 0.8,
+            "in": 0.031496062992125984,
+            "nearest_64th_in": "1/32 in"
+          },
+          "h_inlet": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "h_end": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "header_length": {
+            "m": 0.013600000000000001,
+            "mm": 13.600000000000001,
+            "in": 0.5354330708661418,
+            "nearest_64th_in": "17/32 in"
+          },
+          "inlet_width": {
+            "m": 0.0032,
+            "mm": 3.2,
+            "in": 0.12598425196850394,
+            "nearest_64th_in": "1/8 in"
+          },
+          "x_min_mm": -6.800000000000001,
+          "x_max_mm": 6.800000000000001,
+          "x_stations_mm": [
+            -6.800000000000001,
+            -3.6000000000000005,
+            -2.8,
+            -0.4,
+            0.4,
+            2.8,
+            3.6000000000000005,
+            6.800000000000001
+          ],
+          "header_height_at_stations_mm": [
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2,
+            3.2
+          ],
+          "ports": [
+            {
+              "x_left_mm": -3.6000000000000005,
+              "x_right_mm": -2.8,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": -0.4,
+              "x_right_mm": 0.4,
+              "width": {
+                "m": 0.0008,
+                "mm": 0.8,
+                "in": 0.031496062992125984,
+                "nearest_64th_in": "1/32 in"
+              }
+            },
+            {
+              "x_left_mm": 2.8,
+              "x_right_mm": 3.6000000000000005,
+              "width": {
+                "m": 0.0008000000000000004,
+                "mm": 0.8000000000000004,
+                "in": 0.031496062992126,
+                "nearest_64th_in": "1/32 in"
+              }
+            }
+          ],
+          "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+        },
+        "rho": 846.9,
+        "nu": 2.8e-06,
+        "u_in_m_s": 3.459307474318101,
+        "re_orf": 2635.662837575696,
+        "area_orf_total_m2": 1.9200000000000003e-06,
+        "mdot_set_kg_s": 0.015,
+        "mdot_cfd_kg_s": 0.014999998146551998,
+        "Cd_overall": 0.7380780395117067,
+        "dP_bar": 0.661474729651417,
+        "dP_pa": 66147.4729651417,
+        "mass_error_pct": 1.4679601963040736e-06,
+        "port_flow_pct": [
+          33.01455495844406,
+          33.97127293841919,
+          33.01417210313675
+        ],
+        "maldistribution_pct": 2.8713025058473147,
+        "converged": true,
+        "iterations": 230,
+        "final_residuals": {
+          "Ux": 8.6212537e-06,
+          "Uy": 6.753789e-06,
+          "p": 9.9981595e-05,
+          "omega": 9.4522255e-06,
+          "k": 2.9885249e-05
+        },
+        "mesh": {
+          "ok": true,
+          "cells": 2288,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 4.4626536e-14,
+          "max_aspect_ratio": 2.2857143
+        },
+        "extract_meta": {
+          "rho": 846.9,
+          "n_ports": 3,
+          "area_orf_total_m2": 1.9200000000000003e-06,
+          "u_in": 3.459307474318101,
+          "inlet_patches": [
+            "inlet_0",
+            "inlet_1"
+          ]
+        },
+        "wall_time_s": 1.5238194499997917
+      }
+    ],
+    "reference_tier1_case": "runs/platelet_3port_diesel",
+    "reference_note": "Uniform side-fed 3-port maldistribution in milestone1_summary.json platelet_tier1 is the prior uniform-header result this sweep starts from.",
+    "optimum": {
+      "name": "opt_platelet_dual_r1000",
+      "feed": "dual-fed",
+      "taper_ratio": 1.0,
+      "geometry": {
+        "feed": "dual-fed",
+        "n_ports": 3,
+        "taper_ratio_h_end_over_h_inlet": 1.0,
+        "orifice_width": {
+          "m": 0.0008,
+          "mm": 0.8,
+          "in": 0.031496062992125984,
+          "nearest_64th_in": "1/32 in"
+        },
+        "orifice_length": {
+          "m": 0.0032,
+          "mm": 3.2,
+          "in": 0.12598425196850394,
+          "nearest_64th_in": "1/8 in"
+        },
+        "orifice_l_over_w": 4.0,
+        "pitch": {
+          "m": 0.0032,
+          "mm": 3.2,
+          "in": 0.12598425196850394,
+          "nearest_64th_in": "1/8 in"
+        },
+        "channel_depth": {
+          "m": 0.0008,
+          "mm": 0.8,
+          "in": 0.031496062992125984,
+          "nearest_64th_in": "1/32 in"
+        },
+        "h_inlet": {
+          "m": 0.0032,
+          "mm": 3.2,
+          "in": 0.12598425196850394,
+          "nearest_64th_in": "1/8 in"
+        },
+        "h_end": {
+          "m": 0.0032,
+          "mm": 3.2,
+          "in": 0.12598425196850394,
+          "nearest_64th_in": "1/8 in"
+        },
+        "header_length": {
+          "m": 0.013600000000000001,
+          "mm": 13.600000000000001,
+          "in": 0.5354330708661418,
+          "nearest_64th_in": "17/32 in"
+        },
+        "inlet_width": {
+          "m": 0.0032,
+          "mm": 3.2,
+          "in": 0.12598425196850394,
+          "nearest_64th_in": "1/8 in"
+        },
+        "x_min_mm": -6.800000000000001,
+        "x_max_mm": 6.800000000000001,
+        "x_stations_mm": [
+          -6.800000000000001,
+          -3.6000000000000005,
+          -2.8,
+          -0.4,
+          0.4,
+          2.8,
+          3.6000000000000005,
+          6.800000000000001
+        ],
+        "header_height_at_stations_mm": [
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2
+        ],
+        "ports": [
+          {
+            "x_left_mm": -3.6000000000000005,
+            "x_right_mm": -2.8,
+            "width": {
+              "m": 0.0008000000000000004,
+              "mm": 0.8000000000000004,
+              "in": 0.031496062992126,
+              "nearest_64th_in": "1/32 in"
+            }
+          },
+          {
+            "x_left_mm": -0.4,
+            "x_right_mm": 0.4,
+            "width": {
+              "m": 0.0008,
+              "mm": 0.8,
+              "in": 0.031496062992125984,
+              "nearest_64th_in": "1/32 in"
+            }
+          },
+          {
+            "x_left_mm": 2.8,
+            "x_right_mm": 3.6000000000000005,
+            "width": {
+              "m": 0.0008000000000000004,
+              "mm": 0.8000000000000004,
+              "in": 0.031496062992126,
+              "nearest_64th_in": "1/32 in"
+            }
+          }
+        ],
+        "length_note": "millimetre and inch values are exact conversions of the SI geometry; nearest_64th_in is the closest 1/64 inch shop label and is not the meshed size"
+      },
+      "Cd_overall": 0.7380780395117067,
+      "dP_bar": 0.661474729651417,
+      "mass_error_pct": 1.4679601963040736e-06,
+      "port_flow_pct": [
+        33.01455495844406,
+        33.97127293841919,
+        33.01417210313675
+      ],
+      "maldistribution_pct": 2.8713025058473147,
+      "converged": true,
+      "case_dir": "/workspace/mr02/work/sizing/cfd/runs/opt_platelet_dual_r1000"
+    }
+  },
+  "splash_sweep": {
+    "cases": [
+      {
+        "name": "sweep_splash_Hd15_a0",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/sweep_splash_Hd15_a0",
+        "standoff_over_d": 1.5,
+        "cone_half_angle_deg": 0.0,
+        "u_jet_m_s": 15.76,
+        "u_coflow_m_s": 0.0,
+        "jet_diameter_m": 0.0015875,
+        "jet_diameter_mm": 1.5875,
+        "jet_diameter_in": 0.0625,
+        "standoff_mm": 2.3812499999999996,
+        "plate_radius_mm": 6.35,
+        "re_d": 8935.357142857143,
+        "we_d": 11968.895904516128,
+        "film_profile": [
+          {
+            "r_m": 0.002106,
+            "r_mm": 2.106,
+            "h_cfd_m": 0.00016822674651905946,
+            "h_cfd_mm": 0.16822674651905944,
+            "h_inviscid_m": 0.00014958192367046534,
+            "h_watson_m": 0.00016041415982471913,
+            "h_watson_mm": 0.16041415982471913,
+            "diff_vs_watson_pct": 4.870260021233138,
+            "u_sheet_cfd_m_s": 13.537345585093442,
+            "u_r_watson_m_s": 14.695779472475637
+          },
+          {
+            "r_m": 0.003091,
+            "r_mm": 3.091,
+            "h_cfd_m": 0.00012606456409148414,
+            "h_cfd_mm": 0.12606456409148414,
+            "h_inviscid_m": 0.00010191508613717243,
+            "h_watson_m": 0.00011503824658355587,
+            "h_watson_mm": 0.11503824658355587,
+            "diff_vs_watson_pct": 9.584914439668129,
+            "u_sheet_cfd_m_s": 12.335953437525582,
+            "u_r_watson_m_s": 13.962154372330575
+          },
+          {
+            "r_m": 0.004103,
+            "r_mm": 4.103,
+            "h_cfd_m": 0.0001048999119936418,
+            "h_cfd_mm": 0.1048999119936418,
+            "h_inviscid_m": 7.677785309529612e-05,
+            "h_watson_m": 9.189743195763945e-05,
+            "h_watson_mm": 0.09189743195763944,
+            "diff_vs_watson_pct": 14.148904663620971,
+            "u_sheet_cfd_m_s": 11.1348382193878,
+            "u_r_watson_m_s": 13.167059612064358
+          },
+          {
+            "r_m": 0.004879,
+            "r_mm": 4.879,
+            "h_cfd_m": 9.56265681993154e-05,
+            "h_cfd_mm": 0.09562656819931539,
+            "h_inviscid_m": 6.456641345562616e-05,
+            "h_watson_m": 8.105389586326292e-05,
+            "h_watson_mm": 0.08105389586326292,
+            "diff_vs_watson_pct": 17.978990622037976,
+            "u_sheet_cfd_m_s": 10.306102982406632,
+            "u_r_watson_m_s": 12.554198230980683
+          },
+          {
+            "r_m": 0.005939,
+            "r_mm": 5.939,
+            "h_cfd_m": 8.660000750801922e-05,
+            "h_cfd_mm": 0.08660000750801922,
+            "h_inviscid_m": 5.304252083684122e-05,
+            "h_watson_m": 7.12330611351715e-05,
+            "h_watson_mm": 0.0712330611351715,
+            "diff_vs_watson_pct": 21.572772709693727,
+            "u_sheet_cfd_m_s": 9.311198244979558,
+            "u_r_watson_m_s": 11.73542334229218
+          }
+        ],
+        "mean_abs_watson_error_pct": 13.631168491250786,
+        "rim_detachment_angle_deg": 0.08116981819582791,
+        "radial_sheet_speed_m_s": 10.85572332534389,
+        "axial_sheet_speed_m_s": 0.04345150722519191,
+        "coanda_wrap_around": false,
+        "backface_max_alpha": 4.089075e-35,
+        "backface_alpha_gt_0p3_cells": 0,
+        "liquid_r_max_mm": 12.250116564999999,
+        "time_s": 0.0025,
+        "mesh": {
+          "ok": true,
+          "cells": 1800,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 0.3307965,
+          "max_aspect_ratio": 44.98887
+        },
+        "vof": {
+          "n_steps": 1297,
+          "end_time_s": 0.0025,
+          "max_co": 0.5608497,
+          "mean_max_co": 0.4940354829672447,
+          "max_alpha_co": 0.5061402,
+          "execution_time_s": 14.35,
+          "clock_time_s": 15.0,
+          "completed": true,
+          "wall_time_s": 15.076338703999681
+        },
+        "completed": true,
+        "wall_time_s": 15.161016471000039,
+        "extract_meta": {
+          "jet_diameter_m": 0.0015875,
+          "standoff_m": 0.0023812499999999997,
+          "cone_half_angle_deg": 0.0,
+          "plate_radius_m": 0.00635,
+          "x_back_m": 0.00396875,
+          "r_dom_m": 0.0127,
+          "nu_liquid": 2.8e-06,
+          "u_jet_m_s": 15.76
+        }
+      },
+      {
+        "name": "sweep_splash_Hd20_a0",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/sweep_splash_Hd20_a0",
+        "standoff_over_d": 2.0,
+        "cone_half_angle_deg": 0.0,
+        "u_jet_m_s": 15.76,
+        "u_coflow_m_s": 0.0,
+        "jet_diameter_m": 0.0015875,
+        "jet_diameter_mm": 1.5875,
+        "jet_diameter_in": 0.0625,
+        "standoff_mm": 3.175,
+        "plate_radius_mm": 6.35,
+        "re_d": 8935.357142857143,
+        "we_d": 11968.895904516128,
+        "film_profile": [
+          {
+            "r_m": 0.002106,
+            "r_mm": 2.106,
+            "h_cfd_m": 0.00016660298465842212,
+            "h_cfd_mm": 0.1666029846584221,
+            "h_inviscid_m": 0.00014958192367046534,
+            "h_watson_m": 0.00016041415982471913,
+            "h_watson_mm": 0.16041415982471913,
+            "diff_vs_watson_pct": 3.8580290171798857,
+            "u_sheet_cfd_m_s": 13.876194578544013,
+            "u_r_watson_m_s": 14.695779472475637
+          },
+          {
+            "r_m": 0.003091,
+            "r_mm": 3.091,
+            "h_cfd_m": 0.00012742132690455322,
+            "h_cfd_mm": 0.1274213269045532,
+            "h_inviscid_m": 0.00010191508613717243,
+            "h_watson_m": 0.00011503824658355587,
+            "h_watson_mm": 0.11503824658355587,
+            "diff_vs_watson_pct": 10.764315946004212,
+            "u_sheet_cfd_m_s": 12.37644149281528,
+            "u_r_watson_m_s": 13.962154372330575
+          },
+          {
+            "r_m": 0.004103,
+            "r_mm": 4.103,
+            "h_cfd_m": 0.00010489287054787066,
+            "h_cfd_mm": 0.10489287054787066,
+            "h_inviscid_m": 7.677785309529612e-05,
+            "h_watson_m": 9.189743195763945e-05,
+            "h_watson_mm": 0.09189743195763944,
+            "diff_vs_watson_pct": 14.14124237576249,
+            "u_sheet_cfd_m_s": 11.25117847216168,
+            "u_r_watson_m_s": 13.167059612064358
+          },
+          {
+            "r_m": 0.004879,
+            "r_mm": 4.879,
+            "h_cfd_m": 9.56050839760212e-05,
+            "h_cfd_mm": 0.0956050839760212,
+            "h_inviscid_m": 6.456641345562616e-05,
+            "h_watson_m": 8.105389586326292e-05,
+            "h_watson_mm": 0.08105389586326292,
+            "diff_vs_watson_pct": 17.952484526229277,
+            "u_sheet_cfd_m_s": 10.446657060921048,
+            "u_r_watson_m_s": 12.554198230980683
+          },
+          {
+            "r_m": 0.005939,
+            "r_mm": 5.939,
+            "h_cfd_m": 8.652268637452338e-05,
+            "h_cfd_mm": 0.08652268637452337,
+            "h_inviscid_m": 5.304252083684122e-05,
+            "h_watson_m": 7.12330611351715e-05,
+            "h_watson_mm": 0.0712330611351715,
+            "diff_vs_watson_pct": 21.46422601485336,
+            "u_sheet_cfd_m_s": 9.460830441616901,
+            "u_r_watson_m_s": 11.73542334229218
+          }
+        ],
+        "mean_abs_watson_error_pct": 13.636059576005845,
+        "rim_detachment_angle_deg": 0.09166431429922554,
+        "radial_sheet_speed_m_s": 10.728033178621137,
+        "axial_sheet_speed_m_s": 0.041703040317836934,
+        "coanda_wrap_around": false,
+        "backface_max_alpha": 1.056759e-28,
+        "backface_alpha_gt_0p3_cells": 0,
+        "liquid_r_max_mm": 12.250116564999999,
+        "time_s": 0.0025,
+        "mesh": {
+          "ok": true,
+          "cells": 1800,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 0.3307965,
+          "max_aspect_ratio": 33.74165
+        },
+        "vof": {
+          "n_steps": 1172,
+          "end_time_s": 0.0025,
+          "max_co": 0.563023,
+          "mean_max_co": 0.4919132120255863,
+          "max_alpha_co": 0.5071441,
+          "execution_time_s": 13.3,
+          "clock_time_s": 13.0,
+          "completed": true,
+          "wall_time_s": 14.022477634999632
+        },
+        "completed": true,
+        "wall_time_s": 14.102361078000285,
+        "extract_meta": {
+          "jet_diameter_m": 0.0015875,
+          "standoff_m": 0.003175,
+          "cone_half_angle_deg": 0.0,
+          "plate_radius_m": 0.00635,
+          "x_back_m": 0.004762499999999999,
+          "r_dom_m": 0.0127,
+          "nu_liquid": 2.8e-06,
+          "u_jet_m_s": 15.76
+        }
+      },
+      {
+        "name": "sweep_splash_Hd30_a0",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/sweep_splash_Hd30_a0",
+        "standoff_over_d": 3.0,
+        "cone_half_angle_deg": 0.0,
+        "u_jet_m_s": 15.76,
+        "u_coflow_m_s": 0.0,
+        "jet_diameter_m": 0.0015875,
+        "jet_diameter_mm": 1.5875,
+        "jet_diameter_in": 0.0625,
+        "standoff_mm": 4.762499999999999,
+        "plate_radius_mm": 6.35,
+        "re_d": 8935.357142857143,
+        "we_d": 11968.895904516128,
+        "film_profile": [
+          {
+            "r_m": 0.002106,
+            "r_mm": 2.106,
+            "h_cfd_m": 0.00016175731102858259,
+            "h_cfd_mm": 0.1617573110285826,
+            "h_inviscid_m": 0.00014958192367046534,
+            "h_watson_m": 0.00016041415982471913,
+            "h_watson_mm": 0.16041415982471913,
+            "diff_vs_watson_pct": 0.8373021467251291,
+            "u_sheet_cfd_m_s": 14.421861505046836,
+            "u_r_watson_m_s": 14.695779472475637
+          },
+          {
+            "r_m": 0.003091,
+            "r_mm": 3.091,
+            "h_cfd_m": 0.00012159646116640463,
+            "h_cfd_mm": 0.12159646116640463,
+            "h_inviscid_m": 0.00010191508613717243,
+            "h_watson_m": 0.00011503824658355587,
+            "h_watson_mm": 0.11503824658355587,
+            "diff_vs_watson_pct": 5.700899290120289,
+            "u_sheet_cfd_m_s": 13.277690157798189,
+            "u_r_watson_m_s": 13.962154372330575
+          },
+          {
+            "r_m": 0.004103,
+            "r_mm": 4.103,
+            "h_cfd_m": 0.00010386618189152499,
+            "h_cfd_mm": 0.103866181891525,
+            "h_inviscid_m": 7.677785309529612e-05,
+            "h_watson_m": 9.189743195763945e-05,
+            "h_watson_mm": 0.09189743195763944,
+            "diff_vs_watson_pct": 13.024030899364627,
+            "u_sheet_cfd_m_s": 11.645774017138914,
+            "u_r_watson_m_s": 13.167059612064358
+          },
+          {
+            "r_m": 0.004879,
+            "r_mm": 4.879,
+            "h_cfd_m": 9.655128953841847e-05,
+            "h_cfd_mm": 0.09655128953841847,
+            "h_inviscid_m": 6.456641345562616e-05,
+            "h_watson_m": 8.105389586326292e-05,
+            "h_watson_mm": 0.08105389586326292,
+            "diff_vs_watson_pct": 19.119862790185298,
+            "u_sheet_cfd_m_s": 10.49629432050516,
+            "u_r_watson_m_s": 12.554198230980683
+          },
+          {
+            "r_m": 0.005939,
+            "r_mm": 5.939,
+            "h_cfd_m": 9.008771484416756e-05,
+            "h_cfd_mm": 0.09008771484416757,
+            "h_inviscid_m": 5.304252083684122e-05,
+            "h_watson_m": 7.12330611351715e-05,
+            "h_watson_mm": 0.0712330611351715,
+            "diff_vs_watson_pct": 26.468964562982308,
+            "u_sheet_cfd_m_s": 9.291395919187053,
+            "u_r_watson_m_s": 11.73542334229218
+          }
+        ],
+        "mean_abs_watson_error_pct": 13.03021193787553,
+        "rim_detachment_angle_deg": -1.3728050762803643,
+        "radial_sheet_speed_m_s": 10.79472561187436,
+        "axial_sheet_speed_m_s": -0.2865174429114733,
+        "coanda_wrap_around": false,
+        "backface_max_alpha": 1.118599e-23,
+        "backface_alpha_gt_0p3_cells": 0,
+        "liquid_r_max_mm": 9.234357460999998,
+        "time_s": 0.0025,
+        "mesh": {
+          "ok": true,
+          "cells": 1800,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 0.3307965,
+          "max_aspect_ratio": 22.49443
+        },
+        "vof": {
+          "n_steps": 1000,
+          "end_time_s": 0.0025,
+          "max_co": 0.5630693,
+          "mean_max_co": 0.48905182088955523,
+          "max_alpha_co": 0.5194771,
+          "execution_time_s": 11.06,
+          "clock_time_s": 11.0,
+          "completed": true,
+          "wall_time_s": 11.866369252999903
+        },
+        "completed": true,
+        "wall_time_s": 11.941329514000245,
+        "extract_meta": {
+          "jet_diameter_m": 0.0015875,
+          "standoff_m": 0.004762499999999999,
+          "cone_half_angle_deg": 0.0,
+          "plate_radius_m": 0.00635,
+          "x_back_m": 0.00635,
+          "r_dom_m": 0.0127,
+          "nu_liquid": 2.8e-06,
+          "u_jet_m_s": 15.76
+        }
+      },
+      {
+        "name": "sweep_splash_Hd20_a15",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/sweep_splash_Hd20_a15",
+        "standoff_over_d": 2.0,
+        "cone_half_angle_deg": 15.0,
+        "u_jet_m_s": 15.76,
+        "u_coflow_m_s": 0.0,
+        "jet_diameter_m": 0.0015875,
+        "jet_diameter_mm": 1.5875,
+        "jet_diameter_in": 0.0625,
+        "standoff_mm": 3.175,
+        "plate_radius_mm": 6.35,
+        "re_d": 8935.357142857143,
+        "we_d": 11968.895904516128,
+        "film_profile": [
+          {
+            "r_m": 0.002106,
+            "r_mm": 2.106,
+            "h_cfd_m": 0.00016677098025121405,
+            "h_cfd_mm": 0.16677098025121406,
+            "h_inviscid_m": 0.00014958192367046534,
+            "h_watson_m": 0.00016041415982471913,
+            "h_watson_mm": 0.16041415982471913,
+            "diff_vs_watson_pct": 3.9627551791193945,
+            "u_sheet_cfd_m_s": 14.008105426593492,
+            "u_r_watson_m_s": 14.695779472475637
+          },
+          {
+            "r_m": 0.003091,
+            "r_mm": 3.091,
+            "h_cfd_m": 0.0001278734616008071,
+            "h_cfd_mm": 0.12787346160080712,
+            "h_inviscid_m": 0.00010191508613717243,
+            "h_watson_m": 0.00011503824658355587,
+            "h_watson_mm": 0.11503824658355587,
+            "diff_vs_watson_pct": 11.15734583795888,
+            "u_sheet_cfd_m_s": 12.60066400081263,
+            "u_r_watson_m_s": 13.962154372330575
+          },
+          {
+            "r_m": 0.004103,
+            "r_mm": 4.103,
+            "h_cfd_m": 0.0001074813664505537,
+            "h_cfd_mm": 0.1074813664505537,
+            "h_inviscid_m": 7.677785309529612e-05,
+            "h_watson_m": 9.189743195763945e-05,
+            "h_watson_mm": 0.09189743195763944,
+            "diff_vs_watson_pct": 16.957965158479876,
+            "u_sheet_cfd_m_s": 11.497158229951062,
+            "u_r_watson_m_s": 13.167059612064358
+          },
+          {
+            "r_m": 0.004879,
+            "r_mm": 4.879,
+            "h_cfd_m": 9.747366741943288e-05,
+            "h_cfd_mm": 0.09747366741943288,
+            "h_inviscid_m": 6.456641345562616e-05,
+            "h_watson_m": 8.105389586326292e-05,
+            "h_watson_mm": 0.08105389586326292,
+            "diff_vs_watson_pct": 20.257843723970947,
+            "u_sheet_cfd_m_s": 10.756413560033002,
+            "u_r_watson_m_s": 12.554198230980683
+          },
+          {
+            "r_m": 0.005939,
+            "r_mm": 5.939,
+            "h_cfd_m": 8.600238100613729e-05,
+            "h_cfd_mm": 0.08600238100613729,
+            "h_inviscid_m": 5.304252083684122e-05,
+            "h_watson_m": 7.12330611351715e-05,
+            "h_watson_mm": 0.0712330611351715,
+            "diff_vs_watson_pct": 20.733799215703517,
+            "u_sheet_cfd_m_s": 9.701341843795335,
+            "u_r_watson_m_s": 11.73542334229218
+          }
+        ],
+        "mean_abs_watson_error_pct": 14.613941823046522,
+        "rim_detachment_angle_deg": 13.249126723643073,
+        "radial_sheet_speed_m_s": 8.983120091450319,
+        "axial_sheet_speed_m_s": 2.8165723764045167,
+        "coanda_wrap_around": false,
+        "backface_max_alpha": 5.132036e-23,
+        "backface_alpha_gt_0p3_cells": 0,
+        "liquid_r_max_mm": 6.208787113500001,
+        "time_s": 0.0025,
+        "mesh": {
+          "ok": true,
+          "cells": 1800,
+          "max_non_orthogonality": 14.95707,
+          "max_skewness": 0.3307965,
+          "max_aspect_ratio": 21.96868
+        },
+        "vof": {
+          "n_steps": 1128,
+          "end_time_s": 0.0025,
+          "max_co": 0.5708282,
+          "mean_max_co": 0.49003722671688077,
+          "max_alpha_co": 0.5268439,
+          "execution_time_s": 14.11,
+          "clock_time_s": 14.0,
+          "completed": true,
+          "wall_time_s": 14.826325097000336
+        },
+        "completed": true,
+        "wall_time_s": 14.913438732000031,
+        "extract_meta": {
+          "jet_diameter_m": 0.0015875,
+          "standoff_m": 0.003175,
+          "cone_half_angle_deg": 15.0,
+          "plate_radius_m": 0.00635,
+          "x_back_m": 0.006463977371937629,
+          "r_dom_m": 0.0127,
+          "nu_liquid": 2.8e-06,
+          "u_jet_m_s": 15.76
+        }
+      },
+      {
+        "name": "sweep_splash_Hd20_coflow",
+        "case_dir": "/workspace/mr02/work/sizing/cfd/runs/sweep_splash_Hd20_coflow",
+        "standoff_over_d": 2.0,
+        "cone_half_angle_deg": 0.0,
+        "u_jet_m_s": 15.76,
+        "u_coflow_m_s": 20.0,
+        "jet_diameter_m": 0.0015875,
+        "jet_diameter_mm": 1.5875,
+        "jet_diameter_in": 0.0625,
+        "standoff_mm": 3.175,
+        "plate_radius_mm": 6.35,
+        "re_d": 8935.357142857143,
+        "we_d": 11968.895904516128,
+        "film_profile": [
+          {
+            "r_m": 0.002106,
+            "r_mm": 2.106,
+            "h_cfd_m": 0.00016704987808597227,
+            "h_cfd_mm": 0.16704987808597227,
+            "h_inviscid_m": 0.00014958192367046534,
+            "h_watson_m": 0.00016041415982471913,
+            "h_watson_mm": 0.16041415982471913,
+            "diff_vs_watson_pct": 4.136616286557141,
+            "u_sheet_cfd_m_s": 13.853792798760798,
+            "u_r_watson_m_s": 14.695779472475637
+          },
+          {
+            "r_m": 0.003091,
+            "r_mm": 3.091,
+            "h_cfd_m": 0.0001268224053843478,
+            "h_cfd_mm": 0.1268224053843478,
+            "h_inviscid_m": 0.00010191508613717243,
+            "h_watson_m": 0.00011503824658355587,
+            "h_watson_mm": 0.11503824658355587,
+            "diff_vs_watson_pct": 10.243687774076708,
+            "u_sheet_cfd_m_s": 12.428763732202293,
+            "u_r_watson_m_s": 13.962154372330575
+          },
+          {
+            "r_m": 0.004103,
+            "r_mm": 4.103,
+            "h_cfd_m": 0.00010374235368148073,
+            "h_cfd_mm": 0.10374235368148073,
+            "h_inviscid_m": 7.677785309529612e-05,
+            "h_watson_m": 9.189743195763945e-05,
+            "h_watson_mm": 0.09189743195763944,
+            "diff_vs_watson_pct": 12.889284794488335,
+            "u_sheet_cfd_m_s": 11.378219426813976,
+            "u_r_watson_m_s": 13.167059612064358
+          },
+          {
+            "r_m": 0.004879,
+            "r_mm": 4.879,
+            "h_cfd_m": 9.343388126229981e-05,
+            "h_cfd_mm": 0.09343388126229982,
+            "h_inviscid_m": 6.456641345562616e-05,
+            "h_watson_m": 8.105389586326292e-05,
+            "h_watson_mm": 0.08105389586326292,
+            "diff_vs_watson_pct": 15.273769714810246,
+            "u_sheet_cfd_m_s": 10.687625742715193,
+            "u_r_watson_m_s": 12.554198230980683
+          },
+          {
+            "r_m": 0.005939,
+            "r_mm": 5.939,
+            "h_cfd_m": 8.133752619656094e-05,
+            "h_cfd_mm": 0.08133752619656094,
+            "h_inviscid_m": 5.304252083684122e-05,
+            "h_watson_m": 7.12330611351715e-05,
+            "h_watson_mm": 0.0712330611351715,
+            "diff_vs_watson_pct": 14.185077687754097,
+            "u_sheet_cfd_m_s": 10.121162949433991,
+            "u_r_watson_m_s": 11.73542334229218
+          }
+        ],
+        "mean_abs_watson_error_pct": 11.345687251537305,
+        "rim_detachment_angle_deg": 19.923395493734883,
+        "radial_sheet_speed_m_s": 6.471698815287983,
+        "axial_sheet_speed_m_s": 5.282762084004446,
+        "coanda_wrap_around": false,
+        "backface_max_alpha": 3.563824e-26,
+        "backface_alpha_gt_0p3_cells": 0,
+        "liquid_r_max_mm": 6.208787113500001,
+        "time_s": 0.0025,
+        "mesh": {
+          "ok": true,
+          "cells": 1800,
+          "max_non_orthogonality": 0.0,
+          "max_skewness": 0.3307965,
+          "max_aspect_ratio": 33.74165
+        },
+        "vof": {
+          "n_steps": 5943,
+          "end_time_s": 0.0025,
+          "max_co": 2.866623,
+          "mean_max_co": 0.30659622524101965,
+          "max_alpha_co": 0.4839478,
+          "execution_time_s": 66.96,
+          "clock_time_s": 68.0,
+          "completed": true,
+          "wall_time_s": 67.88207592399976
+        },
+        "completed": true,
+        "wall_time_s": 68.09138469400023,
+        "extract_meta": {
+          "jet_diameter_m": 0.0015875,
+          "standoff_m": 0.003175,
+          "cone_half_angle_deg": 0.0,
+          "plate_radius_m": 0.00635,
+          "x_back_m": 0.004762499999999999,
+          "r_dom_m": 0.0127,
+          "nu_liquid": 2.8e-06,
+          "u_jet_m_s": 15.76
+        }
+      }
+    ]
+  },
+  "wall_time_s": 138.55726797199986
+}

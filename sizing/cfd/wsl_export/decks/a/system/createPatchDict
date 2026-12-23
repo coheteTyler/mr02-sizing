@@ -1,0 +1,16 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      createPatchDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+pointSync false;
+patches (
+    { name diesel1; patchInfo { type patch; } constructFrom set; set diesel1Faces; }
+    { name diesel2; patchInfo { type patch; } constructFrom set; set diesel2Faces; }
+    { name gox; patchInfo { type patch; } constructFrom set; set goxFaces; }
+);

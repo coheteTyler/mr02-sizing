@@ -1,0 +1,66 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      topoSetDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+actions (
+    {
+        name diesel1Faces;
+        type faceSet;
+        action new;
+        source cylinderToFace;
+        sourceInfo {
+            p1 (-2.51001241e-03 -3.64781968e-03 -3.78833988e-03);
+            p2 (3.17017474e-03 -4.33881637e-04 3.78833988e-03);
+            radius 7.93750000e-04;
+        }
+    }
+    {
+        name diesel1Faces;
+        type faceSet;
+        action subset;
+        source patchToFace;
+        sourceInfo { name injectorFace; }
+    }
+    {
+        name diesel2Faces;
+        type faceSet;
+        action new;
+        source cylinderToFace;
+        sourceInfo {
+            p1 (5.75184973e-03 3.26966044e-03 -4.64995241e-03);
+            p2 (3.96792913e-03 5.57223913e-05 4.64995241e-03);
+            radius 7.93750000e-04;
+        }
+    }
+    {
+        name diesel2Faces;
+        type faceSet;
+        action subset;
+        source patchToFace;
+        sourceInfo { name injectorFace; }
+    }
+    {
+        name goxFaces;
+        type faceSet;
+        action new;
+        source cylinderToFace;
+        sourceInfo {
+            p1 (1.34671150e-02 0.00000000e+00 -4.40244108e-03);
+            p2 (8.72643470e-03 0.00000000e+00 4.40244108e-03);
+            radius 1.98437500e-03;
+        }
+    }
+    {
+        name goxFaces;
+        type faceSet;
+        action subset;
+        source patchToFace;
+        sourceInfo { name injectorFace; }
+    }
+);

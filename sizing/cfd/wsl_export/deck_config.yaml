@@ -1,0 +1,13 @@
+# Fine-grid compressibleInterFoam decks for computadora WSL.
+# Edit this file and rerun generate_wsl_deck.py. Do not run these decks on the
+# 4-core sizing box; they are about 1.19e6 cells.
+dx_m: 0.0002
+pc_bar: 5.0
+end_time_s: 0.0018
+write_interval_s: 0.0003
+u_diesel_m_s: 15.76
+u_gox_m_s: 180.5
+panels: [a, c, e, lean25]
+core_counts: [8, 16]
+solver: compressibleInterFoam
+validate_panel: lean25
