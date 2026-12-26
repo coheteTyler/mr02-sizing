@@ -1,0 +1,4744 @@
+{
+  "status": "PREDICTED - no MR-02 hot-fire validation; derivations await Laser sign-off",
+  "baseline": {
+    "mdot_kg_s": 0.1,
+    "mdot_diesel_kg_s": 0.078,
+    "mdot_gox_kg_s": 0.022,
+    "of_ratio": 0.28205128205128205,
+    "chamber": "18 in (457.2 mm) NPS 1-1/4 Sch 80S, ID 1.278 in (32.461 mm)",
+    "p_amb_pa": 101325.0,
+    "injector": "panel c: 4 x 1/16 in (1.588 mm) diesel, 2 x 5/32 in (3.969 mm) GOX",
+    "ring": "R2 central 15/16 in (23.812 mm) in 3/16 in (4.762 mm) plate"
+  },
+  "gox_choke_threshold_pa": 253166.80866226036,
+  "open_exit_choke_onset_mdot_kg_s": 0.15780320476881346,
+  "cases": [
+    {
+      "label": "5/8 in (15.875 mm) plate",
+      "d_exit_in": 0.625,
+      "d_exit_mm": 15.875,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.85,
+      "exit": {
+        "label": "5/8 in (15.875 mm) plate",
+        "d_exit_in": 0.625,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.85,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 567780.9746860313,
+        "pc_static_pa": 562856.1951910598,
+        "p_exit_static_pa": 322900.34682948416,
+        "m_exit": 1.0,
+        "m_chamber": 0.12163462478207893,
+        "u_chamber_m_s": 90.23742023340736,
+        "rho_chamber_kg_m3": 1.2051380987212807,
+        "t0_k": 1055.379803043033,
+        "gamma": 1.178415016248086,
+        "cstar_eff_m_s": 955.2501422198328,
+        "g_exit_kg_m2s": 505.22246179583624,
+        "g_sonic_amb_kg_m2s": 186.5141674030813
+      },
+      "fanno": null,
+      "p_face_static_pa": 562856.1951910598,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.9116478586880006,
+        "tau_res_s": 0.004559970785255477,
+        "rho_mean_kg_m3": 1.2051380987212807,
+        "m_chamber": 0.12163462478207893,
+        "u_chamber_m_s": 90.23742023340736
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 4906.594440836429,
+        "dp_pa": 8429.223393359016,
+        "dp_over_pc": 0.014975802816734995,
+        "m_hole": 0.22588633941565267,
+        "incompressible_valid": true
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 609537.8312579456,
+          "p_down_pa": 562856.1951910598,
+          "choked": false,
+          "dp_pa": 46681.63606688578,
+          "dp_over_pup": 0.07658529737284007,
+          "pressure_ratio": 1.0829370565087941
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 589729.7270756771,
+          "p_down_pa": 562856.1951910598,
+          "choked": false,
+          "dp_pa": 26873.53188461729,
+          "dp_over_pup": 0.045569233923269295,
+          "pressure_ratio": 1.0477449339888587
+        }
+      },
+      "p_injector_with_ring_pa": 571285.4185844188,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 562856.1951910598,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 668066.8374978943,
+        "diesel_stiffness": 0.18692277566763035,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 659198.45968354,
+        "gox_dp_pa": 96342.2644924802,
+        "gox_stiffness": 0.1711667479466529,
+        "gox_choked": false,
+        "gox_mach": 0.4813185671605234,
+        "gox_u_exit_m_s": 153.42736747879366,
+        "gox_rho_exit": 7.727361355602895,
+        "J": 0.8644646147616041,
+        "J_pressure_thrust": 0.8644646147616041,
+        "VR": 9.733612797863522,
+        "We_g": 8332.707832214895
+      },
+      "injector_with_ring": {
+        "p_back_pa": 571285.4185844188,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 676496.0608912533,
+        "diesel_stiffness": 0.1841647605281693,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 666170.214767722,
+        "gox_dp_pa": 94884.79618330311,
+        "gox_stiffness": 0.16609000176902292,
+        "gox_choked": false,
+        "gox_mach": 0.4745085415131218,
+        "gox_u_exit_m_s": 151.34962900556505,
+        "gox_rho_exit": 7.833443121977646,
+        "J": 0.8527578937355559,
+        "J_pressure_thrust": 0.8527578937355559,
+        "VR": 9.601798623339366,
+        "We_g": 8194.044194475258
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 719529.4257713954,
+        "of_ign": 1.4827863920000561,
+        "mdot_ign_kg_s": 0.0012313736678930755,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.2783539240021216,
+        "exit_mach": 0.6295973178081657,
+        "exit_u_m_s": 768.3225487510327,
+        "plume_thrust_n": 0.9460921549805155,
+        "plume_over_diesel_jets": 0.7695025639988194
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 723582.0044066702,
+        "of_ign": 1.5083565445752884,
+        "mdot_ign_kg_s": 0.0012164449335261539,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.2665858095934346,
+        "exit_mach": 0.6179235130209182,
+        "exit_u_m_s": 758.7595008928298,
+        "plume_thrust_n": 0.922989150625916,
+        "plume_over_diesel_jets": 0.7507117717981313
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.001657510878032269,
+          "k_evap_m2_s": 1.508285727191064e-06,
+          "tau_over_tevap": 2.751095540723626
+        },
+        "100um": {
+          "t_evap_s": 0.005552383709852668,
+          "k_evap_m2_s": 1.8010282650774054e-06,
+          "tau_over_tevap": 0.8212636272172327
+        },
+        "616um": {
+          "t_evap_s": 0.11561024017804276,
+          "k_evap_m2_s": 3.282200602780757e-06,
+          "tau_over_tevap": 0.03944262011940295
+        },
+        "5.9um": {
+          "t_evap_s": 3.333279336845031e-05,
+          "k_evap_m2_s": 1.0443169168338553e-06,
+          "tau_over_tevap": 136.8013395952443
+        },
+        "d_fully_evaporated_um": 90.62359666318882,
+        "B_T": 2.6052802036405716
+      },
+      "tau_res_with_ring_s": 0.004570335583360894,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.005747591762635017,
+        "dmdot_dp_kg_s_pa": 1.7378843124803252e-07,
+        "t_90_s": 0.01323431911325876
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.003895933183212621,
+          "m_react_kg": 0.00039,
+          "dp_pa": 3972139.735109829,
+          "p_peak_bound_pa": 4534995.930300889
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.003895933183212621,
+          "m_react_kg": 0.0011391617494773746,
+          "dp_pa": 11602332.43542643,
+          "p_peak_bound_pa": 12165188.63061749
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "5/8 in (15.875 mm) plate",
+      "d_exit_in": 0.625,
+      "d_exit_mm": 15.875,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.97,
+      "exit": {
+        "label": "5/8 in (15.875 mm) plate",
+        "d_exit_in": 0.625,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.97,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 496653.83470804413,
+        "pc_static_pa": 491020.1999357694,
+        "p_exit_static_pa": 282324.97288754967,
+        "m_exit": 1.0,
+        "m_chamber": 0.13913131548530888,
+        "u_chamber_m_s": 103.10815258627137,
+        "rho_chamber_kg_m3": 1.0547037292956525,
+        "t0_k": 1047.5890865426816,
+        "gamma": 1.179688514572852,
+        "cstar_eff_m_s": 953.548696062296,
+        "g_exit_kg_m2s": 505.22246179583624,
+        "g_sonic_amb_kg_m2s": 186.92966761692205
+      },
+      "fanno": null,
+      "p_face_static_pa": 491020.1999357694,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.9116478586880006,
+        "tau_res_s": 0.0039907610570035406,
+        "rho_mean_kg_m3": 1.0547037292956525,
+        "m_chamber": 0.13913131548530888,
+        "u_chamber_m_s": 103.10815258627137
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 5606.431200889572,
+        "dp_pa": 9631.499322316151,
+        "dp_over_pc": 0.019615281252331477,
+        "m_hole": 0.258325167687684,
+        "incompressible_valid": true
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 544765.3809542968,
+          "p_down_pa": 491020.1999357694,
+          "choked": false,
+          "dp_pa": 53745.18101852742,
+          "dp_over_pup": 0.09865748246406353,
+          "pressure_ratio": 1.1094561507358718
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 521867.2064182626,
+          "p_down_pa": 491020.1999357694,
+          "choked": false,
+          "dp_pa": 30847.00648249325,
+          "dp_over_pup": 0.05910891909496646,
+          "pressure_ratio": 1.0628222759196635
+        }
+      },
+      "p_injector_with_ring_pa": 500651.6992580855,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 491020.1999357694,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 596230.8422426038,
+        "diesel_stiffness": 0.21426947877215052,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 601907.1745991239,
+        "gox_dp_pa": 110886.97466335451,
+        "gox_stiffness": 0.22582976154109283,
+        "gox_choked": false,
+        "gox_mach": 0.5481833786249553,
+        "gox_u_exit_m_s": 173.61659629766987,
+        "gox_rho_exit": 6.828775218671018,
+        "J": 0.9782179444318082,
+        "J_pressure_thrust": 0.9782179444318082,
+        "VR": 11.01444123961835,
+        "We_g": 9681.960981912822
+      },
+      "injector_with_ring": {
+        "p_back_pa": 500651.6992580855,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 605862.3415649199,
+        "diesel_stiffness": 0.21014737883192214,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 609334.9149332446,
+        "gox_dp_pa": 108683.21567515907,
+        "gox_stiffness": 0.21708348505800829,
+        "gox_choked": false,
+        "gox_mach": 0.5381827861572355,
+        "gox_u_exit_m_s": 170.6221665873917,
+        "gox_rho_exit": 6.948620651469017,
+        "J": 0.9613462574018893,
+        "J_pressure_thrust": 0.9613462574018893,
+        "VR": 10.824471093944728,
+        "We_g": 9481.652326391757
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 686392.46696729,
+        "of_ign": 1.3340432522358139,
+        "mdot_ign_kg_s": 0.0013367622583240774,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.3978904881246788,
+        "exit_mach": 0.7341947946140618,
+        "exit_u_m_s": 851.9917845080892,
+        "plume_thrust_n": 1.138910461932594,
+        "plume_over_diesel_jets": 0.9263310302369647
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 690561.2370605777,
+        "of_ign": 1.3484260761207234,
+        "mdot_ign_kg_s": 0.0013249442350880582,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.3793246644002581,
+        "exit_mach": 0.719342373326984,
+        "exit_u_m_s": 840.0178082016463,
+        "plume_thrust_n": 1.1129767523480774,
+        "plume_over_diesel_jets": 0.9052378883963611
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0017243713626151087,
+          "k_evap_m2_s": 1.4498037106163753e-06,
+          "tau_over_tevap": 2.314328075450825
+        },
+        "100um": {
+          "t_evap_s": 0.005807780561059014,
+          "k_evap_m2_s": 1.7218281398318807e-06,
+          "tau_over_tevap": 0.6871404687293917
+        },
+        "616um": {
+          "t_evap_s": 0.12247729362174944,
+          "k_evap_m2_s": 3.09817427197474e-06,
+          "tau_over_tevap": 0.03258368093377648
+        },
+        "5.9um": {
+          "t_evap_s": 3.417197126534455e-05,
+          "k_evap_m2_s": 1.0186711129334967e-06,
+          "tau_over_tevap": 116.78463106548274
+        },
+        "d_fully_evaporated_um": 82.89393637229394,
+        "B_T": 2.5693804191197596
+      },
+      "tau_res_with_ring_s": 0.00400263030104147,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.005042187698516902,
+        "dmdot_dp_kg_s_pa": 1.9865417045117756e-07,
+        "t_90_s": 0.011610066230682973
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0035390948920125146,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4000492.2437986988,
+          "p_peak_bound_pa": 4491512.443734468
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0035390948920125146,
+          "m_react_kg": 0.0010348230678399167,
+          "dp_pa": 10614876.04255785,
+          "p_peak_bound_pa": 11105896.24249362
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "5/8 in (15.875 mm) plate",
+      "d_exit_in": 0.625,
+      "d_exit_mm": 15.875,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 1.0,
+      "cd_exit": 0.85,
+      "exit": {
+        "label": "5/8 in (15.875 mm) plate",
+        "d_exit_in": 0.625,
+        "kind": "plate",
+        "eta_cstar": 1.0,
+        "cd_exit": 0.85,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 631757.8502746345,
+        "pc_static_pa": 626281.5874970232,
+        "p_exit_static_pa": 359412.72491907934,
+        "m_exit": 1.0,
+        "m_chamber": 0.12164915505334055,
+        "u_chamber_m_s": 90.30801217425511,
+        "rho_chamber_kg_m3": 1.337995626903584,
+        "t0_k": 1061.6688338449792,
+        "gamma": 1.1773875046000477,
+        "cstar_eff_m_s": 1062.886578602617,
+        "g_exit_kg_m2s": 505.22246179583624,
+        "g_sonic_amb_kg_m2s": 167.56637993610627
+      },
+      "fanno": null,
+      "p_face_static_pa": 626281.5874970232,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.9116478586880006,
+        "tau_res_s": 0.0050626737101363475,
+        "rho_mean_kg_m3": 1.337995626903584,
+        "m_chamber": 0.12164915505334055,
+        "u_chamber_m_s": 90.30801217425511
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 5456.036462582009,
+        "dp_pa": 9373.130536865014,
+        "dp_over_pc": 0.014966319821608304,
+        "m_hole": 0.2259141455130758,
+        "incompressible_valid": true
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 678193.1800578239,
+          "p_down_pa": 626281.5874970232,
+          "choked": false,
+          "dp_pa": 51911.592560800724,
+          "dp_over_pup": 0.07654396134796675,
+          "pressure_ratio": 1.082888581745264
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 656165.2061455233,
+          "p_down_pa": 626281.5874970232,
+          "choked": false,
+          "dp_pa": 29883.61864850018,
+          "dp_over_pup": 0.04554282727675237,
+          "pressure_ratio": 1.0477159463811352
+        }
+      },
+      "p_injector_with_ring_pa": 635654.7180338881,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 626281.5874970232,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 731492.2298038576,
+        "diesel_stiffness": 0.16799255224365753,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 712652.0662238053,
+        "gox_dp_pa": 86370.47872678214,
+        "gox_stiffness": 0.13790997604123667,
+        "gox_choked": false,
+        "gox_mach": 0.4343418415263158,
+        "gox_u_exit_m_s": 139.01867116692952,
+        "gox_rho_exit": 8.528269623034102,
+        "J": 0.7832808708759088,
+        "J_pressure_thrust": 0.7832808708759088,
+        "VR": 8.819508142831397,
+        "We_g": 7372.026032058152
+      },
+      "injector_with_ring": {
+        "p_back_pa": 635654.7180338881,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 740865.3603407226,
+        "diesel_stiffness": 0.16551539589331804,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 720725.6350091926,
+        "gox_dp_pa": 85070.91697530448,
+        "gox_stiffness": 0.13383196027936847,
+        "gox_choked": false,
+        "gox_mach": 0.4281547689151984,
+        "gox_u_exit_m_s": 137.1080640405734,
+        "gox_rho_exit": 8.647111449233545,
+        "J": 0.772515827581564,
+        "J_pressure_thrust": 0.772515827581564,
+        "VR": 8.698296977689301,
+        "We_g": 7244.817396598812
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 749328.0018844828,
+        "of_ign": 1.74614297765511,
+        "mdot_ign_kg_s": 0.0011075728375824318,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.1964713905756401,
+        "exit_mach": 0.5406897397796246,
+        "exit_u_m_s": 688.4273414504459,
+        "plume_thrust_n": 0.7624834240396,
+        "plume_over_diesel_jets": 0.6201646919027195
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 753457.0660013374,
+        "of_ign": 1.8036551836510835,
+        "mdot_ign_kg_s": 0.0010873124316344747,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.1853244294824363,
+        "exit_mach": 0.5268600155287264,
+        "exit_u_m_s": 673.8411423219549,
+        "plume_thrust_n": 0.7326758509934369,
+        "plume_over_diesel_jets": 0.5959207493175736
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0016042831228285218,
+          "k_evap_m2_s": 1.558328429954579e-06,
+          "tau_over_tevap": 3.1557233496356396
+        },
+        "100um": {
+          "t_evap_s": 0.005350556855982976,
+          "k_evap_m2_s": 1.868964346919897e-06,
+          "tau_over_tevap": 0.9461956664333511
+        },
+        "616um": {
+          "t_evap_s": 0.11028547201687715,
+          "k_evap_m2_s": 3.4406707706880135e-06,
+          "tau_over_tevap": 0.04590517334288236
+        },
+        "5.9um": {
+          "t_evap_s": 3.26547740679695e-05,
+          "k_evap_m2_s": 1.0660003320661319e-06,
+          "tau_over_tevap": 155.03624981751858
+        },
+        "d_fully_evaporated_um": 97.272589480971,
+        "B_T": 2.634672625158909
+      },
+      "tau_res_with_ring_s": 0.005074179383929524,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.005168192777792496,
+        "dmdot_dp_kg_s_pa": 1.5620751947977645e-07,
+        "t_90_s": 0.011900203647864488
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.004210992625609495,
+          "m_react_kg": 0.00039,
+          "dp_pa": 3949263.7466908623,
+          "p_peak_bound_pa": 4575545.334187886
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.004210992625609495,
+          "m_react_kg": 0.0012312843934530688,
+          "dp_pa": 12468376.453667825,
+          "p_peak_bound_pa": 13094658.041164849
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "5/8 in (15.875 mm) plate",
+      "d_exit_in": 0.625,
+      "d_exit_mm": 15.875,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 1.0,
+      "cd_exit": 0.97,
+      "exit": {
+        "label": "5/8 in (15.875 mm) plate",
+        "d_exit_in": 0.625,
+        "kind": "plate",
+        "eta_cstar": 1.0,
+        "cd_exit": 0.97,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 552623.7904626797,
+        "pc_static_pa": 546359.1484605499,
+        "p_exit_static_pa": 314252.1051227668,
+        "m_exit": 1.0,
+        "m_chamber": 0.13914764434901924,
+        "u_chamber_m_s": 103.19118130435758,
+        "rho_chamber_kg_m3": 1.1709501149978963,
+        "t0_k": 1053.7964402366185,
+        "gamma": 1.1786737876936628,
+        "cstar_eff_m_s": 1061.008005945347,
+        "g_exit_kg_m2s": 505.22246179583624,
+        "g_sonic_amb_kg_m2s": 167.93813782486183
+      },
+      "fanno": null,
+      "p_face_static_pa": 546359.1484605499,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.9116478586880006,
+        "tau_res_s": 0.004430611164851112,
+        "rho_mean_kg_m3": 1.1709501149978963,
+        "m_chamber": 0.13914764434901924,
+        "u_chamber_m_s": 103.19118130435758
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 6234.38425263341,
+        "dp_pa": 10710.283521319161,
+        "dp_over_pc": 0.019603009396835427,
+        "m_hole": 0.2583566996465003,
+        "incompressible_valid": true
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 606127.9476063449,
+          "p_down_pa": 546359.1484605499,
+          "choked": false,
+          "dp_pa": 59768.799145795056,
+          "dp_over_pup": 0.09860756195425,
+          "pressure_ratio": 1.1093947073352808
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 580662.377297337,
+          "p_down_pa": 546359.1484605499,
+          "choked": false,
+          "dp_pa": 34303.228836787166,
+          "dp_over_pup": 0.059076031404772196,
+          "pressure_ratio": 1.0627851275730291
+        }
+      },
+      "p_injector_with_ring_pa": 557069.431981869,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 546359.1484605499,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 651569.7907673843,
+        "diesel_stiffness": 0.19256681727263367,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 645689.1677319631,
+        "gox_dp_pa": 99330.01927141321,
+        "gox_stiffness": 0.1818035253025243,
+        "gox_choked": false,
+        "gox_mach": 0.49521744733432826,
+        "gox_u_exit_m_s": 157.65590662376252,
+        "gox_rho_exit": 7.520103342381361,
+        "J": 0.8882897153484717,
+        "J_pressure_thrust": 0.8882897153484717,
+        "VR": 10.001876298789618,
+        "We_g": 8615.033203280249
+      },
+      "injector_with_ring": {
+        "p_back_pa": 557069.431981869,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 662280.0742887035,
+        "diesel_stiffness": 0.1888645046139576,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 654438.7879625942,
+        "gox_dp_pa": 97369.35598072514,
+        "gox_stiffness": 0.17478854589869908,
+        "gox_choked": false,
+        "gox_mach": 0.48610589416180205,
+        "gox_u_exit_m_s": 154.88567567861026,
+        "gox_rho_exit": 7.654605276782505,
+        "J": 0.8726812442774061,
+        "J_pressure_thrust": 0.8726812442774061,
+        "VR": 9.826129586688214,
+        "We_g": 8430.056104291452
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 711626.7722796362,
+        "of_ign": 1.4386968022184978,
+        "mdot_ign_kg_s": 0.0012590741575371437,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.302488984186964,
+        "exit_mach": 0.6526373213351585,
+        "exit_u_m_s": 786.86049798515,
+        "plume_thrust_n": 0.9907157185999101,
+        "plume_over_diesel_jets": 0.8057970691790213
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 716750.1055777315,
+        "of_ign": 1.466472209997521,
+        "mdot_ign_kg_s": 0.0012413219011396634,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.2866441136929223,
+        "exit_mach": 0.6376425900948682,
+        "exit_u_m_s": 774.835821194162,
+        "plume_thrust_n": 0.9618206746358495,
+        "plume_over_diesel_jets": 0.7822953306854163
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.001670187644106807,
+          "k_evap_m2_s": 1.4968378007232623e-06,
+          "tau_over_tevap": 2.6527625087422684
+        },
+        "100um": {
+          "t_evap_s": 0.005600647664504833,
+          "k_evap_m2_s": 1.7855077839259369e-06,
+          "tau_over_tevap": 0.7910890722390823
+        },
+        "616um": {
+          "t_evap_s": 0.11689688740636066,
+          "k_evap_m2_s": 3.2460744543259146e-06,
+          "tau_over_tevap": 0.03790187457643146
+        },
+        "5.9um": {
+          "t_evap_s": 3.349293718712642e-05,
+          "k_evap_m2_s": 1.0393235984504763e-06,
+          "tau_over_tevap": 132.28493936190503
+        },
+        "d_fully_evaporated_um": 88.94318817307385,
+        "B_T": 2.5983889304919576
+      },
+      "tau_res_with_ring_s": 0.004443786620695635,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.004533939888929974,
+        "dmdot_dp_kg_s_pa": 1.7854968550022305e-07,
+        "t_90_s": 0.010439782400781236
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0038139857146177606,
+          "m_react_kg": 0.00039,
+          "dp_pa": 3977900.888867528,
+          "p_peak_bound_pa": 4524260.037328078
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0038139857146177606,
+          "m_react_kg": 0.0011152005013502224,
+          "dp_pa": 11374761.70663221,
+          "p_peak_bound_pa": 11921120.85509276
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "5/8 in (15.875 mm) plate",
+      "d_exit_in": 0.625,
+      "d_exit_mm": 15.875,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.61,
+      "exit": {
+        "label": "5/8 in (15.875 mm) plate",
+        "d_exit_in": 0.625,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.61,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 794658.5109115097,
+        "pc_static_pa": 791134.9335586505,
+        "p_exit_static_pa": 452441.02996620355,
+        "m_exit": 1.0,
+        "m_chamber": 0.08698111327650572,
+        "u_chamber_m_s": 64.67982021476386,
+        "rho_chamber_kg_m3": 1.6813366625307684,
+        "t0_k": 1075.402333185997,
+        "gamma": 1.175145943142142,
+        "cstar_eff_m_s": 959.4618773143707,
+        "g_exit_kg_m2s": 505.22246179583624,
+        "g_sonic_amb_kg_m2s": 185.48442400214702
+      },
+      "fanno": null,
+      "p_face_static_pa": 791134.9335586505,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.9116478586880006,
+        "tau_res_s": 0.0063617987593738885,
+        "rho_mean_kg_m3": 1.6813366625307684,
+        "m_chamber": 0.08698111327650572,
+        "u_chamber_m_s": 64.67982021476386
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 3516.918430041267,
+        "dp_pa": 6041.846633239517,
+        "dp_over_pc": 0.007636935719754318,
+        "m_hole": 0.16158472113115066,
+        "incompressible_valid": true
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 824194.112560849,
+          "p_down_pa": 791134.9335586505,
+          "choked": false,
+          "dp_pa": 33059.17900219851,
+          "dp_over_pup": 0.04011091379854742,
+          "pressure_ratio": 1.041787029746611
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 810257.8617857598,
+          "p_down_pa": 791134.9335586505,
+          "choked": false,
+          "dp_pa": 19122.928227109252,
+          "dp_over_pup": 0.023601040025657345,
+          "pressure_ratio": 1.0241715128683437
+        }
+      },
+      "p_injector_with_ring_pa": 797176.7801918901,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 791134.9335586505,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 896345.575865485,
+        "diesel_stiffness": 0.13298697585452365,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 859242.6791609282,
+        "gox_dp_pa": 68107.74560227769,
+        "gox_stiffness": 0.08608865910637802,
+        "gox_choked": false,
+        "gox_mach": 0.3461119879852766,
+        "gox_u_exit_m_s": 111.51261440084346,
+        "gox_rho_exit": 10.631879780754947,
+        "J": 0.6283019179248007,
+        "J_pressure_thrust": 0.6283019179248007,
+        "VR": 7.074491523197738,
+        "We_g": 5546.218604981892
+      },
+      "injector_with_ring": {
+        "p_back_pa": 797176.7801918901,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 902387.4224987245,
+        "diesel_stiffness": 0.13197906025500264,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 864761.6896003162,
+        "gox_dp_pa": 67584.90940842615,
+        "gox_stiffness": 0.08478032863947398,
+        "gox_choked": false,
+        "gox_mach": 0.34354740763358854,
+        "gox_u_exit_m_s": 110.70523145801373,
+        "gox_rho_exit": 10.709419010583053,
+        "J": 0.6237528339112532,
+        "J_pressure_thrust": 0.6237528339112532,
+        "VR": 7.0232701989044015,
+        "We_g": 5492.849093518884
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 799920.0,
+        "of_ign": 38.240430653446325,
+        "mdot_ign_kg_s": 0.00065403919717322,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.0111043844339331,
+        "exit_mach": 0.13148739628117714,
+        "exit_u_m_s": 89.12990821538109,
+        "plume_thrust_n": 0.058294453613310634,
+        "plume_over_diesel_jets": 0.047413702022797787
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": null,
+        "of_ign": null,
+        "mdot_ign_kg_s": 0.0,
+        "throat_choked": false,
+        "pc_ign_over_pc": null,
+        "exit_mach": null,
+        "exit_u_m_s": null,
+        "plume_thrust_n": 0.0,
+        "plume_over_diesel_jets": 0.0,
+        "reverse_or_zero": true
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0014941110769770142,
+          "k_evap_m2_s": 1.6732357041741284e-06,
+          "tau_over_tevap": 4.257915530782027
+        },
+        "100um": {
+          "t_evap_s": 0.004937137526763062,
+          "k_evap_m2_s": 2.025465149753749e-06,
+          "tau_over_tevap": 1.2885601676858447
+        },
+        "616um": {
+          "t_evap_s": 0.09965700559475298,
+          "k_evap_m2_s": 3.807619923310025e-06,
+          "tau_over_tevap": 0.06383694474268693
+        },
+        "5.9um": {
+          "t_evap_s": 3.1220126928370005e-05,
+          "k_evap_m2_s": 1.1149858576765696e-06,
+          "tau_over_tevap": 203.77235409612848
+        },
+        "d_fully_evaporated_um": 113.51476413602967,
+        "B_T": 2.698062469438726
+      },
+      "tau_res_with_ring_s": 0.006369188800636081,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.00798694886801271,
+        "dmdot_dp_kg_s_pa": 1.2421550087958087e-07,
+        "t_90_s": 0.01839062940199173
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.005029885523218768,
+          "m_react_kg": 0.00039,
+          "dp_pa": 3899358.7806018135,
+          "p_peak_bound_pa": 4690493.714160464
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.005029885523218768,
+          "m_react_kg": 0.0014707267611750784,
+          "dp_pa": 14704849.512959253,
+          "p_peak_bound_pa": 15495984.446517903
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "3/4 in (19.050 mm) plate",
+      "d_exit_in": 0.75,
+      "d_exit_mm": 19.049999999999997,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.85,
+      "exit": {
+        "label": "3/4 in (19.050 mm) plate",
+        "d_exit_in": 0.75,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.85,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 392341.1359091404,
+        "pc_static_pa": 385182.0577354353,
+        "p_exit_static_pa": 222857.45010309687,
+        "m_exit": 1.0,
+        "m_chamber": 0.17665543341698242,
+        "u_chamber_m_s": 130.63939138270783,
+        "rho_chamber_kg_m3": 0.8324330962015392,
+        "t0_k": 1034.1185933788267,
+        "gamma": 1.1818914405886702,
+        "cstar_eff_m_s": 950.5229610057403,
+        "g_exit_kg_m2s": 350.8489318026641,
+        "g_sonic_amb_kg_m2s": 187.6681998706915
+      },
+      "fanno": null,
+      "p_face_static_pa": 385182.0577354353,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.3275332352000004,
+        "tau_res_s": 0.0031497391073989052,
+        "rho_mean_kg_m3": 0.8324330962015392,
+        "m_chamber": 0.17665543341698242,
+        "u_chamber_m_s": 130.63939138270783
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 7103.422392401016,
+        "dp_pa": 12203.236873339336,
+        "dp_over_pc": 0.03168173757906762,
+        "m_hole": 0.3278164399984715,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 454622.0537621352,
+          "p_down_pa": 385182.0577354353,
+          "choked": false,
+          "dp_pa": 69439.9960266999,
+          "dp_over_pup": 0.15274225139775532,
+          "pressure_ratio": 1.180278376503184
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 424729.8265160486,
+          "p_down_pa": 385182.0577354353,
+          "choked": false,
+          "dp_pa": 39547.76878061326,
+          "dp_over_pup": 0.09311276560210902,
+          "pressure_ratio": 1.1026729256630559
+        }
+      },
+      "p_injector_with_ring_pa": 424729.8265160486,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 385182.0577354353,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 490392.7000422698,
+        "diesel_stiffness": 0.2731452314403986,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 528050.2589286463,
+        "gox_dp_pa": 142868.20119321102,
+        "gox_stiffness": 0.3709108415723272,
+        "gox_choked": false,
+        "gox_mach": 0.6878306021152416,
+        "gox_u_exit_m_s": 214.42192441799648,
+        "gox_rho_exit": 5.529232673217447,
+        "J": 1.2081297446092956,
+        "J_pressure_thrust": 1.2081297446092956,
+        "VR": 13.603179289027487,
+        "We_g": 12416.298931976498
+      },
+      "injector_with_ring": {
+        "p_back_pa": 424729.8265160486,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 529940.468822883,
+        "diesel_stiffness": 0.2477119235299549,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 553660.431598102,
+        "gox_dp_pa": 128930.6050820534,
+        "gox_stiffness": 0.30355910282929405,
+        "gox_choked": false,
+        "gox_mach": 0.6282496773175384,
+        "gox_u_exit_m_s": 197.25020404693592,
+        "gox_rho_exit": 6.010582934839144,
+        "J": 1.1113781358158912,
+        "J_pressure_thrust": 1.1113781358158912,
+        "VR": 12.51378513522249,
+        "We_g": 11264.70701586865
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 653359.776572337,
+        "of_ign": 1.2461678149530728,
+        "mdot_ign_kg_s": 0.001418429278726953,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.696236269190662,
+        "exit_mach": 0.9285047063246625,
+        "exit_u_m_s": 1018.1205420049894,
+        "plume_thrust_n": 1.4441319860532316,
+        "plume_over_diesel_jets": 1.1745824761051478
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 662176.4123183449,
+        "of_ign": 1.2659184399800176,
+        "mdot_ign_kg_s": 0.001398565787631052,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.5590532403858017,
+        "exit_mach": 0.8478187780664111,
+        "exit_u_m_s": 946.9131773640137,
+        "plume_thrust_n": 1.3243203737183238,
+        "plume_over_diesel_jets": 1.077133889936031
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0018092369614518629,
+          "k_evap_m2_s": 1.3817979917864481e-06,
+          "tau_over_tevap": 1.740921269302019
+        },
+        "100um": {
+          "t_evap_s": 0.006134888843115271,
+          "k_evap_m2_s": 1.6300213835532252e-06,
+          "tau_over_tevap": 0.5134142097674065
+        },
+        "616um": {
+          "t_evap_s": 0.13148424169047462,
+          "k_evap_m2_s": 2.885942795283959e-06,
+          "tau_over_tevap": 0.023955259329202856
+        },
+        "5.9um": {
+          "t_evap_s": 3.5218971400772016e-05,
+          "k_evap_m2_s": 9.88387752835875e-07,
+          "tau_over_tevap": 89.43302379722145
+        },
+        "d_fully_evaporated_um": 71.65292804675929,
+        "B_T": 2.525304775155709
+      },
+      "tau_res_with_ring_s": 0.0032019996967288687,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.004004010167405036,
+        "dmdot_dp_kg_s_pa": 2.5141865203648144e-07,
+        "t_90_s": 0.009219574123663428
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0030133542563834763,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4049537.0503679602,
+          "p_peak_bound_pa": 4434719.108103395
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0030133542563834763,
+          "m_react_kg": 0.0008810977357846422,
+          "dp_pa": 9148815.195013406,
+          "p_peak_bound_pa": 9533997.252748841
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "3/4 in (19.050 mm) plate",
+      "d_exit_in": 0.75,
+      "d_exit_mm": 19.049999999999997,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.97,
+      "exit": {
+        "label": "3/4 in (19.050 mm) plate",
+        "d_exit_in": 0.75,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.97,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 343177.4691853739,
+        "pc_static_pa": 334956.0210552781,
+        "p_exit_static_pa": 194848.5127426303,
+        "m_exit": 1.0,
+        "m_chamber": 0.2026518603703152,
+        "u_chamber_m_s": 149.6559297642349,
+        "rho_chamber_kg_m3": 0.7266571610354847,
+        "t0_k": 1026.6130581887603,
+        "gamma": 1.1831190241700213,
+        "cstar_eff_m_s": 948.7905332915283,
+        "g_exit_kg_m2s": 350.8489318026641,
+        "g_sonic_amb_kg_m2s": 188.090968007751
+      },
+      "fanno": null,
+      "p_face_static_pa": 334956.0210552781,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.3275332352000004,
+        "tau_res_s": 0.0027495068231054532,
+        "rho_mean_kg_m3": 0.7266571610354847,
+        "m_chamber": 0.2026518603703152,
+        "u_chamber_m_s": 149.6559297642349
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 8137.432908951058,
+        "dp_pa": 13979.602485003188,
+        "dp_over_pc": 0.041735635743941804,
+        "m_hole": 0.37588481015398084,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 415800.2216116578,
+          "p_down_pa": 334956.0210552781,
+          "choked": false,
+          "dp_pa": 80844.20055637974,
+          "dp_over_pup": 0.194430393141746,
+          "pressure_ratio": 1.2413576573476133
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 380706.0860561598,
+          "p_down_pa": 334956.0210552781,
+          "choked": false,
+          "dp_pa": 45750.06500088173,
+          "dp_over_pup": 0.12017161447251704,
+          "pressure_ratio": 1.1365852891873574
+        }
+      },
+      "p_injector_with_ring_pa": 380706.0860561598,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 334956.0210552781,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 440166.66336211254,
+        "diesel_stiffness": 0.31410285438478935,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 500714.121421441,
+        "gox_dp_pa": 165758.10036616295,
+        "gox_stiffness": 0.4948652657263556,
+        "gox_choked": false,
+        "gox_mach": 0.781335344026232,
+        "gox_u_exit_m_s": 240.60402147407308,
+        "gox_rho_exit": 4.9275515142430955,
+        "J": 1.3556490354462438,
+        "J_pressure_thrust": 1.3556490354462438,
+        "VR": 15.264202346176377,
+        "We_g": 14174.025852538407
+      },
+      "injector_with_ring": {
+        "p_back_pa": 380706.0860561598,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 485916.72836299427,
+        "diesel_stiffness": 0.2763566072629433,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 525348.5053577414,
+        "gox_dp_pa": 144642.41930158157,
+        "gox_stiffness": 0.37993198585284677,
+        "gox_choked": false,
+        "gox_mach": 0.6952715284529118,
+        "gox_u_exit_m_s": 216.5403640794524,
+        "gox_rho_exit": 5.475139544475287,
+        "J": 1.2200657906744834,
+        "J_pressure_thrust": 1.2200657906744834,
+        "VR": 13.737575594843651,
+        "We_g": 12558.44323445245
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.7595024467,
+        "of_ign": 1.2411863073848375,
+        "mdot_ign_kg_s": 0.0014235840325589992,
+        "throat_choked": true,
+        "pc_ign_over_pc": 1.943457405099209,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669977192032,
+        "plume_thrust_n": 1.6020597056877373,
+        "plume_over_diesel_jets": 1.3030327381071
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 652735.0419784562,
+        "of_ign": 1.2448498405040354,
+        "mdot_ign_kg_s": 0.001419787393816911,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.714537975319281,
+        "exit_mach": 0.9384224341614824,
+        "exit_u_m_s": 1027.0952100493726,
+        "plume_thrust_n": 1.4582568314778315,
+        "plume_over_diesel_jets": 1.1860708968822342
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0018665978822438739,
+          "k_evap_m2_s": 1.3393350671729579e-06,
+          "tau_over_tevap": 1.4730043622465794
+        },
+        "100um": {
+          "t_evap_s": 0.006357790169900766,
+          "k_evap_m2_s": 1.57287355083568e-06,
+          "tau_over_tevap": 0.4324626559904805
+        },
+        "616um": {
+          "t_evap_s": 0.1377588474465695,
+          "k_evap_m2_s": 2.7544945898823235e-06,
+          "tau_over_tevap": 0.01995884020568526
+        },
+        "5.9um": {
+          "t_evap_s": 3.5916256717647716e-05,
+          "k_evap_m2_s": 9.69198997369229e-07,
+          "tau_over_tevap": 76.55326791765755
+        },
+        "d_fully_evaporated_um": 65.76189291607112,
+        "B_T": 2.49637575532941
+      },
+      "tau_res_with_ring_s": 0.002810146083762349,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0035127509645565217,
+        "dmdot_dp_kg_s_pa": 2.8741185934976873e-07,
+        "t_90_s": 0.008088408006388301
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.002763861324058839,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4076867.3369334857,
+          "p_peak_bound_pa": 4411823.357988764
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.002763861324058839,
+          "m_react_kg": 0.0008081465859821167,
+          "dp_pa": 8447965.179089233,
+          "p_peak_bound_pa": 8782921.20014451
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "3/4 in (19.050 mm) plate",
+      "d_exit_in": 0.75,
+      "d_exit_mm": 19.049999999999997,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 1.0,
+      "cd_exit": 0.85,
+      "exit": {
+        "label": "3/4 in (19.050 mm) plate",
+        "d_exit_in": 0.75,
+        "kind": "plate",
+        "eta_cstar": 1.0,
+        "cd_exit": 0.85,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 436565.18702223606,
+        "pc_static_pa": 428603.9273981104,
+        "p_exit_static_pa": 248062.94409622575,
+        "m_exit": 1.0,
+        "m_chamber": 0.17667542660061633,
+        "u_chamber_m_s": 130.74965603816298,
+        "rho_chamber_kg_m3": 0.9241456480763822,
+        "t0_k": 1040.1810392671182,
+        "gamma": 1.1808999093338708,
+        "cstar_eff_m_s": 1057.664354462438,
+        "g_exit_kg_m2s": 350.8489318026641,
+        "g_sonic_amb_kg_m2s": 168.59937158542212
+      },
+      "fanno": null,
+      "p_face_static_pa": 428603.9273981104,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.3275332352000004,
+        "tau_res_s": 0.0034967587208641604,
+        "rho_mean_kg_m3": 0.9241456480763822,
+        "m_chamber": 0.17667542660061633,
+        "u_chamber_m_s": 130.74965603816298
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 7899.353281339419,
+        "dp_pa": 13570.596525626579,
+        "dp_over_pc": 0.03166232425355608,
+        "m_hole": 0.3278559655891031,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 505832.744125815,
+          "p_down_pa": 428603.9273981104,
+          "choked": false,
+          "dp_pa": 77228.8167277046,
+          "dp_over_pup": 0.1526765865289567,
+          "pressure_ratio": 1.1801869086840409
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 472585.4399363948,
+          "p_down_pa": 428603.9273981104,
+          "choked": false,
+          "dp_pa": 43981.51253828441,
+          "dp_over_pup": 0.09306573758219017,
+          "pressure_ratio": 1.102615747842721
+        }
+      },
+      "p_injector_with_ring_pa": 472585.4399363948,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 428603.9273981104,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 533814.5697049448,
+        "diesel_stiffness": 0.24547288436092454,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 556316.8210828094,
+        "gox_dp_pa": 127712.89368469897,
+        "gox_stiffness": 0.2979741563732158,
+        "gox_choked": false,
+        "gox_mach": 0.6229495612387003,
+        "gox_u_exit_m_s": 195.70506573298854,
+        "gox_rho_exit": 6.058037925058519,
+        "J": 1.1026722744074744,
+        "J_pressure_thrust": 1.1026722744074744,
+        "VR": 12.415759741746413,
+        "We_g": 11161.143531816855
+      },
+      "injector_with_ring": {
+        "p_back_pa": 472585.4399363948,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 577796.0822432293,
+        "diesel_stiffness": 0.22262776932144743,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 587954.0670561799,
+        "gox_dp_pa": 115368.62711978506,
+        "gox_stiffness": 0.24412226313047752,
+        "gox_choked": false,
+        "gox_mach": 0.5683739091844938,
+        "gox_u_exit_m_s": 179.63408952713758,
+        "gox_rho_exit": 6.60002070555417,
+        "J": 1.0121226515647106,
+        "J_pressure_thrust": 1.0121226515647106,
+        "VR": 11.396198093508836,
+        "We_g": 10084.66452779491
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 663313.4249518655,
+        "of_ign": 1.268632581807691,
+        "mdot_ign_kg_s": 0.0013959071991505546,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.5476139683987176,
+        "exit_mach": 0.8405137489260787,
+        "exit_u_m_s": 940.6234502550409,
+        "plume_thrust_n": 1.3130230459008452,
+        "plume_over_diesel_jets": 1.06794522615088
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 678790.1561279517,
+        "of_ign": 1.3100640568851838,
+        "mdot_ign_kg_s": 0.0013573822035669487,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.436333197695024,
+        "exit_mach": 0.7636348491601571,
+        "exit_u_m_s": 875.9999498193281,
+        "plume_thrust_n": 1.189066742210296,
+        "plume_over_diesel_jets": 0.9671255617962398
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0017539522060266819,
+          "k_evap_m2_s": 1.425352407785032e-06,
+          "tau_over_tevap": 1.9936453848908162
+        },
+        "100um": {
+          "t_evap_s": 0.005921429749948816,
+          "k_evap_m2_s": 1.6887813285442484e-06,
+          "tau_over_tevap": 0.5905260838219665
+        },
+        "616um": {
+          "t_evap_s": 0.12557960017478131,
+          "k_evap_m2_s": 3.0216372680903133e-06,
+          "tau_over_tevap": 0.027844958225678233
+        },
+        "5.9um": {
+          "t_evap_s": 3.453911436892585e-05,
+          "k_evap_m2_s": 1.0078428655749743e-06,
+          "tau_over_tevap": 101.24054379373793
+        },
+        "d_fully_evaporated_um": 76.84569498820127,
+        "B_T": 2.5538359962777197
+      },
+      "tau_res_with_ring_s": 0.0035547533216618407,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.003600245805492311,
+        "dmdot_dp_kg_s_pa": 2.2597112156618977e-07,
+        "t_90_s": 0.008289872322840935
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0032290481535178876,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4027462.1108330744,
+          "p_peak_bound_pa": 4456066.038231185
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0032290481535178876,
+          "m_react_kg": 0.0009441661267596162,
+          "dp_pa": 9750239.235529158,
+          "p_peak_bound_pa": 10178843.162927268
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "3/4 in (19.050 mm) plate",
+      "d_exit_in": 0.75,
+      "d_exit_mm": 19.049999999999997,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 1.0,
+      "cd_exit": 0.97,
+      "exit": {
+        "label": "3/4 in (19.050 mm) plate",
+        "d_exit_in": 0.75,
+        "kind": "plate",
+        "eta_cstar": 1.0,
+        "cd_exit": 0.97,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 381864.09304353414,
+        "pc_static_pa": 372721.2256234979,
+        "p_exit_static_pa": 216887.49959012217,
+        "m_exit": 1.0,
+        "m_chamber": 0.20267423779888488,
+        "u_chamber_m_s": 149.78541405798705,
+        "rho_chamber_kg_m3": 0.8066988790370929,
+        "t0_k": 1032.5927978734019,
+        "gamma": 1.182140998612028,
+        "cstar_eff_m_s": 1055.7483197941306,
+        "g_exit_kg_m2s": 350.8489318026641,
+        "g_sonic_amb_kg_m2s": 168.97813588164829
+      },
+      "fanno": null,
+      "p_face_static_pa": 372721.2256234979,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.3275332352000004,
+        "tau_res_s": 0.003052366633177231,
+        "rho_mean_kg_m3": 0.8066988790370929,
+        "m_chamber": 0.20267423779888488,
+        "u_chamber_m_s": 149.78541405798705
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 9049.41502641812,
+        "dp_pa": 15546.330913768128,
+        "dp_over_pc": 0.04171034501123947,
+        "m_hole": 0.37592992251891616,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 462638.46691912395,
+          "p_down_pa": 372721.2256234979,
+          "choked": false,
+          "dp_pa": 89917.24129562604,
+          "dp_over_pup": 0.19435746857458117,
+          "pressure_ratio": 1.2412452930342512
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 423602.38273385057,
+          "p_down_pa": 372721.2256234979,
+          "choked": false,
+          "dp_pa": 50881.15711035265,
+          "dp_over_pup": 0.12011537041405475,
+          "pressure_ratio": 1.1365126362879852
+        }
+      },
+      "p_injector_with_ring_pa": 423602.38273385057,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 372721.2256234979,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 477931.8679303324,
+        "diesel_stiffness": 0.28227703461436976,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 520643.37125523284,
+        "gox_dp_pa": 147922.14563173492,
+        "gox_stiffness": 0.3968707319640486,
+        "gox_choked": false,
+        "gox_mach": 0.7089408279580214,
+        "gox_u_exit_m_s": 220.41657731498643,
+        "gox_rho_exit": 5.378854552544213,
+        "J": 1.2419057611864006,
+        "J_pressure_thrust": 1.2419057611864006,
+        "VR": 13.983487125339389,
+        "We_g": 12818.569711259297
+      },
+      "injector_with_ring": {
+        "p_back_pa": 423602.38273385057,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 528813.025040685,
+        "diesel_stiffness": 0.2483712240422838,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 552891.8285041287,
+        "gox_dp_pa": 129289.44577027817,
+        "gox_stiffness": 0.3052141608266419,
+        "gox_choked": false,
+        "gox_mach": 0.6298086543040318,
+        "gox_u_exit_m_s": 197.70415420724322,
+        "gox_rho_exit": 5.996781985145718,
+        "J": 1.1139358532359072,
+        "J_pressure_thrust": 1.1139358532359072,
+        "VR": 12.542584267753849,
+        "We_g": 11295.135191271323
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 651841.9968111097,
+        "of_ign": 1.2429834023216195,
+        "mdot_ign_kg_s": 0.0014217176872503628,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.7488727552896703,
+        "exit_mach": 0.9565623612463057,
+        "exit_u_m_s": 1043.6401104303354,
+        "plume_thrust_n": 1.4837616041227297,
+        "plume_over_diesel_jets": 1.2068151635386473
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 661853.5299791166,
+        "of_ign": 1.2651550281295065,
+        "mdot_ign_kg_s": 0.0013993166441958393,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.5624405266741836,
+        "exit_mach": 0.8499629133451848,
+        "exit_u_m_s": 948.7644507541692,
+        "plume_thrust_n": 1.3276218873616326,
+        "plume_over_diesel_jets": 1.0798191708573759
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0018106220198497534,
+          "k_evap_m2_s": 1.3807409677959463e-06,
+          "tau_over_tevap": 1.685811063664474
+        },
+        "100um": {
+          "t_evap_s": 0.006140254128241285,
+          "k_evap_m2_s": 1.6285970891670956e-06,
+          "tau_over_tevap": 0.4971075413863207
+        },
+        "616um": {
+          "t_evap_s": 0.13163396579579578,
+          "k_evap_m2_s": 2.88266024430694e-06,
+          "tau_over_tevap": 0.023188290459260172
+        },
+        "5.9um": {
+          "t_evap_s": 3.523590279991079e-05,
+          "k_evap_m2_s": 9.87912817153308e-07,
+          "tau_over_tevap": 86.62660498612112
+        },
+        "d_fully_evaporated_um": 70.5058537560053,
+        "B_T": 2.5245983587265997
+      },
+      "tau_res_with_ring_s": 0.003119659573004185,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0031585462281290854,
+        "dmdot_dp_kg_s_pa": 2.583114862137775e-07,
+        "t_90_s": 0.007272821460422602
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0029514562897449805,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4055093.0812539267,
+          "p_peak_bound_pa": 4427814.306877425
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0029514562897449805,
+          "m_react_kg": 0.0008629989151301113,
+          "dp_pa": 8973181.871471178,
+          "p_peak_bound_pa": 9345903.097094676
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "3/4 in (19.050 mm) plate",
+      "d_exit_in": 0.75,
+      "d_exit_mm": 19.049999999999997,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.61,
+      "exit": {
+        "label": "3/4 in (19.050 mm) plate",
+        "d_exit_in": 0.75,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.61,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 549180.912061676,
+        "pc_static_pa": 544088.9474843404,
+        "p_exit_static_pa": 312287.8200985741,
+        "m_exit": 1.0,
+        "m_chamber": 0.12576394003729183,
+        "u_chamber_m_s": 93.27694175488347,
+        "rho_chamber_kg_m3": 1.1658674802996616,
+        "t0_k": 1053.4313360333763,
+        "gamma": 1.1787334612647133,
+        "cstar_eff_m_s": 954.8279216253798,
+        "g_exit_kg_m2s": 350.8489318026641,
+        "g_sonic_amb_kg_m2s": 186.61729491416077
+      },
+      "fanno": null,
+      "p_face_static_pa": 544088.9474843404,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 1.3275332352000004,
+        "tau_res_s": 0.004411379621378486,
+        "rho_mean_kg_m3": 1.1658674802996616,
+        "m_chamber": 0.12576394003729183,
+        "u_chamber_m_s": 93.27694175488347
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 5071.866224564711,
+        "dp_pa": 8713.150015471912,
+        "dp_over_pc": 0.01601420145687243,
+        "m_hole": 0.23354392468103535,
+        "incompressible_valid": true
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 592424.951187143,
+          "p_down_pa": 544088.9474843404,
+          "choked": false,
+          "dp_pa": 48336.00370280258,
+          "dp_over_pup": 0.08159008766586127,
+          "pressure_ratio": 1.0888384223320282
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 571896.1042043216,
+          "p_down_pa": 544088.9474843404,
+          "choked": false,
+          "dp_pa": 27807.156719981227,
+          "dp_over_pup": 0.04862274199029436,
+          "pressure_ratio": 1.0511077404688165
+        }
+      },
+      "p_injector_with_ring_pa": 552802.0974998124,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 544088.9474843404,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 649299.5897911749,
+        "diesel_stiffness": 0.19337029872282518,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 643844.8757851905,
+        "gox_dp_pa": 99755.9283008501,
+        "gox_stiffness": 0.1833448901362239,
+        "gox_choked": false,
+        "gox_mach": 0.4971919769502477,
+        "gox_u_exit_m_s": 158.2553060630907,
+        "gox_rho_exit": 7.491620596119955,
+        "J": 0.8916669459815819,
+        "J_pressure_thrust": 0.8916669459815819,
+        "VR": 10.039902904795769,
+        "We_g": 8655.065763642815
+      },
+      "injector_with_ring": {
+        "p_back_pa": 552802.0974998124,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 658012.7398066468,
+        "diesel_stiffness": 0.19032243687691536,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 650943.1801500475,
+        "gox_dp_pa": 98141.08265023516,
+        "gox_stiffness": 0.1775338463694387,
+        "gox_choked": false,
+        "gox_mach": 0.48969651905328,
+        "gox_u_exit_m_s": 155.97818716195405,
+        "gox_rho_exit": 7.600990445648056,
+        "J": 0.8788368443772536,
+        "J_pressure_thrust": 0.8788368443772536,
+        "VR": 9.895439801227077,
+        "We_g": 8502.998492117707
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 710546.0159387079,
+        "of_ign": 1.433184818765632,
+        "mdot_ign_kg_s": 0.0012627255874291061,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.3059372354906333,
+        "exit_mach": 0.6558374710849293,
+        "exit_u_m_s": 789.4133389598787,
+        "plume_thrust_n": 0.996812422162485,
+        "plume_over_diesel_jets": 0.810755813418306
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 714704.6612194412,
+        "of_ign": 1.4550433878008058,
+        "mdot_ign_kg_s": 0.001248498547179467,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.2928761747682838,
+        "exit_mach": 0.6435984481941394,
+        "exit_u_m_s": 779.6266860738461,
+        "plume_thrust_n": 0.9733627849055392,
+        "plume_over_diesel_jets": 0.7916830878924996
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0016740645873743216,
+          "k_evap_m2_s": 1.4933712945455185e-06,
+          "tau_over_tevap": 2.6351310783638837
+        },
+        "100um": {
+          "t_evap_s": 0.0056154232427628,
+          "k_evap_m2_s": 1.7808096678888941e-06,
+          "tau_over_tevap": 0.7855827478478858
+        },
+        "616um": {
+          "t_evap_s": 0.11729181211355748,
+          "k_evap_m2_s": 3.2351448337470065e-06,
+          "tau_over_tevap": 0.037610294716118424
+        },
+        "5.9um": {
+          "t_evap_s": 3.3541814980704466e-05,
+          "k_evap_m2_s": 1.0378090756276927e-06,
+          "tau_over_tevap": 131.51881089071094
+        },
+        "d_fully_evaporated_um": 88.63310599589104,
+        "B_T": 2.59628946156415
+      },
+      "tau_res_with_ring_s": 0.004422099360466794,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.005563262204823779,
+        "dmdot_dp_kg_s_pa": 1.7967040616118138e-07,
+        "t_90_s": 0.01280988462124442
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0038027087129676477,
+          "m_react_kg": 0.00039,
+          "dp_pa": 3979229.430420197,
+          "p_peak_bound_pa": 4523318.377904537
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0038027087129676477,
+          "m_react_kg": 0.0011119031324466806,
+          "dp_pa": 11344917.09848266,
+          "p_peak_bound_pa": 11889006.045967
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "7/8 in (22.225 mm) plate",
+      "d_exit_in": 0.875,
+      "d_exit_mm": 22.224999999999998,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.85,
+      "exit": {
+        "label": "7/8 in (22.225 mm) plate",
+        "d_exit_in": 0.875,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.85,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 287019.95244953275,
+        "pc_static_pa": 277091.8542083926,
+        "p_exit_static_pa": 162872.48319822852,
+        "m_exit": 1.0,
+        "m_chamber": 0.24411209606001666,
+        "u_chamber_m_s": 179.88645208211855,
+        "rho_chamber_kg_m3": 0.6045399850683707,
+        "t0_k": 1016.7582786602424,
+        "gamma": 1.1847305432684485,
+        "cstar_eff_m_s": 946.4647297771081,
+        "g_exit_kg_m2s": 257.7665621407328,
+        "g_sonic_amb_kg_m2s": 188.65857435451233
+      },
+      "fanno": null,
+      "p_face_static_pa": 277091.8542083926,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.9753305401469391,
+        "tau_res_s": 0.0022874429688643566,
+        "rho_mean_kg_m3": 0.6045399850683707,
+        "m_chamber": 0.24411209606001666,
+        "u_chamber_m_s": 179.88645208211855
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 9781.195689129303,
+        "dp_pa": 16803.48447624625,
+        "dp_over_pc": 0.060642289627210924,
+        "m_hole": 0.4523936798577882,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 377240.5064355558,
+          "p_down_pa": 277091.8542083926,
+          "choked": false,
+          "dp_pa": 100148.6522271632,
+          "dp_over_pup": 0.26547693187415344,
+          "pressure_ratio": 1.3614276302465549
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 333099.29231581005,
+          "p_down_pa": 277091.8542083926,
+          "choked": false,
+          "dp_pa": 56007.43810741743,
+          "dp_over_pup": 0.16814036955178221,
+          "pressure_ratio": 1.2021258916737982
+        }
+      },
+      "p_injector_with_ring_pa": 333099.29231581005,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 277091.8542083926,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 382302.4965152271,
+        "diesel_stiffness": 0.37969590483778215,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 480828.7524930406,
+        "gox_dp_pa": 203736.89828464796,
+        "gox_stiffness": 0.7352684504807689,
+        "gox_choked": false,
+        "gox_mach": 0.9247669831884485,
+        "gox_u_exit_m_s": 278.82296612050567,
+        "gox_rho_exit": 4.2521199987349165,
+        "J": 1.5709882269040503,
+        "J_pressure_thrust": 1.5709882269040503,
+        "VR": 17.68885718347437,
+        "We_g": 16742.71073556967
+      },
+      "injector_with_ring": {
+        "p_back_pa": 333099.29231581005,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 438309.9346226445,
+        "diesel_stiffness": 0.3158536950810591,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 499849.11128446955,
+        "gox_dp_pa": 166749.8189686595,
+        "gox_stiffness": 0.5006009403663478,
+        "gox_choked": false,
+        "gox_mach": 0.785264715036137,
+        "gox_u_exit_m_s": 241.6829588516814,
+        "gox_rho_exit": 4.905553606181788,
+        "J": 1.3617281541837507,
+        "J_pressure_thrust": 1.3617281541837507,
+        "VR": 15.332651403468802,
+        "We_g": 14246.499515527554
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.6923495872,
+        "of_ign": 1.2411861692889883,
+        "mdot_ign_kg_s": 0.0014235841762691545,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.3493028844507635,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669929027652,
+        "plume_thrust_n": 1.7756473920228442,
+        "plume_over_diesel_jets": 1.4442200093578996
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.7044144901,
+        "of_ign": 1.2411861940997355,
+        "mdot_ign_kg_s": 0.0014235841504497218,
+        "throat_choked": true,
+        "pc_ign_over_pc": 1.954290265490284,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669977785861,
+        "plume_thrust_n": 1.607629773972852,
+        "plume_over_diesel_jets": 1.3075631443730018
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.001937526184350046,
+          "k_evap_m2_s": 1.2903051428121157e-06,
+          "tau_over_tevap": 1.1805997706460376
+        },
+        "100um": {
+          "t_evap_s": 0.006635369285871846,
+          "k_evap_m2_s": 1.507075125613911e-06,
+          "tau_over_tevap": 0.34473483996359083
+        },
+        "616um": {
+          "t_evap_s": 0.14572862542427623,
+          "k_evap_m2_s": 2.6038535592801133e-06,
+          "tau_over_tevap": 0.015696593323409627
+        },
+        "5.9um": {
+          "t_evap_s": 3.676806349201878e-05,
+          "k_evap_m2_s": 9.467455365865593e-07,
+          "tau_over_tevap": 62.212767048797396
+        },
+        "d_fully_evaporated_um": 58.71412436233643,
+        "B_T": 2.461481751658295
+      },
+      "tau_res_with_ring_s": 0.0023619928224122284,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.002949857863614505,
+        "dmdot_dp_kg_s_pa": 3.4360269033616143e-07,
+        "t_90_s": 0.006792298743210022
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0024764267260417713,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4112745.3654725756,
+          "p_peak_bound_pa": 4389837.219680969
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0024764267260417713,
+          "m_react_kg": 0.0007241013818835588,
+          "dp_pa": 7636011.801215113,
+          "p_peak_bound_pa": 7913103.655423506
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "7/8 in (22.225 mm) plate",
+      "d_exit_in": 0.875,
+      "d_exit_mm": 22.224999999999998,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.97,
+      "exit": {
+        "label": "7/8 in (22.225 mm) plate",
+        "d_exit_in": 0.875,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.97,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 251046.86505055038,
+        "pc_static_pa": 239562.41975790818,
+        "p_exit_static_pa": 142400.5741194276,
+        "m_exit": 1.0,
+        "m_chamber": 0.2815315248608022,
+        "u_chamber_m_s": 207.0636346207994,
+        "rho_chamber_kg_m3": 0.5251938770541243,
+        "t0_k": 1009.4953837497104,
+        "gamma": 1.1859177350971783,
+        "cstar_eff_m_s": 944.7131430727687,
+        "g_exit_kg_m2s": 257.7665621407328,
+        "g_sonic_amb_kg_m2s": 189.0861491518714
+      },
+      "fanno": null,
+      "p_face_static_pa": 239562.41975790818,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.9753305401469391,
+        "tau_res_s": 0.0019872151901121986,
+        "rho_mean_kg_m3": 0.5251938770541243,
+        "m_chamber": 0.2815315248608022,
+        "u_chamber_m_s": 207.0636346207994
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 11258.93532853192,
+        "dp_pa": 19342.14906080544,
+        "dp_over_pc": 0.08073949612110201,
+        "m_hole": 0.5212572749271062,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 358558.3595043659,
+          "p_down_pa": 239562.41975790818,
+          "choked": false,
+          "dp_pa": 118995.9397464577,
+          "dp_over_pup": 0.33187328252769066,
+          "pressure_ratio": 1.4967220646156023
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 305290.5109192964,
+          "p_down_pa": 239562.41975790818,
+          "choked": false,
+          "dp_pa": 65728.09116138823,
+          "dp_over_pup": 0.21529686908206414,
+          "pressure_ratio": 1.2743672869384535
+        }
+      },
+      "p_injector_with_ring_pa": 305290.5109192964,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 239562.41975790818,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 344773.0620647426,
+        "diesel_stiffness": 0.4391784087552461,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 478463.20400723274,
+        "gox_dp_pa": 238900.78424932456,
+        "gox_stiffness": 0.997238149834802,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.9800337918425788,
+        "J": 1.6783853627801466,
+        "J_pressure_thrust": 1.7430395079396832,
+        "VR": 18.898116782621383,
+        "We_g": 18024.718869254364
+      },
+      "injector_with_ring": {
+        "p_back_pa": 305290.5109192964,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 410501.1532261309,
+        "diesel_stiffness": 0.3446246723817986,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 488504.2691092721,
+        "gox_dp_pa": 183213.7581899757,
+        "gox_stiffness": 0.6001292265464755,
+        "gox_choked": false,
+        "gox_mach": 0.8490395589291923,
+        "gox_u_exit_m_s": 258.9460612050598,
+        "gox_rho_exit": 4.578516100342197,
+        "J": 1.4589946417128987,
+        "J_pressure_thrust": 1.4589946417128987,
+        "VR": 16.42784293780114,
+        "We_g": 15406.43758973127
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.909657068,
+        "of_ign": 1.241186616169265,
+        "mdot_ign_kg_s": 0.0014235837112210577,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.7173415192370913,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9675031399906,
+        "plume_thrust_n": 1.8882331838022224,
+        "plume_over_diesel_jets": 1.5357914857600616
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.8078994614,
+        "of_ign": 1.2411864069104812,
+        "mdot_ign_kg_s": 0.0014235839289871545,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.1323060646046286,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669978511588,
+        "plume_thrust_n": 1.6910537143019364,
+        "plume_over_diesel_jets": 1.3754158748328977
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0019843156112049265,
+          "k_evap_m2_s": 1.2598802256471371e-06,
+          "tau_over_tevap": 1.0014612488511903
+        },
+        "100um": {
+          "t_evap_s": 0.006819633204989445,
+          "k_evap_m2_s": 1.466354523683723e-06,
+          "tau_over_tevap": 0.29139619835540326
+        },
+        "616um": {
+          "t_evap_s": 0.1511150468250993,
+          "k_evap_m2_s": 2.511040481886511e-06,
+          "tau_over_tevap": 0.013150346255142966
+        },
+        "5.9um": {
+          "t_evap_s": 3.7324223477745665e-05,
+          "k_evap_m2_s": 9.326382910753721e-07,
+          "tau_over_tevap": 53.24197009207876
+        },
+        "d_fully_evaporated_um": 53.981126179008456,
+        "B_T": 2.4389570518746524
+      },
+      "tau_res_with_ring_s": 0.0020749992704058155,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0025880533123040206,
+        "dmdot_dp_kg_s_pa": 3.92807574365277e-07,
+        "t_90_s": 0.005959212976785101
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0022900029253910665,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4139176.3909280687,
+          "p_peak_bound_pa": 4378738.810685976
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0022900029253910665,
+          "m_react_kg": 0.0006695914986523586,
+          "dp_pa": 7106557.237917915,
+          "p_peak_bound_pa": 7346119.657675823
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "7/8 in (22.225 mm) plate",
+      "d_exit_in": 0.875,
+      "d_exit_mm": 22.224999999999998,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 1.0,
+      "cd_exit": 0.85,
+      "exit": {
+        "label": "7/8 in (22.225 mm) plate",
+        "d_exit_in": 0.875,
+        "kind": "plate",
+        "eta_cstar": 1.0,
+        "cd_exit": 0.85,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 319380.14999438735,
+        "pc_static_pa": 308339.04553764465,
+        "p_exit_static_pa": 181295.93325905115,
+        "m_exit": 1.0,
+        "m_chamber": 0.2441380076935921,
+        "u_chamber_m_s": 180.04703804304424,
+        "rho_chamber_kg_m3": 0.6711119879157983,
+        "t0_k": 1022.6273749897343,
+        "gamma": 1.1837708541354466,
+        "cstar_eff_m_s": 1053.1743343305059,
+        "g_exit_kg_m2s": 257.7665621407328,
+        "g_sonic_amb_kg_m2s": 169.48692631922432
+      },
+      "fanno": null,
+      "p_face_static_pa": 308339.04553764465,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.9753305401469391,
+        "tau_res_s": 0.0025393364144556257,
+        "rho_mean_kg_m3": 0.6711119879157983,
+        "m_chamber": 0.2441380076935921,
+        "u_chamber_m_s": 180.04703804304424
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 10877.697149703088,
+        "dp_pa": 18687.205634326165,
+        "dp_over_pc": 0.06060603061717875,
+        "m_hole": 0.4524478716461462,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 419737.8572421252,
+          "p_down_pa": 308339.04553764465,
+          "choked": false,
+          "dp_pa": 111398.81170448055,
+          "dp_over_pup": 0.2654009157916397,
+          "pressure_ratio": 1.361286750142969
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 370631.8651100222,
+          "p_down_pa": 308339.04553764465,
+          "choked": false,
+          "dp_pa": 62292.81957237754,
+          "dp_over_pup": 0.16807194803362602,
+          "pressure_ratio": 1.202027023414303
+        }
+      },
+      "p_injector_with_ring_pa": 370631.8651100222,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 308339.04553764465,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 413549.6878444791,
+        "diesel_stiffness": 0.34121738336246304,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 489586.1025379693,
+        "gox_dp_pa": 181247.05700032465,
+        "gox_stiffness": 0.5878174030288242,
+        "gox_choked": false,
+        "gox_mach": 0.84156492758834,
+        "gox_u_exit_m_s": 256.9472251227536,
+        "gox_rho_exit": 4.61413315431276,
+        "J": 1.4477324849526234,
+        "J_pressure_thrust": 1.4477324849526234,
+        "VR": 16.301034423836015,
+        "We_g": 15272.10049143115
+      },
+      "injector_with_ring": {
+        "p_back_pa": 370631.8651100222,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 475842.50741685665,
+        "diesel_stiffness": 0.2838683130377973,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 519437.50172664324,
+        "gox_dp_pa": 148805.63661662105,
+        "gox_stiffness": 0.4014917513162233,
+        "gox_choked": false,
+        "gox_mach": 0.7126040570893447,
+        "gox_u_exit_m_s": 221.45193978076549,
+        "gox_rho_exit": 5.353706594400271,
+        "J": 1.247739363299503,
+        "J_pressure_thrust": 1.247739363299503,
+        "VR": 14.04917173893173,
+        "We_g": 12888.059296054216
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.7024678009,
+        "of_ign": 1.241186190096485,
+        "mdot_ign_kg_s": 0.0014235841546157237,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.111223706140469,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669959430325,
+        "plume_thrust_n": 1.6819084361996255,
+        "plume_over_diesel_jets": 1.3679775772937375
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 651657.4571481223,
+        "of_ign": 1.242600272713808,
+        "mdot_ign_kg_s": 0.0014221149414334125,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.758233758326952,
+        "exit_mach": 0.9614069786107416,
+        "exit_u_m_s": 1048.0879102900847,
+        "plume_thrust_n": 1.4905014771592515,
+        "plume_over_diesel_jets": 1.2122970286564663
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0018807595218886884,
+          "k_evap_m2_s": 1.3292502156200491e-06,
+          "tau_over_tevap": 1.3501653905787934
+        },
+        "100um": {
+          "t_evap_s": 0.006413041037216507,
+          "k_evap_m2_s": 1.559322627434856e-06,
+          "tau_over_tevap": 0.39596447297299536
+        },
+        "616um": {
+          "t_evap_s": 0.13933138081208196,
+          "k_evap_m2_s": 2.7234065849944978e-06,
+          "tau_over_tevap": 0.018225157890887925
+        },
+        "5.9um": {
+          "t_evap_s": 3.6087215442859904e-05,
+          "k_evap_m2_s": 9.64607536846886e-07,
+          "tau_over_tevap": 70.36664877832935
+        },
+        "d_fully_evaporated_um": 62.92570801929807,
+        "B_T": 2.4893335656000306
+      },
+      "tau_res_with_ring_s": 0.0026220678942543763,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0026523530141811104,
+        "dmdot_dp_kg_s_pa": 3.088078901245779e-07,
+        "t_90_s": 0.006107268511811249
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.002631644097487765,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4091379.342484637,
+          "p_peak_bound_pa": 4399718.388022282
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.002631644097487765,
+          "m_react_kg": 0.0007694865782127969,
+          "dp_pa": 8072465.360048784,
+          "p_peak_bound_pa": 8380804.405586429
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "7/8 in (22.225 mm) plate",
+      "d_exit_in": 0.875,
+      "d_exit_mm": 22.224999999999998,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 1.0,
+      "cd_exit": 0.97,
+      "exit": {
+        "label": "7/8 in (22.225 mm) plate",
+        "d_exit_in": 0.875,
+        "kind": "plate",
+        "eta_cstar": 1.0,
+        "cd_exit": 0.97,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 279353.7475866143,
+        "pc_static_pa": 266581.5486206288,
+        "p_exit_static_pa": 158508.94824131677,
+        "m_exit": 1.0,
+        "m_chamber": 0.28156033055229607,
+        "u_chamber_m_s": 207.2526645182988,
+        "rho_chamber_kg_m3": 0.583016512252279,
+        "t0_k": 1015.2814934651525,
+        "gamma": 1.184971980242337,
+        "cstar_eff_m_s": 1051.2346244935861,
+        "g_exit_kg_m2s": 257.7665621407328,
+        "g_sonic_amb_kg_m2s": 169.87038583759062
+      },
+      "fanno": null,
+      "p_face_static_pa": 266581.5486206288,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.9753305401469391,
+        "tau_res_s": 0.00220600300165831,
+        "rho_mean_kg_m3": 0.583016512252279,
+        "m_chamber": 0.28156033055229607,
+        "u_chamber_m_s": 207.2526645182988
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 12521.348546798401,
+        "dp_pa": 21510.896276375894,
+        "dp_over_pc": 0.08069161720936648,
+        "m_hole": 0.5213199188986446,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 398957.3904816542,
+          "p_down_pa": 266581.5486206288,
+          "choked": false,
+          "dp_pa": 132375.84186102543,
+          "dp_over_pup": 0.3318044608754093,
+          "pressure_ratio": 1.4965679078164895
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 339690.14278173045,
+          "p_down_pa": 266581.5486206288,
+          "choked": false,
+          "dp_pa": 73108.59416110168,
+          "dp_over_pup": 0.2152214178557367,
+          "pressure_ratio": 1.2742447650236373
+        }
+      },
+      "p_injector_with_ring_pa": 339690.14278173045,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 266581.5486206288,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 371792.19092746323,
+        "diesel_stiffness": 0.3946658831086593,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 479241.17422460427,
+        "gox_dp_pa": 212659.6256039755,
+        "gox_stiffness": 0.797728225019094,
+        "gox_choked": false,
+        "gox_mach": 0.9564268007855388,
+        "gox_u_exit_m_s": 286.9285169863698,
+        "gox_rho_exit": 4.132000272402044,
+        "J": 1.6166577969542542,
+        "J_pressure_thrust": 1.6166577969542542,
+        "VR": 18.203082871747448,
+        "We_g": 17287.809562369617
+      },
+      "injector_with_ring": {
+        "p_back_pa": 339690.14278173045,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 444900.7850885649,
+        "diesel_stiffness": 0.30972533216672715,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 502973.64414762286,
+        "gox_dp_pa": 163283.5013658924,
+        "gox_stiffness": 0.480683660787917,
+        "gox_choked": false,
+        "gox_mach": 0.7714866416343085,
+        "gox_u_exit_m_s": 237.892044241705,
+        "gox_rho_exit": 4.983725765721453,
+        "J": 1.3403687866096219,
+        "J_pressure_thrust": 1.3403687866096219,
+        "VR": 15.092151318186596,
+        "We_g": 13991.871180660966
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.710141778,
+        "of_ign": 1.2411862058775596,
+        "mdot_ign_kg_s": 0.0014235841381930684,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.441927108271754,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669966786062,
+        "plume_thrust_n": 1.8071774193444603,
+        "plume_over_diesel_jets": 1.4698649074148296
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.7004295407,
+        "of_ign": 1.241186185904926,
+        "mdot_ign_kg_s": 0.0014235841589776933,
+        "throat_choked": true,
+        "pc_ign_over_pc": 1.9163720651376874,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669940211359,
+        "plume_thrust_n": 1.587857773752574,
+        "plume_over_diesel_jets": 1.2914816191380714
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0019270636543013931,
+          "k_evap_m2_s": 1.2973105452016371e-06,
+          "tau_over_tevap": 1.1447483827191163
+        },
+        "100um": {
+          "t_evap_s": 0.006594290416901229,
+          "k_evap_m2_s": 1.5164633899607915e-06,
+          "tau_over_tevap": 0.33453227901584426
+        },
+        "616um": {
+          "t_evap_s": 0.14453824430100373,
+          "k_evap_m2_s": 2.625298251234984e-06,
+          "tau_over_tevap": 0.015262417309181268
+        },
+        "5.9um": {
+          "t_evap_s": 3.664309533641494e-05,
+          "k_evap_m2_s": 9.499743316009317e-07,
+          "tau_over_tevap": 60.20241962108596
+        },
+        "d_fully_evaporated_um": 57.838765461915266,
+        "B_T": 2.4665708568324867
+      },
+      "tau_res_with_ring_s": 0.0023034238005540503,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0023270203696063784,
+        "dmdot_dp_kg_s_pa": 3.530231803753001e-07,
+        "t_90_s": 0.005358162414149141
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0024242178094310927,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4118120.5935092894,
+          "p_peak_bound_pa": 4384702.142129919
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0024242178094310927,
+          "m_react_kg": 0.0007088356167927172,
+          "dp_pa": 7484796.28442807,
+          "p_peak_bound_pa": 7751377.833048699
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "7/8 in (22.225 mm) plate",
+      "d_exit_in": 0.875,
+      "d_exit_mm": 22.224999999999998,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.61,
+      "exit": {
+        "label": "7/8 in (22.225 mm) plate",
+        "d_exit_in": 0.875,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.61,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 401790.4192470006,
+        "pc_static_pa": 394803.86638727546,
+        "p_exit_static_pa": 228242.255621187,
+        "m_exit": 1.0,
+        "m_chamber": 0.17242210722061654,
+        "u_chamber_m_s": 127.53827685140125,
+        "rho_chamber_kg_m3": 0.8526738461540887,
+        "t0_k": 1035.4637000871332,
+        "gamma": 1.181671437490804,
+        "cstar_eff_m_s": 950.8299047991236,
+        "g_exit_kg_m2s": 257.7665621407328,
+        "g_sonic_amb_kg_m2s": 187.59329260988167
+      },
+      "fanno": null,
+      "p_face_static_pa": 394803.86638727546,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.9753305401469391,
+        "tau_res_s": 0.0032263255405663737,
+        "rho_mean_kg_m3": 0.8526738461540887,
+        "m_chamber": 0.17242210722061654,
+        "u_chamber_m_s": 127.53827685140125
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 6934.801533342956,
+        "dp_pa": 11913.556748576833,
+        "dp_over_pc": 0.03017588671963626,
+        "m_hole": 0.31998269342337876,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 462430.9737948718,
+          "p_down_pa": 394803.86638727546,
+          "choked": false,
+          "dp_pa": 67627.10740759637,
+          "dp_over_pup": 0.1462425988739994,
+          "pressure_ratio": 1.171292920777171
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 433356.16027149686,
+          "p_down_pa": 394803.86638727546,
+          "choked": false,
+          "dp_pa": 38552.293884221406,
+          "dp_over_pup": 0.08896214573266586,
+          "pressure_ratio": 1.0976492308370767
+        }
+      },
+      "p_injector_with_ring_pa": 433356.16027149686,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 394803.86638727546,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 500014.5086941099,
+        "diesel_stiffness": 0.26648837882360055,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 534004.7997991488,
+        "gox_dp_pa": 139200.93341187335,
+        "gox_stiffness": 0.3525824979518483,
+        "gox_choked": false,
+        "gox_mach": 0.6723473958326246,
+        "gox_u_exit_m_s": 209.99502395023055,
+        "gox_rho_exit": 5.645794305231358,
+        "J": 1.1831870054455345,
+        "J_pressure_thrust": 1.1831870054455345,
+        "VR": 13.322331512284721,
+        "We_g": 12119.309987133633
+      },
+      "injector_with_ring": {
+        "p_back_pa": 433356.16027149686,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 538566.8025783313,
+        "diesel_stiffness": 0.24278100083063356,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 559606.9715675429,
+        "gox_dp_pa": 126250.81129604601,
+        "gox_stiffness": 0.29133267937612817,
+        "gox_choked": false,
+        "gox_mach": 0.6165658634143396,
+        "gox_u_exit_m_s": 193.84030261754364,
+        "gox_rho_exit": 6.1163168563227,
+        "J": 1.0921655326508253,
+        "J_pressure_thrust": 1.0921655326508253,
+        "VR": 12.297456974621198,
+        "We_g": 11036.171316744252
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 654983.8287212283,
+        "of_ign": 1.249642274441978,
+        "mdot_ign_kg_s": 0.0014148686266826842,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.65901067462884,
+        "exit_mach": 0.9077635692075141,
+        "exit_u_m_s": 999.5103626668396,
+        "plume_thrust_n": 1.4141758541815428,
+        "plume_over_diesel_jets": 1.1502177034332657
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 664764.9941454582,
+        "of_ign": 1.272157170016755,
+        "mdot_ign_kg_s": 0.001392480093223709,
+        "throat_choked": false,
+        "pc_ign_over_pc": 1.5339922564594077,
+        "exit_mach": 0.8316826520844293,
+        "exit_u_m_s": 933.0539045916404,
+        "plume_thrust_n": 1.299258988048513,
+        "plume_over_diesel_jets": 1.0567502513773963
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0017987727474447456,
+          "k_evap_m2_s": 1.389836489101464e-06,
+          "tau_over_tevap": 1.793625984799661
+        },
+        "100um": {
+          "t_evap_s": 0.006094381144127791,
+          "k_evap_m2_s": 1.6408556937131257e-06,
+          "tau_over_tevap": 0.5293934633010413
+        },
+        "616um": {
+          "t_evap_s": 0.1303559080321301,
+          "k_evap_m2_s": 2.9109229165621847e-06,
+          "tau_over_tevap": 0.024750129006589787
+        },
+        "5.9um": {
+          "t_evap_s": 3.5090897183217304e-05,
+          "k_evap_m2_s": 9.919951552748659e-07,
+          "tau_over_tevap": 91.94195074925037
+        },
+        "d_fully_evaporated_um": 72.75942985627644,
+        "B_T": 2.53065478476026
+      },
+      "tau_res_with_ring_s": 0.0032772439605554234,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.004098277434679553,
+        "dmdot_dp_kg_s_pa": 2.4551000107354875e-07,
+        "t_90_s": 0.009436632528047016
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0030611496512321914,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4044639.0150721706,
+          "p_peak_bound_pa": 4439442.881459446
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0030611496512321914,
+          "m_react_kg": 0.0008950729974363134,
+          "dp_pa": 9282685.04299617,
+          "p_peak_bound_pa": 9677488.909383446
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "1 in (25.400 mm) plate",
+      "d_exit_in": 1.0,
+      "d_exit_mm": 25.4,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.85,
+      "exit": {
+        "label": "1 in (25.400 mm) plate",
+        "d_exit_in": 1.0,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.85,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 218925.69772220057,
+        "pc_static_pa": 205522.5066376678,
+        "p_exit_static_pa": 124129.1606109262,
+        "m_exit": 1.0,
+        "m_chamber": 0.327061892859762,
+        "u_chamber_m_s": 239.987131895287,
+        "rho_chamber_kg_m3": 0.45314326735979993,
+        "t0_k": 1002.1781217804338,
+        "gamma": 1.1871132785356098,
+        "cstar_eff_m_s": 942.9159514210547,
+        "g_exit_kg_m2s": 197.35252413899852,
+        "g_sonic_amb_kg_m2s": 189.52502105618703
+      },
+      "fanno": null,
+      "p_face_static_pa": 205522.5066376678,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.7467374448000003,
+        "tau_res_s": 0.0017145919317366044,
+        "rho_mean_kg_m3": 0.45314326735979993,
+        "m_chamber": 0.327061892859762,
+        "u_chamber_m_s": 239.987131895287
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 13049.12667467636,
+        "dp_pa": 22417.5862006513,
+        "dp_over_pc": 0.1090760645507943,
+        "m_hole": 0.6047651507538319,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 349681.3196706232,
+          "p_down_pa": 205522.5066376678,
+          "choked": false,
+          "dp_pa": 144158.81303295543,
+          "dp_over_pup": 0.41225768985527605,
+          "pressure_ratio": 1.7014259187053642
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 283794.3115919277,
+          "p_down_pa": 205522.5066376678,
+          "choked": false,
+          "dp_pa": 78271.80495425992,
+          "dp_over_pup": 0.27580469994341594,
+          "pressure_ratio": 1.38084298520284
+        }
+      },
+      "p_injector_with_ring_pa": 283794.3115919277,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 205522.5066376678,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 310733.14894450223,
+        "diesel_stiffness": 0.511917862564409,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 478463.20392838016,
+        "gox_dp_pa": 272940.6972907124,
+        "gox_stiffness": 1.3280331276413515,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.9800337911866537,
+        "J": 1.678385362503542,
+        "J_pressure_thrust": 1.9048098016759414,
+        "VR": 18.898116782621383,
+        "We_g": 18024.718866283816
+      },
+      "injector_with_ring": {
+        "p_back_pa": 283794.3115919277,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 389004.9538987622,
+        "diesel_stiffness": 0.37072851008415725,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 482233.8351115838,
+        "gox_dp_pa": 198439.5235196561,
+        "gox_stiffness": 0.6992371425858436,
+        "gox_choked": false,
+        "gox_mach": 0.9056127633943298,
+        "gox_u_exit_m_s": 273.86019181529423,
+        "gox_rho_exit": 4.329175052748088,
+        "J": 1.5430261830496568,
+        "J_pressure_thrust": 1.5430261830496568,
+        "VR": 17.37401293968722,
+        "We_g": 16409.01345354817
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.8676978764,
+        "of_ign": 1.2411865298825193,
+        "mdot_ign_kg_s": 0.0014235838010157353,
+        "throat_choked": true,
+        "pc_ign_over_pc": 3.167404282614794,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9675025780093,
+        "plume_thrust_n": 1.9903500954946387,
+        "plume_over_diesel_jets": 1.6188481150337435
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.7328488162,
+        "of_ign": 1.2411862525732225,
+        "mdot_ign_kg_s": 0.001423584089598983,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.293818819683955,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669985884207,
+        "plume_thrust_n": 1.7555405612025543,
+        "plume_over_diesel_jets": 1.427866150181864
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0020237918405966774,
+          "k_evap_m2_s": 1.2353049112318395e-06,
+          "tau_over_tevap": 0.8472175336130858
+        },
+        "100um": {
+          "t_evap_s": 0.0069757916266209065,
+          "k_evap_m2_s": 1.4335290580983175e-06,
+          "tau_over_tevap": 0.24579173569253496
+        },
+        "616um": {
+          "t_evap_s": 0.15573992544756168,
+          "k_evap_m2_s": 2.4364722078139465e-06,
+          "tau_over_tevap": 0.011009328062853832
+        },
+        "5.9um": {
+          "t_evap_s": 3.779018402177494e-05,
+          "k_evap_m2_s": 9.211386739991069e-07,
+          "tau_over_tevap": 45.37135703675446
+        },
+        "d_fully_evaporated_um": 49.57738755647931,
+        "B_T": 2.4202394292450222
+      },
+      "tau_res_with_ring_s": 0.0018195137681049339,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.002264064673941972,
+        "dmdot_dp_kg_s_pa": 4.504046372895041e-07,
+        "t_90_s": 0.005213201567793209
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.002120912981174945,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4165793.3523067012,
+          "p_peak_bound_pa": 4371315.8589443695
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.002120912981174945,
+          "m_react_kg": 0.000620149994495598,
+          "dp_pa": 6624145.447443076,
+          "p_peak_bound_pa": 6829667.954080745
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "1 in (25.400 mm) plate",
+      "d_exit_in": 1.0,
+      "d_exit_mm": 25.4,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.97,
+      "exit": {
+        "label": "1 in (25.400 mm) plate",
+        "d_exit_in": 1.0,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.97,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 191483.70548615605,
+        "pc_static_pa": 175765.70790546664,
+        "p_exit_static_pa": 108526.70808757588,
+        "m_exit": 1.0,
+        "m_chamber": 0.38097826652500993,
+        "u_chamber_m_s": 278.7546620608592,
+        "rho_chamber_kg_m3": 0.39012281364999685,
+        "t0_k": 995.1255915465847,
+        "gamma": 1.1882589014937692,
+        "cstar_eff_m_s": 941.1543892428367,
+        "g_exit_kg_m2s": 197.35252413899852,
+        "g_sonic_amb_kg_m2s": 189.9550893294085
+      },
+      "fanno": null,
+      "p_face_static_pa": 175765.70790546664,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.7467374448000003,
+        "tau_res_s": 0.0014761367471439303,
+        "rho_mean_kg_m3": 0.39012281364999685,
+        "m_chamber": 0.38097826652500993,
+        "u_chamber_m_s": 278.7546620608592
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 15157.083081883731,
+        "dp_pa": 26038.923907295833,
+        "dp_over_pc": 0.14814564352507567,
+        "m_hole": 0.7031900140828605,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 349338.3453570806,
+          "p_down_pa": 175765.70790546664,
+          "choked": true,
+          "dp_pa": 173572.63745161393,
+          "dp_over_pup": 0.49686110831662206,
+          "pressure_ratio": 1.9875227626595273
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 270116.57732091413,
+          "p_down_pa": 175765.70790546664,
+          "choked": false,
+          "dp_pa": 94350.8694154475,
+          "dp_over_pup": 0.34929684935017224,
+          "pressure_ratio": 1.5367990749719673
+        }
+      },
+      "p_injector_with_ring_pa": 270116.57732091413,
+      "ring_sets_pc": true,
+      "injector_bare": {
+        "p_back_pa": 175765.70790546664,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 280976.35021230107,
+        "diesel_stiffness": 0.5985845792139424,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 478463.20409960614,
+        "gox_dp_pa": 302697.4961941395,
+        "gox_stiffness": 1.722164691857535,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.980033792610975,
+        "J": 1.6783853631041803,
+        "J_pressure_thrust": 2.0462251485303313,
+        "VR": 18.898116782621383,
+        "We_g": 18024.718872734262
+      },
+      "injector_with_ring": {
+        "p_back_pa": 270116.57732091413,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 375327.2196277486,
+        "diesel_stiffness": 0.3895008716249137,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 479686.25490282587,
+        "gox_dp_pa": 209569.67758191173,
+        "gox_stiffness": 0.7758490043835067,
+        "gox_choked": false,
+        "gox_mach": 0.9455478091584475,
+        "gox_u_exit_m_s": 284.1570110809013,
+        "gox_rho_exit": 4.1723014534737395,
+        "J": 1.6010421423011763,
+        "J_pressure_thrust": 1.6010421423011763,
+        "VR": 18.02725527466278,
+        "We_g": 17101.414708979177
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.783521126,
+        "of_ign": 1.2411863567778458,
+        "mdot_ign_kg_s": 0.0014235839811579218,
+        "throat_choked": true,
+        "pc_ign_over_pc": 3.7036393007402983,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669943654635,
+        "plume_thrust_n": 2.079617269471076,
+        "plume_over_diesel_jets": 1.691453430376636
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.6686022904,
+        "of_ign": 1.2411861204541175,
+        "mdot_ign_kg_s": 0.0014235842270894274,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.4099693364206125,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.966996512397,
+        "plume_thrust_n": 1.796572658091462,
+        "plume_over_diesel_jets": 1.4612395415539896
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0020506411937445774,
+          "k_evap_m2_s": 1.2191308784911657e-06,
+          "tau_over_tevap": 0.7198415557274688
+        },
+        "100um": {
+          "t_evap_s": 0.007082357810339023,
+          "k_evap_m2_s": 1.4119591621594888e-06,
+          "tau_over_tevap": 0.20842448047301773
+        },
+        "616um": {
+          "t_evap_s": 0.15892771520843751,
+          "k_evap_m2_s": 2.3876011776947425e-06,
+          "tau_over_tevap": 0.009288101481909191
+        },
+        "5.9um": {
+          "t_evap_s": 3.810549396219291e-05,
+          "k_evap_m2_s": 9.135165662604297e-07,
+          "tau_over_tevap": 38.738160660205786
+        },
+        "d_fully_evaporated_um": 45.653530035805304,
+        "B_T": 2.40765205630254
+      },
+      "tau_res_with_ring_s": 0.0016031056053087257,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.001986387733471851,
+        "dmdot_dp_kg_s_pa": 5.149322324514203e-07,
+        "t_90_s": 0.004573826783998513
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.001973098989408719,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4191298.909906358,
+          "p_peak_bound_pa": 4367064.617811824
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.001973098989408719,
+          "m_react_kg": 0.0005769295290668769,
+          "dp_pa": 6200215.657104589,
+          "p_peak_bound_pa": 6375981.365010056
+        }
+      },
+      "ignition_confirm_reachable_bare": false,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "1 in (25.400 mm) plate",
+      "d_exit_in": 1.0,
+      "d_exit_mm": 25.4,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 1.0,
+      "cd_exit": 0.85,
+      "exit": {
+        "label": "1 in (25.400 mm) plate",
+        "d_exit_in": 1.0,
+        "kind": "plate",
+        "eta_cstar": 1.0,
+        "cd_exit": 0.85,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 243612.74558497252,
+        "pc_static_pa": 228706.3257831583,
+        "p_exit_static_pa": 138171.09798056757,
+        "m_exit": 1.0,
+        "m_chamber": 0.32709382071755166,
+        "u_chamber_m_s": 240.21113623837832,
+        "rho_chamber_kg_m3": 0.5030229968138317,
+        "t0_k": 1007.87940766675,
+        "gamma": 1.18618180727591,
+        "cstar_eff_m_s": 1049.2434016267425,
+        "g_exit_kg_m2s": 197.35252413899852,
+        "g_sonic_amb_kg_m2s": 170.2641299024767
+      },
+      "fanno": null,
+      "p_face_static_pa": 228706.3257831583,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.7467374448000003,
+        "tau_res_s": 0.0019033255792149882,
+        "rho_mean_kg_m3": 0.5030229968138317,
+        "m_chamber": 0.32709382071755166,
+        "u_chamber_m_s": 240.21113623837832
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 14512.563052254103,
+        "dp_pa": 24931.678672999195,
+        "dp_over_pc": 0.10901175814715981,
+        "m_hole": 0.6048385231673905,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 389095.18873196986,
+          "p_down_pa": 228706.3257831583,
+          "choked": false,
+          "dp_pa": 160388.86294881155,
+          "dp_over_pup": 0.4122098334639039,
+          "pressure_ratio": 1.701287392902634
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 315773.6736134626,
+          "p_down_pa": 228706.3257831583,
+          "choked": false,
+          "dp_pa": 87067.3478303043,
+          "dp_over_pup": 0.2757270637351584,
+          "pressure_ratio": 1.380694969988958
+        }
+      },
+      "p_injector_with_ring_pa": 315773.6736134626,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 228706.3257831583,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 333916.96808999276,
+        "diesel_stiffness": 0.4600250646612506,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 478463.20393020124,
+        "gox_dp_pa": 249756.87814704294,
+        "gox_stiffness": 1.0920418457679353,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.980033791201802,
+        "J": 1.67838536250993,
+        "J_pressure_thrust": 1.794631693098437,
+        "VR": 18.898116782621383,
+        "We_g": 18024.71886635242
+      },
+      "injector_with_ring": {
+        "p_back_pa": 315773.6736134626,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 420984.31592029706,
+        "diesel_stiffness": 0.3331837043376276,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 492401.9396240173,
+        "gox_dp_pa": 176628.26601055468,
+        "gox_stiffness": 0.5593508286785323,
+        "gox_choked": false,
+        "gox_mach": 0.8238583801519358,
+        "gox_u_exit_m_s": 252.18613129588556,
+        "gox_rho_exit": 4.701244688814911,
+        "J": 1.4209067809825908,
+        "J_pressure_thrust": 1.4209067809825908,
+        "VR": 15.998985027000494,
+        "We_g": 14952.150659971308
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.8527324023,
+        "of_ign": 1.2411864991068644,
+        "mdot_ign_kg_s": 0.001423583833042558,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.8463263991639853,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.966994622513,
+        "plume_thrust_n": 1.9207998101247372,
+        "plume_over_diesel_jets": 1.5622794999815544
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.8083181682,
+        "of_ign": 1.241186407771527,
+        "mdot_ign_kg_s": 0.0014235839280911026,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.061517038038521,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.966998245962,
+        "plume_thrust_n": 1.6596051058839494,
+        "plume_over_diesel_jets": 1.3498371987129862
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.001966149498084258,
+          "k_evap_m2_s": 1.2715208087868728e-06,
+          "tau_over_tevap": 0.9680472319472742
+        },
+        "100um": {
+          "t_evap_s": 0.006747985153349656,
+          "k_evap_m2_s": 1.4819238295205887e-06,
+          "tau_over_tevap": 0.28205835311747685
+        },
+        "616um": {
+          "t_evap_s": 0.14901151790718856,
+          "k_evap_m2_s": 2.5464877167169266e-06,
+          "tau_over_tevap": 0.01277300980452041
+        },
+        "5.9um": {
+          "t_evap_s": 3.7108808054110946e-05,
+          "k_evap_m2_s": 9.380522260170983e-07,
+          "tau_over_tevap": 51.290399207638686
+        },
+        "d_fully_evaporated_um": 53.10916616907827,
+        "B_T": 2.447657568192874
+      },
+      "tau_res_with_ring_s": 0.002019770750944476,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0020356439222095927,
+        "dmdot_dp_kg_s_pa": 4.0478927185633365e-07,
+        "t_90_s": 0.004687243349923738
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0022360763387364157,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4145055.557469851,
+          "p_peak_bound_pa": 4373761.883253009
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0022360763387364157,
+          "m_react_kg": 0.000653823490858601,
+          "dp_pa": 6949063.318943033,
+          "p_peak_bound_pa": 7177769.644726192
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "1 in (25.400 mm) plate",
+      "d_exit_in": 1.0,
+      "d_exit_mm": 25.4,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 1.0,
+      "cd_exit": 0.97,
+      "exit": {
+        "label": "1 in (25.400 mm) plate",
+        "d_exit_in": 1.0,
+        "kind": "plate",
+        "eta_cstar": 1.0,
+        "cd_exit": 0.97,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 213077.41007918815,
+        "pc_static_pa": 195596.1549315564,
+        "p_exit_static_pa": 120803.4379688905,
+        "m_exit": 1.0,
+        "m_chamber": 0.38101305640418714,
+        "u_chamber_m_s": 279.0209464293197,
+        "rho_chamber_kg_m3": 0.4330561098392562,
+        "t0_k": 1000.7438742678257,
+        "gamma": 1.187347264072534,
+        "cstar_eff_m_s": 1047.288797944337,
+        "g_exit_kg_m2s": 197.35252413899852,
+        "g_sonic_amb_kg_m2s": 170.65077676885355
+      },
+      "fanno": null,
+      "p_face_static_pa": 195596.1549315564,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.7467374448000003,
+        "tau_res_s": 0.0016385866576939918,
+        "rho_mean_kg_m3": 0.4330561098392562,
+        "m_chamber": 0.38101305640418714,
+        "u_chamber_m_s": 279.0209464293197
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 16857.29122119682,
+        "dp_pa": 28959.775506971597,
+        "dp_over_pc": 0.148059022515577,
+        "m_hole": 0.7032763170190236,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 388718.9393370099,
+          "p_down_pa": 195596.1549315564,
+          "choked": true,
+          "dp_pa": 193122.7844054535,
+          "dp_over_pup": 0.4968185618504704,
+          "pressure_ratio": 1.9873547078317138
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 300559.94229708076,
+          "p_down_pa": 195596.1549315564,
+          "choked": false,
+          "dp_pa": 104963.78736552436,
+          "dp_over_pup": 0.3492274671179421,
+          "pressure_ratio": 1.5366352288584282
+        }
+      },
+      "p_injector_with_ring_pa": 300559.94229708076,
+      "ring_sets_pc": true,
+      "injector_bare": {
+        "p_back_pa": 195596.1549315564,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 300806.79723839083,
+        "diesel_stiffness": 0.5378972932451053,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 478463.20392833085,
+        "gox_dp_pa": 282867.0489967745,
+        "gox_stiffness": 1.4461789859609264,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.980033791186244,
+        "J": 1.6783853625033691,
+        "J_pressure_thrust": 1.9519835071510012,
+        "VR": 18.898116782621383,
+        "We_g": 18024.71886628196
+      },
+      "injector_with_ring": {
+        "p_back_pa": 300559.94229708076,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 405770.5846039152,
+        "diesel_stiffness": 0.3500487839555202,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 486914.19676065596,
+        "gox_dp_pa": 186354.2544635752,
+        "gox_stiffness": 0.620023590100966,
+        "gox_choked": false,
+        "gox_mach": 0.8608954061480504,
+        "gox_u_exit_m_s": 262.10302416272594,
+        "gox_rho_exit": 4.523369061273267,
+        "J": 1.4767820991591891,
+        "J_pressure_thrust": 1.4767820991591891,
+        "VR": 16.628124384012928,
+        "We_g": 15618.625330727591
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.8063182216,
+        "of_ign": 1.2411864036587517,
+        "mdot_ign_kg_s": 0.0014235839323710813,
+        "throat_choked": true,
+        "pc_ign_over_pc": 3.3281472559929,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.966996360192,
+        "plume_thrust_n": 2.020127578813811,
+        "plume_over_diesel_jets": 1.6430675841868378
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.8999125463,
+        "of_ign": 1.241186596130196,
+        "mdot_ign_kg_s": 0.0014235837320748005,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.1658671309868325,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.967500452067,
+        "plume_thrust_n": 1.7052457370095608,
+        "plume_over_diesel_jets": 1.3869589341473167
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.00199273740682275,
+          "k_evap_m2_s": 1.2545556637018405e-06,
+          "tau_over_tevap": 0.8222792687505066
+        },
+        "100um": {
+          "t_evap_s": 0.0068528949037554064,
+          "k_evap_m2_s": 1.4592373209342477e-06,
+          "tau_over_tevap": 0.23910868044919842
+        },
+        "616um": {
+          "t_evap_s": 0.15209552458916134,
+          "k_evap_m2_s": 2.4948531590589675e-06,
+          "tau_over_tevap": 0.010773404819899355
+        },
+        "5.9um": {
+          "t_evap_s": 3.7423874534034596e-05,
+          "k_evap_m2_s": 9.301548926566263e-07,
+          "tau_over_tevap": 43.78452733972809
+        },
+        "d_fully_evaporated_um": 48.89874031600389,
+        "B_T": 2.4349423505168053
+      },
+      "tau_res_with_ring_s": 0.0017795103951214637,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.001785992506705666,
+        "dmdot_dp_kg_s_pa": 4.627681149658444e-07,
+        "t_90_s": 0.004112399722139534
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0020716047984446558,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4171002.685400981,
+          "p_peak_bound_pa": 4366598.840332537
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0020716047984446558,
+          "m_react_kg": 0.0006057323972060398,
+          "dp_pa": 6478234.500976322,
+          "p_peak_bound_pa": 6673830.655907879
+        }
+      },
+      "ignition_confirm_reachable_bare": false,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "1 in (25.400 mm) plate",
+      "d_exit_in": 1.0,
+      "d_exit_mm": 25.4,
+      "kind": "plate",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 0.61,
+      "exit": {
+        "label": "1 in (25.400 mm) plate",
+        "d_exit_in": 1.0,
+        "kind": "plate",
+        "eta_cstar": 0.9,
+        "cd_exit": 0.61,
+        "mdot_kg_s": 0.1,
+        "choked": true,
+        "pc0_pa": 306485.3736141961,
+        "pc_static_pa": 297227.531642421,
+        "p_exit_static_pa": 173953.8086242953,
+        "m_exit": 1.0,
+        "m_chamber": 0.22787819887268432,
+        "u_chamber_m_s": 168.06413033692334,
+        "rho_chamber_kg_m3": 0.6470658125348192,
+        "t0_k": 1020.355363135844,
+        "gamma": 1.1841423906348845,
+        "cstar_eff_m_s": 947.3204293702546,
+        "g_exit_kg_m2s": 197.35252413899852,
+        "g_sonic_amb_kg_m2s": 188.44973061521299
+      },
+      "fanno": null,
+      "p_face_static_pa": 297227.531642421,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.7467374448000003,
+        "tau_res_s": 0.0024483511096588233,
+        "rho_mean_kg_m3": 0.6470658125348192,
+        "m_chamber": 0.22787819887268432,
+        "u_chamber_m_s": 168.06413033692334
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 9138.365497244855,
+        "dp_pa": 15699.142277858613,
+        "dp_over_pc": 0.05281860058894355,
+        "m_hole": 0.42246058953121807,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 389637.7909927216,
+          "p_down_pa": 297227.531642421,
+          "choked": false,
+          "dp_pa": 92410.25935030065,
+          "dp_over_pup": 0.23716965213989435,
+          "pressure_ratio": 1.3109074682269832
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 349159.985060991,
+          "p_down_pa": 297227.531642421,
+          "choked": false,
+          "dp_pa": 51932.45341857005,
+          "dp_over_pup": 0.14873540967043666,
+          "pressure_ratio": 1.1747228903446512
+        }
+      },
+      "p_injector_with_ring_pa": 349159.985060991,
+      "ring_sets_pc": false,
+      "injector_bare": {
+        "p_back_pa": 297227.531642421,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 402438.17394925543,
+        "diesel_stiffness": 0.35397340793250576,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 485861.5945548776,
+        "gox_dp_pa": 188634.06291245663,
+        "gox_stiffness": 0.6346453232986253,
+        "gox_choked": false,
+        "gox_mach": 0.8694407525219952,
+        "gox_u_exit_m_s": 264.36817467918087,
+        "gox_rho_exit": 4.4846120835972,
+        "J": 1.4895447670108033,
+        "J_pressure_thrust": 1.4895447670108033,
+        "VR": 16.771828199168986,
+        "We_g": 15770.883501103464
+      },
+      "injector_with_ring": {
+        "p_back_pa": 349159.985060991,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 454370.6273678255,
+        "diesel_stiffness": 0.3013250280912239,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 507714.27153908485,
+        "gox_dp_pa": 158554.28647809383,
+        "gox_stiffness": 0.4541021115303281,
+        "gox_choked": false,
+        "gox_mach": 0.752489993879571,
+        "gox_u_exit_m_s": 232.63019107423645,
+        "gox_rho_exit": 5.096452463339693,
+        "J": 1.3107216255711176,
+        "J_pressure_thrust": 1.3107216255711176,
+        "VR": 14.7583331593211,
+        "We_g": 13638.502467808426
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.8187356467,
+        "of_ign": 1.2411864291944719,
+        "mdot_ign_kg_s": 0.0014235839057972124,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.190149799174049,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669950681046,
+        "plume_thrust_n": 1.7152419649382504,
+        "plume_over_diesel_jets": 1.3950893503873727
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.7159217879,
+        "of_ign": 1.2411862177637998,
+        "mdot_ign_kg_s": 0.0014235841258235886,
+        "throat_choked": true,
+        "pc_ign_over_pc": 1.8643966770936722,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669956283342,
+        "plume_thrust_n": 1.5594490326826822,
+        "plume_over_diesel_jets": 1.2683754143374295
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0019124147080567234,
+          "k_evap_m2_s": 1.3072478419392329e-06,
+          "tau_over_tevap": 1.2802406817644094
+        },
+        "100um": {
+          "t_evap_s": 0.0065368516134450255,
+          "k_evap_m2_s": 1.529788435067419e-06,
+          "tau_over_tevap": 0.37454592125405506
+        },
+        "616um": {
+          "t_evap_s": 0.14288016076369525,
+          "k_evap_m2_s": 2.6557640890926045e-06,
+          "tau_over_tevap": 0.01713569677254262
+        },
+        "5.9um": {
+          "t_evap_s": 3.646773679497374e-05,
+          "k_evap_m2_s": 9.545423725005544e-07,
+          "tau_over_tevap": 67.13745696432342
+        },
+        "d_fully_evaporated_um": 61.20015696499929,
+        "B_T": 2.4737294076835212
+      },
+      "tau_res_with_ring_s": 0.0025173673234674112,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.003145224409989112,
+        "dmdot_dp_kg_s_pa": 3.217929630871799e-07,
+        "t_90_s": 0.007242146840561921
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0025764487373215,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4099651.0391360484,
+          "p_peak_bound_pa": 4396878.57077847
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0025764487373215,
+          "m_react_kg": 0.0007533475840121346,
+          "dp_pa": 7919133.860579433,
+          "p_peak_bound_pa": 8216361.392221854
+        }
+      },
+      "ignition_confirm_reachable_bare": true,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "1-1/4 in (31.750 mm) open",
+      "d_exit_in": 1.25,
+      "d_exit_mm": 31.75,
+      "kind": "open",
+      "bore_in": 1.25,
+      "eta_cstar": 0.9,
+      "cd_exit": 1.0,
+      "exit": {
+        "label": "1-1/4 in (31.750 mm) open",
+        "d_exit_in": 1.25,
+        "kind": "open",
+        "eta_cstar": 0.9,
+        "cd_exit": 1.0,
+        "mdot_kg_s": 0.1,
+        "choked": false,
+        "pc0_pa": 132358.40922516657,
+        "pc_static_pa": 101325.0,
+        "p_exit_static_pa": 101325.0,
+        "m_exit": 0.6769828000083224,
+        "m_chamber": 0.6769828000083224,
+        "u_chamber_m_s": 486.6723331937926,
+        "rho_chamber_kg_m3": 0.23357615822254127,
+        "t0_k": 976.2197325641168,
+        "gamma": 1.191324146989232,
+        "cstar_eff_m_s": 936.2815833324286,
+        "g_exit_kg_m2s": 126.30561544895906,
+        "g_sonic_amb_kg_m2s": 191.14628275134677
+      },
+      "fanno": {
+        "bore_in": 1.25,
+        "length_m": 0.4572,
+        "eta_cstar": 0.9,
+        "mdot_kg_s": 0.1,
+        "re": 125478.29018970949,
+        "f_darcy": 0.023075912776111616,
+        "f_l_over_d": 0.33229314397600723,
+        "choked": false,
+        "m_inlet": 0.5899682006446907,
+        "m_exit": 0.6756545508336884,
+        "p_face_static_pa": 116625.38237901179,
+        "p_face_stag_pa": 143032.81764928234,
+        "p_exit_static_pa": 101324.99999999702,
+        "rho_face_kg_m3": 0.26698065034049506,
+        "rho_exit_kg_m3": 0.23429555526478027,
+        "tau_res_s": 0.0009072576875861327,
+        "t0_k": 969.8986137714098,
+        "gamma": 1.1923404094830228
+      },
+      "p_face_static_pa": 116625.38237901179,
+      "residence": {
+        "v_c_m3": 0.0003619791553802749,
+        "lstar_m": 0.4572,
+        "tau_res_s": 0.0009072576875861327,
+        "rho_mean_kg_m3": 0.23357615822254127,
+        "m_chamber": 0.6769828000083224,
+        "u_chamber_m_s": 486.6723331937926
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5625,
+        "K": 1.4676800685724223,
+        "q_pa": 29876.900205304115,
+        "dp_pa": 43849.73094205216,
+        "dp_over_pc": 0.37598788572069436,
+        "m_hole": 1.1451011232370631,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 349338.3453570806,
+          "p_down_pa": 116625.38237901179,
+          "choked": true,
+          "dp_pa": 232712.9629780688,
+          "dp_over_pup": 0.6661535043918477,
+          "pressure_ratio": 2.99538863865666
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 265365.14242846705,
+          "p_down_pa": 116625.38237901179,
+          "choked": true,
+          "dp_pa": 148739.76004945528,
+          "dp_over_pup": 0.5605097892220346,
+          "pressure_ratio": 2.275363535924602
+        }
+      },
+      "p_injector_with_ring_pa": 265365.14242846705,
+      "ring_sets_pc": true,
+      "injector_bare": {
+        "p_back_pa": 116625.38237901179,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 221836.02468584623,
+        "diesel_stiffness": 0.9021247361480756,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 478463.2039644032,
+        "gox_dp_pa": 361837.8215853914,
+        "gox_stiffness": 3.1025649323016387,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.980033791486307,
+        "J": 1.6783853626299063,
+        "J_pressure_thrust": 2.3272819126485578,
+        "VR": 18.898116782621383,
+        "We_g": 18024.71886764088
+      },
+      "injector_with_ring": {
+        "p_back_pa": 265365.14242846705,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 370575.7847353015,
+        "diesel_stiffness": 0.3964749904377342,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 479109.9329251376,
+        "gox_dp_pa": 213744.79049667052,
+        "gox_stiffness": 0.8054742553622636,
+        "gox_choked": false,
+        "gox_mach": 0.9602262795090286,
+        "gox_u_exit_m_s": 287.8930642907785,
+        "gox_rho_exit": 4.118156556734957,
+        "J": 1.622092401142708,
+        "J_pressure_thrust": 1.622092401142708,
+        "VR": 18.264274888143316,
+        "We_g": 17352.681798323265
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.847261218,
+        "of_ign": 1.2411864878556846,
+        "mdot_ign_kg_s": 0.0014235838447511518,
+        "throat_choked": true,
+        "pc_ign_over_pc": 5.581742447331678,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669959639582,
+        "plume_thrust_n": 2.2570332427159743,
+        "plume_over_diesel_jets": 1.8357544327553175
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.7384308551,
+        "of_ign": 1.241186264052356,
+        "mdot_ign_kg_s": 0.0014235840776531657,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.4531207545705973,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669973514797,
+        "plume_thrust_n": 1.8108265172819658,
+        "plume_over_diesel_jets": 1.4728328954743555
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0020603149730972336,
+          "k_evap_m2_s": 1.213406703656478e-06,
+          "tau_over_tevap": 0.44034902402435533
+        },
+        "100um": {
+          "t_evap_s": 0.007120823278165452,
+          "k_evap_m2_s": 1.4043320005796175e-06,
+          "tau_over_tevap": 0.12740910034490716
+        },
+        "616um": {
+          "t_evap_s": 0.16008467388993058,
+          "k_evap_m2_s": 2.370345585117677e-06,
+          "tau_over_tevap": 0.005667361312863315
+        },
+        "5.9um": {
+          "t_evap_s": 3.821879373216071e-05,
+          "k_evap_m2_s": 9.108084426722174e-07,
+          "tau_over_tevap": 23.738522307748426
+        },
+        "d_fully_evaporated_um": 35.694411375579115,
+        "B_T": 2.403144395167471
+      },
+      "tau_res_with_ring_s": 0.0011095999283139077,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0006599120307744389,
+        "dmdot_dp_kg_s_pa": 1.4955103791601534e-06,
+        "t_90_s": 0.0015195036047486509
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0016542181405833482,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4452506.6990228025,
+          "p_peak_bound_pa": 4569132.081401815
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0016542181405833482,
+          "m_react_kg": 0.0004836895147904527,
+          "dp_pa": 5522130.268850205,
+          "p_peak_bound_pa": 5638755.651229217
+        }
+      },
+      "ignition_confirm_reachable_bare": false,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "1-1/4 in (31.750 mm) open",
+      "d_exit_in": 1.25,
+      "d_exit_mm": 31.75,
+      "kind": "open",
+      "bore_in": 1.25,
+      "eta_cstar": 1.0,
+      "cd_exit": 1.0,
+      "exit": {
+        "label": "1-1/4 in (31.750 mm) open",
+        "d_exit_in": 1.25,
+        "kind": "open",
+        "eta_cstar": 1.0,
+        "cd_exit": 1.0,
+        "mdot_kg_s": 0.1,
+        "choked": false,
+        "pc0_pa": 140337.55058656778,
+        "pc_static_pa": 101325.00000000006,
+        "p_exit_static_pa": 101325.0,
+        "m_exit": 0.7493760941712175,
+        "m_chamber": 0.7493760941712175,
+        "u_chamber_m_s": 536.4747509959483,
+        "rho_chamber_kg_m3": 0.2354362720899338,
+        "t0_k": 979.1622019885265,
+        "gamma": 1.190846171269386,
+        "cstar_eff_m_s": 1041.1704533910183,
+        "g_exit_kg_m2s": 126.30561544895906,
+        "g_sonic_amb_kg_m2s": 171.86155164714862
+      },
+      "fanno": {
+        "bore_in": 1.25,
+        "length_m": 0.4572,
+        "eta_cstar": 1.0,
+        "mdot_kg_s": 0.1,
+        "re": 125253.08175992468,
+        "f_darcy": 0.023078373333771558,
+        "f_l_over_d": 0.33232857600631044,
+        "choked": false,
+        "m_inlet": 0.6248620445622097,
+        "m_exit": 0.7477786472512232,
+        "p_face_static_pa": 122199.35337718183,
+        "p_face_stag_pa": 153561.75805014442,
+        "p_exit_static_pa": 101324.99999999999,
+        "rho_face_kg_m3": 0.2805066903000959,
+        "rho_exit_kg_m3": 0.23622055790083937,
+        "tau_res_s": 0.000935222464328741,
+        "t0_k": 972.2270351873972,
+        "gamma": 1.1919688223098248
+      },
+      "p_face_static_pa": 122199.35337718183,
+      "residence": {
+        "v_c_m3": 0.0003619791553802749,
+        "lstar_m": 0.4572,
+        "tau_res_s": 0.000935222464328741,
+        "rho_mean_kg_m3": 0.23543627208993373,
+        "m_chamber": 0.7493760941712175,
+        "u_chamber_m_s": 536.4747509959483
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5625,
+        "K": 1.4676800685724223,
+        "q_pa": 28436.235294197668,
+        "dp_pa": 41735.29576652957,
+        "dp_over_pc": 0.341534505814519,
+        "m_hole": 1.089362485555706,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 388718.9393370099,
+          "p_down_pa": 122199.35337718183,
+          "choked": true,
+          "dp_pa": 266519.5859598281,
+          "dp_over_pup": 0.685635709992412,
+          "pressure_ratio": 3.1810228826431337
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 295285.43251808354,
+          "p_down_pa": 122199.35337718183,
+          "choked": true,
+          "dp_pa": 173086.0791409017,
+          "dp_over_pup": 0.5861653169439768,
+          "pressure_ratio": 2.4164238546062706
+        }
+      },
+      "p_injector_with_ring_pa": 295285.43251808354,
+      "ring_sets_pc": true,
+      "injector_bare": {
+        "p_back_pa": 122199.35337718183,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 227409.99568401626,
+        "diesel_stiffness": 0.8609754421702228,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 478463.2039284606,
+        "gox_dp_pa": 356263.8505512788,
+        "gox_stiffness": 2.915431552666494,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.9800337911873225,
+        "J": 1.6783853625038243,
+        "J_pressure_thrust": 2.3007923345911276,
+        "VR": 18.898116782621383,
+        "We_g": 18024.718866286843
+      },
+      "injector_with_ring": {
+        "p_back_pa": 295285.43251808354,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 400496.074824918,
+        "diesel_stiffness": 0.35630149922953364,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 485274.8860640397,
+        "gox_dp_pa": 189989.45354595617,
+        "gox_stiffness": 0.6434095035633736,
+        "gox_choked": false,
+        "gox_mach": 0.8744968047373486,
+        "gox_u_exit_m_s": 265.7043278728477,
+        "gox_rho_exit": 4.462060217561596,
+        "J": 1.497073132015407,
+        "J_pressure_thrust": 1.497073132015407,
+        "VR": 16.85659533061038,
+        "We_g": 15860.701006345917
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.8711683038,
+        "of_ign": 1.2411865370192583,
+        "mdot_ign_kg_s": 0.0014235837935888552,
+        "throat_choked": true,
+        "pc_ign_over_pc": 5.3271384273123275,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9674993500128,
+        "plume_thrust_n": 2.240312558684658,
+        "plume_over_diesel_jets": 1.8221546907363415
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.8530799586,
+        "of_ign": 1.2411864998215951,
+        "mdot_ign_kg_s": 0.0014235838322987724,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.204554581405205,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669949502274,
+        "plume_thrust_n": 1.721068075694438,
+        "plume_over_diesel_jets": 1.3998280083938117
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.00200229958164679,
+          "k_evap_m2_s": 1.2485644120965536e-06,
+          "tau_over_tevap": 0.4670741945416419
+        },
+        "100um": {
+          "t_evap_s": 0.006890695403869254,
+          "k_evap_m2_s": 1.4512323377963874e-06,
+          "tau_over_tevap": 0.13572250832674976
+        },
+        "616um": {
+          "t_evap_s": 0.15321283077959444,
+          "k_evap_m2_s": 2.4766594159850068e-06,
+          "tau_over_tevap": 0.006104074048955553
+        },
+        "5.9um": {
+          "t_evap_s": 3.7536857014325535e-05,
+          "k_evap_m2_s": 9.273552121509572e-07,
+          "tau_over_tevap": 24.91477813317784
+        },
+        "d_fully_evaporated_um": 36.84053587106867,
+        "B_T": 2.430398289351034
+      },
+      "tau_res_with_ring_s": 0.0011722330407683563,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0006820686499543334,
+        "dmdot_dp_kg_s_pa": 1.1704211258021405e-06,
+        "t_90_s": 0.0015705211057834218
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0016807063353421184,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4441383.220214329,
+          "p_peak_bound_pa": 4563582.573591511
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0016807063353421184,
+          "m_react_kg": 0.0004914346009772276,
+          "dp_pa": 5596536.899007649,
+          "p_peak_bound_pa": 5718736.252384831
+        }
+      },
+      "ignition_confirm_reachable_bare": false,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "1.278 in (32.461 mm) Sch 80S open",
+      "d_exit_in": 1.278,
+      "d_exit_mm": 32.4612,
+      "kind": "open",
+      "bore_in": 1.278,
+      "eta_cstar": 0.9,
+      "cd_exit": 1.0,
+      "exit": {
+        "label": "1.278 in (32.461 mm) Sch 80S open",
+        "d_exit_in": 1.278,
+        "kind": "open",
+        "eta_cstar": 0.9,
+        "cd_exit": 1.0,
+        "mdot_kg_s": 0.1,
+        "choked": false,
+        "pc0_pa": 129540.8971755954,
+        "pc_static_pa": 101324.99999999994,
+        "p_exit_static_pa": 101325.0,
+        "m_exit": 0.6485438827838597,
+        "m_chamber": 0.6485438827838597,
+        "u_chamber_m_s": 466.9448633279019,
+        "rho_chamber_kg_m3": 0.2328937773841297,
+        "t0_k": 975.1435681908964,
+        "gamma": 1.191499165151581,
+        "cstar_eff_m_s": 935.998263946169,
+        "g_exit_kg_m2s": 120.83172561477274,
+        "g_sonic_amb_kg_m2s": 191.2157108176334
+      },
+      "fanno": {
+        "bore_in": 1.278,
+        "length_m": 0.4572,
+        "eta_cstar": 0.9,
+        "mdot_kg_s": 0.1,
+        "re": 122815.25797175284,
+        "f_darcy": 0.02300542176296934,
+        "f_l_over_d": 0.32402002483055403,
+        "choked": false,
+        "m_inlet": 0.5751261425486166,
+        "m_exit": 0.6473009636348136,
+        "p_face_static_pa": 114508.95077962278,
+        "p_face_stag_pa": 139045.08790620157,
+        "p_exit_static_pa": 101324.99999996391,
+        "rho_face_kg_m3": 0.26183517691254166,
+        "rho_exit_kg_m3": 0.23359552915591725,
+        "tau_res_s": 0.000937299031616273,
+        "t0_k": 968.9906875123515,
+        "gamma": 1.192486108092958
+      },
+      "p_face_static_pa": 114508.95077962278,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.4572,
+        "tau_res_s": 0.000937299031616273,
+        "rho_mean_kg_m3": 0.23289377738412975,
+        "m_chamber": 0.6485438827838597,
+        "u_chamber_m_s": 466.9448633279019
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 27880.718869032113,
+        "dp_pa": 47897.33705287631,
+        "dp_over_pc": 0.41828465571269374,
+        "m_hole": 1.1678100543377734,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 349338.3453570806,
+          "p_down_pa": 114508.95077962278,
+          "choked": true,
+          "dp_pa": 234829.3945774578,
+          "dp_over_pup": 0.6722119048724067,
+          "pressure_ratio": 3.050751430160221
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 265365.14242846705,
+          "p_down_pa": 114508.95077962278,
+          "choked": true,
+          "dp_pa": 150856.19164884428,
+          "dp_over_pup": 0.5684853340883297,
+          "pressure_ratio": 2.3174183382325566
+        }
+      },
+      "p_injector_with_ring_pa": 265365.14242846705,
+      "ring_sets_pc": true,
+      "injector_bare": {
+        "p_back_pa": 114508.95077962278,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 219719.59308645723,
+        "diesel_stiffness": 0.9187984134909827,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 478463.2039536311,
+        "gox_dp_pa": 363954.25317400834,
+        "gox_stiffness": 3.178391302130201,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.9800337913967008,
+        "J": 1.6783853625921192,
+        "J_pressure_thrust": 2.3373399806316697,
+        "VR": 18.898116782621383,
+        "We_g": 18024.718867235075
+      },
+      "injector_with_ring": {
+        "p_back_pa": 265365.14242846705,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 370575.7847353015,
+        "diesel_stiffness": 0.3964749904377342,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 479109.9329251376,
+        "gox_dp_pa": 213744.79049667052,
+        "gox_stiffness": 0.8054742553622636,
+        "gox_choked": false,
+        "gox_mach": 0.9602262795090286,
+        "gox_u_exit_m_s": 287.8930642907785,
+        "gox_rho_exit": 4.118156556734957,
+        "J": 1.622092401142708,
+        "J_pressure_thrust": 1.622092401142708,
+        "VR": 18.264274888143316,
+        "We_g": 17352.681798323265
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.7816522522,
+        "of_ign": 1.2411863529346157,
+        "mdot_ign_kg_s": 0.0014235839851573983,
+        "throat_choked": true,
+        "pc_ign_over_pc": 5.684907399990733,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.966992603283,
+        "plume_thrust_n": 2.2633824009186223,
+        "plume_over_diesel_jets": 1.8409185105784471
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.7384308551,
+        "of_ign": 1.241186264052356,
+        "mdot_ign_kg_s": 0.0014235840776531657,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.4531207545705973,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669973514797,
+        "plume_thrust_n": 1.8108265172819658,
+        "plume_over_diesel_jets": 1.4728328954743555
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.0020603149730972336,
+          "k_evap_m2_s": 1.213406703656478e-06,
+          "tau_over_tevap": 0.45492997131756446
+        },
+        "100um": {
+          "t_evap_s": 0.007120823278165452,
+          "k_evap_m2_s": 1.4043320005796175e-06,
+          "tau_over_tevap": 0.1316279024211019
+        },
+        "616um": {
+          "t_evap_s": 0.16008467388993058,
+          "k_evap_m2_s": 2.370345585117677e-06,
+          "tau_over_tevap": 0.005855020401645267
+        },
+        "5.9um": {
+          "t_evap_s": 3.821879373216071e-05,
+          "k_evap_m2_s": 9.108084426722174e-07,
+          "tau_over_tevap": 24.524558210416405
+        },
+        "d_fully_evaporated_um": 36.28055986628402,
+        "B_T": 2.403144395167471
+      },
+      "tau_res_with_ring_s": 0.001150835563972658,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0006238013773167195,
+        "dmdot_dp_kg_s_pa": 1.6545800291528396e-06,
+        "t_90_s": 0.0014363557523986324
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0016688120304884108,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4263438.4657469345,
+          "p_peak_bound_pa": 4377947.416526557
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0016688120304884108,
+          "m_react_kg": 0.0004879567340609388,
+          "dp_pa": 5334291.050296549,
+          "p_peak_bound_pa": 5448800.001076171
+        }
+      },
+      "ignition_confirm_reachable_bare": false,
+      "ignition_confirm_reachable_with_ring": true
+    },
+    {
+      "label": "1.278 in (32.461 mm) Sch 80S open",
+      "d_exit_in": 1.278,
+      "d_exit_mm": 32.4612,
+      "kind": "open",
+      "bore_in": 1.278,
+      "eta_cstar": 1.0,
+      "cd_exit": 1.0,
+      "exit": {
+        "label": "1.278 in (32.461 mm) Sch 80S open",
+        "d_exit_in": 1.278,
+        "kind": "open",
+        "eta_cstar": 1.0,
+        "cd_exit": 1.0,
+        "mdot_kg_s": 0.1,
+        "choked": false,
+        "pc0_pa": 136742.4934387075,
+        "pc_static_pa": 101324.99999999994,
+        "p_exit_static_pa": 101325.0,
+        "m_exit": 0.7180946783046263,
+        "m_chamber": 0.7180946783046263,
+        "u_chamber_m_s": 515.02944461538,
+        "rho_chamber_kg_m3": 0.23461129625449922,
+        "t0_k": 977.854482549232,
+        "gamma": 1.1910582661001001,
+        "cstar_eff_m_s": 1040.78937758823,
+        "g_exit_kg_m2s": 120.83172561477274,
+        "g_sonic_amb_kg_m2s": 171.93708631811162
+      },
+      "fanno": {
+        "bore_in": 1.278,
+        "length_m": 0.4572,
+        "eta_cstar": 1.0,
+        "mdot_kg_s": 0.1,
+        "re": 122624.81293141145,
+        "f_darcy": 0.023007611324739715,
+        "f_l_over_d": 0.3240508637287283,
+        "choked": false,
+        "m_inlet": 0.6128211093666078,
+        "m_exit": 0.7165750350934564,
+        "p_face_static_pa": 119235.20502738768,
+        "p_face_stag_pa": 148563.4806362591,
+        "p_exit_static_pa": 101325.00000001815,
+        "rho_face_kg_m3": 0.2734978124689693,
+        "rho_exit_kg_m3": 0.23538882096530736,
+        "tau_res_s": 0.0009627561289156422,
+        "t0_k": 971.0004912686884,
+        "gamma": 1.1921644366046513
+      },
+      "p_face_static_pa": 119235.20502738768,
+      "residence": {
+        "v_c_m3": 0.00037837744820231494,
+        "lstar_m": 0.4572,
+        "tau_res_s": 0.0009627561289156422,
+        "rho_mean_kg_m3": 0.23461129625449928,
+        "m_chamber": 0.7180946783046263,
+        "u_chamber_m_s": 515.02944461538
+      },
+      "ring_incompressible": {
+        "beta_area_ratio": 0.5381221208314046,
+        "K": 1.7179376643002275,
+        "q_pa": 26691.81479595976,
+        "dp_pa": 45854.873966505365,
+        "dp_over_pc": 0.3845749580081885,
+        "m_hole": 1.1175172944148501,
+        "incompressible_valid": false
+      },
+      "ring_compressible": {
+        "cd_0.61": {
+          "cd_ring": 0.61,
+          "p_up_pa": 388718.9393370099,
+          "p_down_pa": 119235.20502738768,
+          "choked": true,
+          "dp_pa": 269483.7343096222,
+          "dp_over_pup": 0.693261138161283,
+          "pressure_ratio": 3.260102075118865
+        },
+        "cd_0.80": {
+          "cd_ring": 0.8,
+          "p_up_pa": 295285.43251808354,
+          "p_down_pa": 119235.20502738768,
+          "choked": true,
+          "dp_pa": 176050.22749069586,
+          "dp_over_pup": 0.5962035647658114,
+          "pressure_ratio": 2.476495364353658
+        }
+      },
+      "p_injector_with_ring_pa": 295285.43251808354,
+      "ring_sets_pc": true,
+      "injector_bare": {
+        "p_back_pa": 119235.20502738768,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 224445.8473342221,
+        "diesel_stiffness": 0.8823790111541984,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 478463.2039832493,
+        "gox_dp_pa": 359227.99895586167,
+        "gox_stiffness": 3.012767905865964,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.9800337916430757,
+        "J": 1.678385362696016,
+        "J_pressure_thrust": 2.314879067426485,
+        "VR": 18.898116782621383,
+        "We_g": 18024.718868350854
+      },
+      "injector_with_ring": {
+        "p_back_pa": 295285.43251808354,
+        "diesel_dp_pa": 105210.64230683444,
+        "diesel_manifold_pa": 400496.074824918,
+        "diesel_stiffness": 0.35630149922953364,
+        "diesel_u_vc_m_s": 15.76263312143156,
+        "gox_p0_pa": 485274.8860640397,
+        "gox_dp_pa": 189989.45354595617,
+        "gox_stiffness": 0.6434095035633736,
+        "gox_choked": false,
+        "gox_mach": 0.8744968047373486,
+        "gox_u_exit_m_s": 265.7043278728477,
+        "gox_rho_exit": 4.462060217561596,
+        "J": 1.497073132015407,
+        "J_pressure_thrust": 1.497073132015407,
+        "VR": 16.85659533061038,
+        "We_g": 15860.701006345917
+      },
+      "igniter_bare": {
+        "pc_ign_pa": 650972.7347262318,
+        "of_ign": 1.2411862564340164,
+        "mdot_ign_kg_s": 0.0014235840855812275,
+        "throat_choked": true,
+        "pc_ign_over_pc": 5.459568208707377,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669938583522,
+        "plume_thrust_n": 2.249204068351756,
+        "plume_over_diesel_jets": 1.8293865861184495
+      },
+      "igniter_with_ring": {
+        "pc_ign_pa": 650972.8530799586,
+        "of_ign": 1.2411864998215951,
+        "mdot_ign_kg_s": 0.0014235838322987724,
+        "throat_choked": true,
+        "pc_ign_over_pc": 2.204554581405205,
+        "exit_mach": 1.0,
+        "exit_u_m_s": 1083.9669949502274,
+        "plume_thrust_n": 1.721068075694438,
+        "plume_over_diesel_jets": 1.3998280083938117
+      },
+      "evaporation": {
+        "50um": {
+          "t_evap_s": 0.00200229958164679,
+          "k_evap_m2_s": 1.2485644120965536e-06,
+          "tau_over_tevap": 0.4808252160367651
+        },
+        "100um": {
+          "t_evap_s": 0.006890695403869254,
+          "k_evap_m2_s": 1.4512323377963874e-06,
+          "tau_over_tevap": 0.13971828276940476
+        },
+        "616um": {
+          "t_evap_s": 0.15321283077959444,
+          "k_evap_m2_s": 2.4766594159850068e-06,
+          "tau_over_tevap": 0.006283782657215066
+        },
+        "5.9um": {
+          "t_evap_s": 3.7536857014325535e-05,
+          "k_evap_m2_s": 9.273552121509572e-07,
+          "tau_over_tevap": 25.648288255679393
+        },
+        "d_fully_evaporated_um": 37.37890886173709,
+        "B_T": 2.430398289351034
+      },
+      "tau_res_with_ring_s": 0.0012132240583525447,
+      "ring_position_m": 0.07619999999999999,
+      "fill": {
+        "tau_c_s": 0.0006430117376070938,
+        "dmdot_dp_kg_s_pa": 1.2985399204872448e-06,
+        "t_90_s": 0.0014805892416342927
+      },
+      "hard_start": {
+        "gox_lead_75ms": {
+          "pool_kg": 0.00039,
+          "m_o2_avail_kg": 0.0016922892369161378,
+          "m_react_kg": 0.00039,
+          "dp_pa": 4253622.5170763135,
+          "p_peak_bound_pa": 4372857.722103701
+        },
+        "diesel_lead_75ms": {
+          "pool_kg": 0.01034,
+          "m_o2_avail_kg": 0.0016922892369161378,
+          "m_react_kg": 0.0004948214143029642,
+          "dp_pa": 5396880.794386247,
+          "p_peak_bound_pa": 5516115.999413635
+        }
+      },
+      "ignition_confirm_reachable_bare": false,
+      "ignition_confirm_reachable_with_ring": true
+    }
+  ],
+  "throttled_open_exit": [
+    {
+      "bore_in": 1.278,
+      "target_face_static_pa": 105000.0,
+      "eta_cstar": 0.9,
+      "mdot_kg_s": 0.05963998069124654,
+      "mdot_diesel_kg_s": 0.0465191849391723,
+      "mdot_gox_kg_s": 0.013120795752074237,
+      "fanno": {
+        "bore_in": 1.278,
+        "length_m": 0.4572,
+        "eta_cstar": 0.9,
+        "mdot_kg_s": 0.05963998069124654,
+        "re": 73488.34587544647,
+        "f_darcy": 0.023903639198578578,
+        "f_l_over_d": 0.33667097462786727,
+        "choked": false,
+        "m_inlet": 0.3769016731591299,
+        "m_exit": 0.3903794051090515,
+        "p_face_static_pa": 105000.00006299398,
+        "p_face_stag_pa": 114220.69394564071,
+        "p_exit_static_pa": 101325.0,
+        "rho_face_kg_m3": 0.2363587909733381,
+        "rho_exit_kg_m3": 0.228310971301414,
+        "tau_res_s": 0.0014740158939396042,
+        "t0_k": 964.7389638737544,
+        "gamma": 1.1931767242016678
+      },
+      "injector": {
+        "p_back_pa": 105000.00006299398,
+        "diesel_dp_pa": 37422.66055405387,
+        "diesel_manifold_pa": 142422.66061704786,
+        "diesel_stiffness": 0.35640629077716596,
+        "diesel_u_vc_m_s": 9.400831350053814,
+        "gox_p0_pa": 285355.3625444097,
+        "gox_dp_pa": 180355.36248141574,
+        "gox_stiffness": 1.7176701178401226,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 2.373691385457245,
+        "J": 2.814195014281881,
+        "J_pressure_thrust": 3.4286458032718876,
+        "VR": 31.686993462415874,
+        "We_g": 11240.224593971163
+      },
+      "tau_res_s": 0.0014740158939396042
+    },
+    {
+      "bore_in": 1.278,
+      "target_face_static_pa": 105000.0,
+      "eta_cstar": 1.0,
+      "mdot_kg_s": 0.05344677684006794,
+      "mdot_diesel_kg_s": 0.04168848593525299,
+      "mdot_gox_kg_s": 0.011758290904814946,
+      "fanno": {
+        "bore_in": 1.278,
+        "length_m": 0.4572,
+        "eta_cstar": 1.0,
+        "mdot_kg_s": 0.05344677684006794,
+        "re": 65857.08407057199,
+        "f_darcy": 0.024146815297635876,
+        "f_l_over_d": 0.34009599010754754,
+        "choked": false,
+        "m_inlet": 0.3753135974414851,
+        "m_exit": 0.3887361055311721,
+        "p_face_static_pa": 105000.00000124985,
+        "p_face_stag_pa": 114140.41771624878,
+        "p_exit_static_pa": 101325.00000000001,
+        "rho_face_kg_m3": 0.23633188840285535,
+        "rho_exit_kg_m3": 0.2282831470114486,
+        "tau_res_s": 0.0016446253814570444,
+        "t0_k": 964.7389638737544,
+        "gamma": 1.1931767242016678
+      },
+      "injector": {
+        "p_back_pa": 105000.00000124985,
+        "diesel_dp_pa": 30054.029718932394,
+        "diesel_manifold_pa": 135054.02972018224,
+        "diesel_stiffness": 0.2862288544626157,
+        "diesel_u_vc_m_s": 8.424619348530161,
+        "gox_p0_pa": 255723.16086541515,
+        "gox_dp_pa": 150723.1608641653,
+        "gox_stiffness": 1.4354586748797256,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 2.127199778534615,
+        "J": 3.140292945121294,
+        "J_pressure_thrust": 3.6445450665170704,
+        "VR": 35.35875856306802,
+        "We_g": 10141.292557735516
+      },
+      "tau_res_s": 0.0016446253814570444
+    },
+    {
+      "bore_in": 1.278,
+      "target_face_static_pa": 110000.0,
+      "eta_cstar": 0.9,
+      "mdot_kg_s": 0.08552440719459344,
+      "mdot_diesel_kg_s": 0.06670903761178287,
+      "mdot_gox_kg_s": 0.018815369582810555,
+      "fanno": {
+        "bore_in": 1.278,
+        "length_m": 0.4572,
+        "eta_cstar": 0.9,
+        "mdot_kg_s": 0.08552440719459344,
+        "re": 105197.7750269111,
+        "f_darcy": 0.02323834251076641,
+        "f_l_over_d": 0.32730059874318884,
+        "choked": false,
+        "m_inlet": 0.5133257343024025,
+        "m_exit": 0.5560805268752621,
+        "p_face_static_pa": 109999.99997298064,
+        "p_face_stag_pa": 128466.95066161462,
+        "p_exit_static_pa": 101324.99999999224,
+        "rho_face_kg_m3": 0.2501948988660245,
+        "rho_exit_kg_m3": 0.23145428400675538,
+        "tau_res_s": 0.001065457187732799,
+        "t0_k": 967.0125224116587,
+        "gamma": 1.1928062597274478
+      },
+      "injector": {
+        "p_back_pa": 109999.99997298064,
+        "diesel_dp_pa": 76955.52709207231,
+        "diesel_manifold_pa": 186955.52706505294,
+        "diesel_stiffness": 0.699595701008863,
+        "diesel_u_vc_m_s": 13.480898535362979,
+        "gox_p0_pa": 409202.8188692871,
+        "gox_dp_pa": 299202.81889630645,
+        "gox_stiffness": 2.7200256269981797,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.403900306599922,
+        "J": 1.9624636028782692,
+        "J_pressure_thrust": 2.6545490449030105,
+        "VR": 22.09675273120871,
+        "We_g": 15665.897040944184
+      },
+      "tau_res_s": 0.001065457187732799
+    },
+    {
+      "bore_in": 1.278,
+      "target_face_static_pa": 110000.0,
+      "eta_cstar": 1.0,
+      "mdot_kg_s": 0.07676075327972891,
+      "mdot_diesel_kg_s": 0.059873387558188544,
+      "mdot_gox_kg_s": 0.016887365721540357,
+      "fanno": {
+        "bore_in": 1.278,
+        "length_m": 0.4572,
+        "eta_cstar": 1.0,
+        "mdot_kg_s": 0.07676075327972891,
+        "re": 94418.19849208645,
+        "f_darcy": 0.02341932138193579,
+        "f_l_over_d": 0.32984959692867305,
+        "choked": false,
+        "m_inlet": 0.5119510737545431,
+        "m_exit": 0.5545973895779148,
+        "p_face_static_pa": 109999.99993971158,
+        "p_face_stag_pa": 128361.67585068571,
+        "p_exit_static_pa": 101324.99999998936,
+        "rho_face_kg_m3": 0.25016174663287355,
+        "rho_exit_kg_m3": 0.23141859219323496,
+        "tau_res_s": 0.0011869290745844586,
+        "t0_k": 967.0125224116587,
+        "gamma": 1.1928062597274478
+      },
+      "injector": {
+        "p_back_pa": 109999.99993971158,
+        "diesel_dp_pa": 61992.354001759,
+        "diesel_manifold_pa": 171992.35394147056,
+        "diesel_stiffness": 0.5635668548703232,
+        "diesel_u_vc_m_s": 12.09951592073091,
+        "gox_p0_pa": 367271.95950178656,
+        "gox_dp_pa": 257271.95956207498,
+        "gox_stiffness": 2.3388359973007247,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.0551039189029314,
+        "J": 2.1865149712476044,
+        "J_pressure_thrust": 2.8667030296309113,
+        "VR": 24.6195040761957,
+        "We_g": 14197.538603107552
+      },
+      "tau_res_s": 0.0011869290745844586
+    },
+    {
+      "bore_in": 1.25,
+      "target_face_static_pa": 105000.0,
+      "eta_cstar": 0.9,
+      "mdot_kg_s": 0.05635938876096184,
+      "mdot_diesel_kg_s": 0.04396032323355023,
+      "mdot_gox_kg_s": 0.012399065527411603,
+      "fanno": {
+        "bore_in": 1.25,
+        "length_m": 0.4572,
+        "eta_cstar": 0.9,
+        "mdot_kg_s": 0.05635938876096184,
+        "re": 71001.59306588669,
+        "f_darcy": 0.02406753989787674,
+        "f_l_over_d": 0.3465725745294251,
+        "choked": false,
+        "m_inlet": 0.37236501144297623,
+        "m_exit": 0.3856849360457282,
+        "p_face_static_pa": 105000.00027622725,
+        "p_face_stag_pa": 113992.39204919778,
+        "p_exit_static_pa": 101325.00000000003,
+        "rho_face_kg_m3": 0.2362822404295176,
+        "rho_exit_kg_m3": 0.2282317960034,
+        "tau_res_s": 0.0014917159524513637,
+        "t0_k": 964.7389638737544,
+        "gamma": 1.1931767242016678
+      },
+      "injector": {
+        "p_back_pa": 105000.00027622725,
+        "diesel_dp_pa": 33418.90538168196,
+        "diesel_manifold_pa": 138418.9056579092,
+        "diesel_stiffness": 0.31827528851205383,
+        "diesel_u_vc_m_s": 8.883723679871744,
+        "gox_p0_pa": 269658.9371115958,
+        "gox_dp_pa": 164658.93683536857,
+        "gox_stiffness": 1.568180346687566,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 2.2431227166222802,
+        "J": 2.9780049056163937,
+        "J_pressure_thrust": 3.5418083692561173,
+        "VR": 33.53144382522375,
+        "We_g": 10660.052051943629
+      },
+      "tau_res_s": 0.0014917159524513637
+    },
+    {
+      "bore_in": 1.25,
+      "target_face_static_pa": 105000.0,
+      "eta_cstar": 1.0,
+      "mdot_kg_s": 0.05050373243063061,
+      "mdot_diesel_kg_s": 0.039392911295891876,
+      "mdot_gox_kg_s": 0.011110821134738732,
+      "fanno": {
+        "bore_in": 1.25,
+        "length_m": 0.4572,
+        "eta_cstar": 1.0,
+        "mdot_kg_s": 0.05050373243063061,
+        "re": 63624.63357359633,
+        "f_darcy": 0.024314881582828542,
+        "f_l_over_d": 0.350134294792731,
+        "choked": false,
+        "m_inlet": 0.3707729542702223,
+        "m_exit": 0.38403746129677485,
+        "p_face_static_pa": 105000.00000276726,
+        "p_face_stag_pa": 113913.01847762652,
+        "p_exit_static_pa": 101324.99999999999,
+        "rho_face_kg_m3": 0.23625559539284055,
+        "rho_exit_kg_m3": 0.22820423732497355,
+        "tau_res_s": 0.0016644787411127075,
+        "t0_k": 964.7389638737544,
+        "gamma": 1.1931767242016678
+      },
+      "injector": {
+        "p_back_pa": 105000.00000276726,
+        "diesel_dp_pa": 26835.310384252334,
+        "diesel_manifold_pa": 131835.3103870196,
+        "diesel_stiffness": 0.25557438460519133,
+        "diesel_u_vc_m_s": 7.960718055669753,
+        "gox_p0_pa": 241641.77629102615,
+        "gox_dp_pa": 136641.7762882589,
+        "gox_stiffness": 1.3013502503300736,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 2.010065616549712,
+        "J": 3.323289748552721,
+        "J_pressure_thrust": 3.749198711254009,
+        "VR": 37.4192477923862,
+        "We_g": 9613.603233064905
+      },
+      "tau_res_s": 0.0016644787411127075
+    },
+    {
+      "bore_in": 1.25,
+      "target_face_static_pa": 110000.0,
+      "eta_cstar": 0.9,
+      "mdot_kg_s": 0.08099222989101743,
+      "mdot_diesel_kg_s": 0.06317393931499359,
+      "mdot_gox_kg_s": 0.017818290576023833,
+      "fanno": {
+        "bore_in": 1.25,
+        "length_m": 0.4572,
+        "eta_cstar": 0.9,
+        "mdot_kg_s": 0.08099222989101743,
+        "re": 101854.60733416777,
+        "f_darcy": 0.02338762637271185,
+        "f_l_over_d": 0.3367818197670506,
+        "choked": false,
+        "m_inlet": 0.5082688501072973,
+        "m_exit": 0.5506243748590995,
+        "p_face_static_pa": 109999.9999054177,
+        "p_face_stag_pa": 128081.42646663307,
+        "p_exit_static_pa": 101324.99999997925,
+        "rho_face_kg_m3": 0.2500733817836462,
+        "rho_exit_kg_m3": 0.23132345097139842,
+        "tau_res_s": 0.0010757551629204903,
+        "t0_k": 967.0125224116587,
+        "gamma": 1.1928062597274478
+      },
+      "injector": {
+        "p_back_pa": 109999.9999054177,
+        "diesel_dp_pa": 69015.45958257806,
+        "diesel_manifold_pa": 179015.45948799577,
+        "diesel_stiffness": 0.6274132694720023,
+        "diesel_u_vc_m_s": 12.766508054587502,
+        "gox_p0_pa": 387518.0180695568,
+        "gox_dp_pa": 277518.0181641391,
+        "gox_stiffness": 2.522891076388727,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 3.2235181178977017,
+        "J": 2.0722794825649,
+        "J_pressure_thrust": 2.760861591503966,
+        "VR": 23.3332466682922,
+        "We_g": 14910.342470796599
+      },
+      "tau_res_s": 0.0010757551629204903
+    },
+    {
+      "bore_in": 1.25,
+      "target_face_static_pa": 110000.0,
+      "eta_cstar": 1.0,
+      "mdot_kg_s": 0.0726896214236203,
+      "mdot_diesel_kg_s": 0.05669790471042383,
+      "mdot_gox_kg_s": 0.015991716713196463,
+      "fanno": {
+        "bore_in": 1.25,
+        "length_m": 0.4572,
+        "eta_cstar": 1.0,
+        "mdot_kg_s": 0.0726896214236203,
+        "re": 91413.3720893303,
+        "f_darcy": 0.023571429625129914,
+        "f_l_over_d": 0.33942858660187075,
+        "choked": false,
+        "m_inlet": 0.5068841930147218,
+        "m_exit": 0.5491302856652744,
+        "p_face_static_pa": 109999.99979049664,
+        "p_face_stag_pa": 127976.69719876863,
+        "p_exit_static_pa": 101324.99999997453,
+        "rho_face_kg_m3": 0.25004031801291554,
+        "rho_exit_kg_m3": 0.2312878492122596,
+        "tau_res_s": 0.0011984569462641938,
+        "t0_k": 967.0125224116587,
+        "gamma": 1.1928062597274478
+      },
+      "injector": {
+        "p_back_pa": 109999.99979049664,
+        "diesel_dp_pa": 55590.99994163273,
+        "diesel_manifold_pa": 165590.99973212936,
+        "diesel_stiffness": 0.5053727277046365,
+        "diesel_u_vc_m_s": 11.457798342362782,
+        "gox_p0_pa": 347793.09158773726,
+        "gox_dp_pa": 237793.0917972406,
+        "gox_stiffness": 2.161755384092142,
+        "gox_choked": true,
+        "gox_mach": 0.9999999999999999,
+        "gox_u_exit_m_s": 297.8840815304294,
+        "gox_rho_exit": 2.893071495353006,
+        "J": 2.3089752424578873,
+        "J_pressure_thrust": 2.9747858458612813,
+        "VR": 25.998370073338272,
+        "We_g": 13504.995127526769
+      },
+      "tau_res_s": 0.0011984569462641938
+    }
+  ]
+}

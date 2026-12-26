@@ -1,0 +1,83 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : topoSet
+Date   : Dec 19 2026
+Time   : 20:25:18
+Host   : grok-bot-vm-402986330
+PID    : 219632
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+I/O    : uncollated
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+Case   : /workspace/mr02/work/sizing/cfd/wsl_export/decks/lean25
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create polyMesh for time = 0
+
+Reading topoSetDict
+
+Time = 0
+    mesh not changed.
+Created faceSet diesel1Faces
+    Applying source cylinderToFace
+    Adding faces with centre within cylinder, with p1 = (-0.002841206 -0.003626201 -0.003584865), p2 = (0.00335457 -0.0004313102 0.003584865), radius = 0.00079375
+    faceSet diesel1Faces now size 3750
+Read set faceSet diesel1Faces with size 3750
+    Applying source patchToFace
+--> FOAM IOWarning :
+    Found [v1806] 'name' entry instead of 'patch' in dictionary "/workspace/mr02/work/sizing/cfd/wsl_export/decks/lean25/system/topoSetDict.actions.sourceInfo" 
+
+    This keyword is deemed to be 18 months old.
+
+    Adding all faces of patches 1(injectorFace) ...
+    Found matching patch injectorFace with 11880 faces.
+    faceSet diesel1Faces now size 69
+Created faceSet diesel2Faces
+    Applying source cylinderToFace
+    Adding faces with centre within cylinder, with p1 = (0.005868665 0.002383267 -0.004772336), p2 = (0.0041515 -5.611337e-05 0.004772336), radius = 0.00079375
+    faceSet diesel2Faces now size 3750
+Read set faceSet diesel2Faces with size 3750
+    Applying source patchToFace
+--> FOAM IOWarning :
+    Found [v1806] 'name' entry instead of 'patch' in dictionary "/workspace/mr02/work/sizing/cfd/wsl_export/decks/lean25/system/topoSetDict.actions.sourceInfo" 
+
+    This keyword is deemed to be 18 months old.
+
+    Adding all faces of patches 1(injectorFace) ...
+    Found matching patch injectorFace with 11880 faces.
+    faceSet diesel2Faces now size 52
+Created faceSet goxFaces
+    Applying source cylinderToFace
+    Adding faces with centre within cylinder, with p1 = (0.0139294 0.0007661125 -0.00434932), p2 = (0.009005986 0.0004601316 0.00434932), radius = 0.001984375
+    faceSet goxFaces now size 23472
+Read set faceSet goxFaces with size 23472
+    Applying source patchToFace
+--> FOAM IOWarning :
+    Found [v1806] 'name' entry instead of 'patch' in dictionary "/workspace/mr02/work/sizing/cfd/wsl_export/decks/lean25/system/topoSetDict.actions.sourceInfo" 
+
+    This keyword is deemed to be 18 months old.
+
+    Adding all faces of patches 1(injectorFace) ...
+    Found matching patch injectorFace with 11880 faces.
+    faceSet goxFaces now size 360
+
+End
+

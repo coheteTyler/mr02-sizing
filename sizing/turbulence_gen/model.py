@@ -41,6 +41,7 @@ MU_DIESEL = 0.00237   # Pa s, cfd/results/mr02_spec.yaml
 # Panel c Tier 3 CFD (read from existing fields, see tier3_baseline.py)
 TIER3_NPZ = HERE / "tier3_panel_c_fields.npz"
 TIER3_TURB_NPZ = HERE / "tier3_panel_c_turb.npz"
+TIER3_EXTRACTED_JSON = HERE / "tier3_panel_c_extracted.json"
 SC_T_CFD = 0.7
 NU_CFD = 3.30867534e-06
 
@@ -222,7 +223,15 @@ def mixing_length_m(u_c: float, dt_eff: float, kappa: float, radius: float = DC 
 
 
 def tier3_stations() -> dict:
-    """Flux-weighted marker statistics per axial plane of the panel c Tier 3 CFD (existing fields)."""
+    """Flux-weighted marker statistics per axial plane of the panel c Tier 3 CFD (existing fields).
+
+    When the two .npz field files are present they are reduced directly. A clean checkout of the
+    repo does not carry them (3.9 MB), so it falls back to tier3_panel_c_extracted.json, the same
+    per-station statistics written from those .npz files (see tests for the equality check).
+    """
+    if not (TIER3_NPZ.exists() and TIER3_TURB_NPZ.exists()):
+        with open(TIER3_EXTRACTED_JSON) as fh:
+            return json.load(fh)["stations"]
     d = np.load(TIER3_NPZ)
     t = np.load(TIER3_TURB_NPZ)
     c, v, yf, U, nut = d["cen"], d["vol"], d["yf"], d["U"], t["nut"]

@@ -1,0 +1,15 @@
+{
+  "first_window": [
+    0.0099987908,
+    0.019999228,
+    41
+  ],
+  "second_window": [
+    0.019999228,
+    0.030001219,
+    41
+  ],
+  "rms_velocity_difference_m_s": 3.9194021511402273,
+  "rms_mean_velocity_m_s": 19.58978927932309,
+  "relative_difference": 0.2000737269428995
+}

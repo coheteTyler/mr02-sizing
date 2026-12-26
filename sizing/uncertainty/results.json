@@ -1,0 +1,2864 @@
+{
+  "status": "PREDICTED - Monte-Carlo propagation through the coupled model; not validated by cold flow or hot fire",
+  "n_requested": 10000,
+  "n_ok": 10000,
+  "n_failed": 0,
+  "failures": [],
+  "seed": 42,
+  "workers": 2,
+  "ensemble_seconds": 3.0256002339956467,
+  "sampling": "Latin hypercube, uniform marginals on each tolerance band",
+  "hardware": {
+    "diesel": "4 x 1/16 in (1.588 mm)",
+    "gox": "2 x 5/32 in (3.969 mm)",
+    "throat": "5/8 in (15.875 mm)",
+    "chamber": "18 in (457.2 mm) NPS 1-1/4 Sch 80S",
+    "ring": "15/16 in (23.812 mm)",
+    "turbine": "5-3/4 in (146.05 mm) impulse rotor, 12500 rpm"
+  },
+  "inputs": [
+    {
+      "name": "d_diesel_err_in",
+      "label": "diesel hole dia. err (in)",
+      "lo": -0.002,
+      "hi": 0.003,
+      "nominal": 0.0,
+      "source": "1/16 in (1.588 mm) twist drill: +/-0.002 in and ANSI B94.11M oversize bias +0.003/-0.001 in (task brief; ANSI table not independently read, hardware/open-items.md L-list)"
+    },
+    {
+      "name": "d_gox_err_in",
+      "label": "GOX hole dia. err (in)",
+      "lo": -0.002,
+      "hi": 0.003,
+      "nominal": 0.0,
+      "source": "5/32 in (3.969 mm) twist drill, same tolerance band as diesel (task brief)"
+    },
+    {
+      "name": "d_throat_err_in",
+      "label": "throat dia. err (in)",
+      "lo": -0.002,
+      "hi": 0.003,
+      "nominal": 0.0,
+      "source": "5/8 in (15.875 mm) drill/bore, same tolerance band (task brief)"
+    },
+    {
+      "name": "throat_eff_err_mm",
+      "label": "throat thermal/soot eff. dia. (mm)",
+      "lo": -0.25,
+      "hi": 0.25,
+      "nominal": 0.0,
+      "source": "+/-0.25 mm effective diameter, thermal expansion / soot fouling (task brief, ASSUMED band)"
+    },
+    {
+      "name": "cd_diesel",
+      "label": "diesel Cd",
+      "lo": 0.688,
+      "hi": 0.788,
+      "nominal": 0.738,
+      "source": "0.738 +/- 0.05 (SP-8089 derated 10%, task brief)"
+    },
+    {
+      "name": "cd_gox",
+      "label": "GOX Cd",
+      "lo": 0.723,
+      "hi": 0.8230000000000001,
+      "nominal": 0.773,
+      "source": "0.773 +/- 0.05 (task brief; feed_budget.py uses 0.75)"
+    },
+    {
+      "name": "cd_throat",
+      "label": "throat Cd",
+      "lo": 0.95,
+      "hi": 0.99,
+      "nominal": 0.97,
+      "source": "0.97 +/- 0.02 (task brief; design_point cd_t sweep 0.95-0.99)"
+    },
+    {
+      "name": "p_diesel_reg_pa",
+      "label": "diesel regulator P (bar abs)",
+      "lo": 644200.0,
+      "hi": 694200.0,
+      "nominal": 669200.0,
+      "source": "6.692 bar abs +/- 0.25 bar setpoint + droop (task brief; feed_budget.py)"
+    },
+    {
+      "name": "p_gox_reg_pa",
+      "label": "GOX regulator P (bar abs)",
+      "lo": 642500.0,
+      "hi": 702500.0,
+      "nominal": 672500.0,
+      "source": "6.725 bar abs +/- 0.30 bar setpoint + droop (task brief; SR 700 droop injector/DOWNSIZE.md)"
+    },
+    {
+      "name": "t_diesel_c",
+      "label": "diesel temperature (C)",
+      "lo": 15.0,
+      "hi": 35.0,
+      "nominal": 15.0,
+      "source": "Pittsburgh summer ambient 15-35 C (task brief); density basis 15 C"
+    },
+    {
+      "name": "rho_diesel_15c",
+      "label": "diesel density at 15 C (kg/m3)",
+      "lo": 830.6,
+      "hi": 858.0,
+      "nominal": 846.9,
+      "source": "Range of eight measured US No. 2-D diesel samples, eval/DIESEL_PROPERTIES.md; affects feed density only"
+    },
+    {
+      "name": "eta_cstar",
+      "label": "eta_c*",
+      "lo": 0.85,
+      "hi": 0.96,
+      "nominal": 0.9,
+      "source": "0.85-0.96, nominal 0.90 (task brief; design_point eta_cstar 0.90)"
+    }
+  ],
+  "nominal": {
+    "pc_bar": 5.004939546329692,
+    "of": 0.2889095077694269,
+    "mdot_diesel": 0.07786605666227515,
+    "mdot_gox": 0.022496244102244222,
+    "mdot_total": 0.10036230076451938,
+    "t0_k": 1052.2438504008414,
+    "diesel_dp_bar": 1.0484961243967048,
+    "diesel_stiffness": 0.20949226552908234,
+    "diesel_manifold_bar": 6.053435670725638,
+    "gox_dp_bar": 1.0698687394413073,
+    "gox_manifold_bar": 6.07480828577024,
+    "gox_mach_exit": 0.5343228722636444,
+    "gox_choke_margin": 0.29475897448469834,
+    "gox_choked": false,
+    "J": 0.9505692224213138,
+    "ring_dp_bar": 0.11070180066143481,
+    "ring_dp_over_pc": 0.022118509052245505,
+    "turbine_shaft_kw": 14.683548179970767,
+    "turbine_isentropic_kw": 66.91181023223562,
+    "gox_stiffness": 0.21376256986478123,
+    "tau_res_ms": 4.009442162357722,
+    "lstar_m": 1.9116478586880001,
+    "t_wall_30s_SS304_k": 983.5781850805264,
+    "t_wall_30s_SS316_k": 984.5819305787894,
+    "t_throat_30s_k": 1014.4790063551627,
+    "throat_choked": true
+  },
+  "nominal_cd_gox_0p75": {
+    "pc_bar": 4.987738442970792,
+    "of": 0.2816434822154481,
+    "mdot_diesel": 0.07837315117731347,
+    "mdot_gox": 0.02207328720977631,
+    "mdot_total": 0.10044643838708978,
+    "t0_k": 1047.5693545576664,
+    "diesel_dp_bar": 1.0621970342221805,
+    "diesel_stiffness": 0.21296165514034365,
+    "diesel_manifold_bar": 6.049935477192096,
+    "gox_dp_bar": 1.0984609669510026,
+    "gox_manifold_bar": 6.086199409920918,
+    "gox_mach_exit": 0.541810342251678,
+    "gox_choke_margin": 0.2903907192539542,
+    "gox_choked": false,
+    "J": 0.9614736353697874,
+    "ring_dp_bar": 0.11021024427552181,
+    "ring_dp_over_pc": 0.022096235705952236,
+    "turbine_shaft_kw": 14.610618454233087,
+    "turbine_isentropic_kw": 66.26408147255631,
+    "gox_stiffness": 0.22023227150153812,
+    "tau_res_ms": 4.030701217819796,
+    "lstar_m": 1.9116478586880001,
+    "t_wall_30s_SS304_k": 980.1142115116816,
+    "t_wall_30s_SS316_k": 981.0987460192116,
+    "t_throat_30s_k": 1010.4992616707891,
+    "throat_choked": true
+  },
+  "nominal_live_cantera_turbine_shaft_kw": 14.683617205210998,
+  "statistics": {
+    "pc_bar": {
+      "label": "Pc (bar abs)",
+      "status": "PREDICTED",
+      "nominal": 5.004939546329692,
+      "mean": 5.0213569497327875,
+      "std": 0.12324666756668924,
+      "p01": 4.747245172240753,
+      "p05": 4.819811459299989,
+      "p50": 5.021609461174421,
+      "p95": 5.226432469792221,
+      "p99": 5.307976559504114,
+      "min": 4.624839510884345,
+      "max": 5.445343771358706
+    },
+    "of": {
+      "label": "O/F",
+      "status": "PREDICTED",
+      "nominal": 0.2889095077694269,
+      "mean": 0.28893964071509365,
+      "std": 0.030354658029288984,
+      "p01": 0.22514858633442478,
+      "p05": 0.24079284958646985,
+      "p50": 0.288012630362227,
+      "p95": 0.340783038232036,
+      "p99": 0.3604400546722208,
+      "min": 0.1991265783525744,
+      "max": 0.4019007494788305
+    },
+    "t0_k": {
+      "label": "T0 (K)",
+      "status": "PREDICTED",
+      "nominal": 1052.2438504008414,
+      "mean": 1051.9486120524105,
+      "std": 18.622300252712556,
+      "p01": 1011.6173539912729,
+      "p05": 1021.6218222061691,
+      "p50": 1051.836959398284,
+      "p95": 1082.809733084983,
+      "p99": 1094.3799678790747,
+      "min": 992.2751157337624,
+      "max": 1118.3594907922852
+    },
+    "mdot_total": {
+      "label": "mdot total (kg/s)",
+      "status": "PREDICTED",
+      "nominal": 0.10036230076451938,
+      "mean": 0.10046533974685996,
+      "std": 0.003943109637773089,
+      "p01": 0.09191363200122059,
+      "p05": 0.09410066342653331,
+      "p50": 0.10038875074220438,
+      "p95": 0.10718195476552402,
+      "p99": 0.10964895130999788,
+      "min": 0.08834717849429291,
+      "max": 0.11365076457155066
+    },
+    "mdot_diesel": {
+      "label": "diesel mdot (kg/s)",
+      "status": "PREDICTED",
+      "nominal": 0.07786605666227515,
+      "mean": 0.07802711826272957,
+      "std": 0.004352857006830917,
+      "p01": 0.06840345219791263,
+      "p05": 0.0709296263211846,
+      "p50": 0.07798458118484322,
+      "p95": 0.08541335189415716,
+      "p99": 0.08818171572648283,
+      "min": 0.06328905390008929,
+      "max": 0.09316417875667127
+    },
+    "mdot_gox": {
+      "label": "GOX mdot (kg/s)",
+      "status": "PREDICTED",
+      "nominal": 0.022496244102244222,
+      "mean": 0.0224382214841304,
+      "std": 0.0015277991378164078,
+      "p01": 0.019132965792925418,
+      "p05": 0.019948087628789326,
+      "p50": 0.022445182313755786,
+      "p95": 0.02492556416122238,
+      "p99": 0.0257761345298137,
+      "min": 0.017423470221916055,
+      "max": 0.027000732550275235
+    },
+    "diesel_stiffness": {
+      "label": "diesel dP/Pc",
+      "status": "PREDICTED",
+      "nominal": 0.20949226552908234,
+      "mean": 0.2070989033058244,
+      "std": 0.026683955526363996,
+      "p01": 0.1516519967462292,
+      "p05": 0.16561708243998383,
+      "p50": 0.20596242987967414,
+      "p95": 0.25333193342962945,
+      "p99": 0.2733930447813661,
+      "min": 0.1260002243188565,
+      "max": 0.30912363453288355
+    },
+    "gox_stiffness": {
+      "label": "GOX dP/Pc",
+      "status": "PREDICTED",
+      "nominal": 0.21376256986478123,
+      "mean": 0.21032686658824276,
+      "std": 0.03107651599418807,
+      "p01": 0.14546225950885178,
+      "p05": 0.16027033137452126,
+      "p50": 0.20936758616224743,
+      "p95": 0.2629953023126585,
+      "p99": 0.2869717005465003,
+      "min": 0.1257994578637009,
+      "max": 0.31506186928489105
+    },
+    "diesel_dp_bar": {
+      "label": "diesel injector dP (bar)",
+      "status": "PREDICTED",
+      "nominal": 1.0484961243967048,
+      "mean": 1.038001798926815,
+      "std": 0.1205408183733315,
+      "p01": 0.7821640945740415,
+      "p05": 0.8465539062397741,
+      "p50": 1.035268630401173,
+      "p95": 1.2445065625302771,
+      "p99": 1.3255493998219978,
+      "min": 0.670702373459778,
+      "max": 1.4594068057188783
+    },
+    "gox_dp_bar": {
+      "label": "GOX injector dP (bar)",
+      "status": "PREDICTED",
+      "nominal": 1.0698687394413073,
+      "mean": 1.0541889239942834,
+      "std": 0.14434891096427108,
+      "p01": 0.7519207732535693,
+      "p05": 0.8210048371138499,
+      "p50": 1.0510973909177368,
+      "p95": 1.2951097632037882,
+      "p99": 1.3897622001086836,
+      "min": 0.6552497739228752,
+      "max": 1.5043717773910594
+    },
+    "J": {
+      "label": "momentum flux ratio J",
+      "status": "PREDICTED",
+      "nominal": 0.9505692224213138,
+      "mean": 0.9590110165913935,
+      "std": 0.16715339561592985,
+      "p01": 0.6468066154188485,
+      "p05": 0.7034332479114598,
+      "p50": 0.944292779056173,
+      "p95": 1.262379718418557,
+      "p99": 1.3676190649404825,
+      "min": 0.593346243900464,
+      "max": 1.553197341534211
+    },
+    "tau_res_ms": {
+      "label": "residence time (ms)",
+      "status": "PREDICTED",
+      "nominal": 4.009442162357722,
+      "mean": 4.030749548481214,
+      "std": 0.18374789385445311,
+      "p01": 3.6479145194179763,
+      "p05": 3.7386634628230793,
+      "p50": 4.022871919858498,
+      "p95": 4.342155747672708,
+      "p99": 4.464586680246626,
+      "min": 3.505833510446475,
+      "max": 4.701052174572471
+    },
+    "lstar_m": {
+      "label": "L* (m)",
+      "status": "PREDICTED",
+      "nominal": 1.9116478586880001,
+      "mean": 1.9090948431211432,
+      "std": 0.03575501343647463,
+      "p01": 1.8445161977384859,
+      "p05": 1.8540216357180972,
+      "p50": 1.9087536895386106,
+      "p95": 1.9667348915154816,
+      "p99": 1.9777219775093642,
+      "min": 1.8359424790961325,
+      "max": 1.985273101527221
+    },
+    "t_wall_30s_SS304_k": {
+      "label": "Sch 80S 304 wall peak, 30 s (K)",
+      "status": "PREDICTED",
+      "nominal": 983.5781850805264,
+      "mean": 983.0473216903856,
+      "std": 12.369704055985604,
+      "p01": 955.7380770689173,
+      "p05": 962.882396621257,
+      "p50": 983.2694968393222,
+      "p95": 1003.0439431071823,
+      "p99": 1009.4773866937741,
+      "min": 941.8560831631883,
+      "max": 1021.0874646616779
+    },
+    "t_wall_30s_SS316_k": {
+      "label": "Sch 80S 316 wall peak, 30 s (K)",
+      "status": "PREDICTED",
+      "nominal": 984.5819305787894,
+      "mean": 984.054316185811,
+      "std": 12.461835362387744,
+      "p01": 956.5604330078143,
+      "p05": 963.7400025304426,
+      "p50": 984.2703423710266,
+      "p95": 1004.2557044853779,
+      "p99": 1010.6969803884724,
+      "min": 942.6385869623797,
+      "max": 1022.374224129476
+    },
+    "t_throat_30s_k": {
+      "label": "throat insert peak, 30 s (K)",
+      "status": "PREDICTED",
+      "nominal": 1014.4790063551627,
+      "mean": 1014.0271597372792,
+      "std": 15.27162997389055,
+      "p01": 980.3293780989022,
+      "p05": 989.0813817680441,
+      "p50": 1014.1727226907183,
+      "p95": 1039.0779716273144,
+      "p99": 1048.17125574774,
+      "min": 964.4702794384091,
+      "max": 1066.5255448280068
+    },
+    "gox_mach_exit": {
+      "label": "GOX exit Mach",
+      "status": "PREDICTED",
+      "nominal": 0.5343228722636444,
+      "mean": 0.528681520151599,
+      "std": 0.03672372215822146,
+      "p01": 0.44553266840118977,
+      "p05": 0.46655284855243195,
+      "p50": 0.5291594659977735,
+      "p95": 0.5882691272523317,
+      "p99": 0.6123249871020819,
+      "min": 0.4156502383101539,
+      "max": 0.6389773090903397
+    },
+    "gox_choke_margin": {
+      "label": "GOX choke margin Pc/P0 - r*",
+      "status": "PREDICTED",
+      "nominal": 0.29475897448469834,
+      "mean": 0.29764080794325865,
+      "std": 0.021166277707011422,
+      "p01": 0.24789247550236151,
+      "p05": 0.2626431952190935,
+      "p50": 0.29775306692478737,
+      "p95": 0.33274272500682556,
+      "p99": 0.34388460664119896,
+      "min": 0.2312951097175454,
+      "max": 0.35913227992476426
+    },
+    "ring_dp_over_pc": {
+      "label": "15/16 in ring dP/Pc",
+      "status": "PREDICTED",
+      "nominal": 0.022118509052245505,
+      "mean": 0.02204101750437144,
+      "std": 0.0018381567276699634,
+      "p01": 0.018494889618722386,
+      "p05": 0.019190333960831932,
+      "p50": 0.021965066271297677,
+      "p95": 0.02519185135805378,
+      "p99": 0.026145571068039636,
+      "min": 0.017657982882390656,
+      "max": 0.02747753009533303
+    },
+    "turbine_shaft_kw": {
+      "label": "turbine shaft power (kW)",
+      "status": "PREDICTED",
+      "nominal": 14.683548179970767,
+      "mean": 14.69526841537246,
+      "std": 0.4891647626219452,
+      "p01": 13.637662261136443,
+      "p05": 13.89868425408294,
+      "p50": 14.687988956627624,
+      "p95": 15.514949059006343,
+      "p99": 15.821922143006482,
+      "min": 13.04017176918511,
+      "max": 16.424876552191474
+    },
+    "turbine_isentropic_kw": {
+      "label": "turbine isentropic power (kW)",
+      "status": "PREDICTED",
+      "nominal": 66.91181023223562,
+      "mean": 66.97630427562878,
+      "std": 2.4954140114460976,
+      "p01": 61.60374563208432,
+      "p05": 62.89865433447863,
+      "p50": 66.9770767942654,
+      "p95": 71.1230901828341,
+      "p99": 72.56073512025792,
+      "min": 58.81592729242435,
+      "max": 76.01574803245435
+    }
+  },
+  "limit_probabilities": {
+    "pc_above_6bar": {
+      "label": "Pc > 6.0 bar abs",
+      "status": "PREDICTED",
+      "count": 0,
+      "n": 10000,
+      "probability": 0.0,
+      "wilson95": [
+        0.0,
+        0.00038399837067659573
+      ]
+    },
+    "pc_above_8barg_abort": {
+      "label": "Pc > 8.0 bar(g) abort (9.013 bar abs)",
+      "status": "PREDICTED",
+      "count": 0,
+      "n": 10000,
+      "probability": 0.0,
+      "wilson95": [
+        0.0,
+        0.00038399837067659573
+      ]
+    },
+    "pc_below_4bar": {
+      "label": "Pc < 4.0 bar abs",
+      "status": "PREDICTED",
+      "count": 0,
+      "n": 10000,
+      "probability": 0.0,
+      "wilson95": [
+        0.0,
+        0.00038399837067659573
+      ]
+    },
+    "diesel_stiffness_below_15pct": {
+      "label": "diesel dP/Pc < 15%",
+      "status": "PREDICTED",
+      "count": 79,
+      "n": 10000,
+      "probability": 0.0079,
+      "wilson95": [
+        0.006343878268779697,
+        0.00983405292764021
+      ]
+    },
+    "gox_stiffness_below_15pct": {
+      "label": "GOX dP/Pc < 15%",
+      "status": "PREDICTED",
+      "count": 169,
+      "n": 10000,
+      "probability": 0.0169,
+      "wilson95": [
+        0.014552860307057098,
+        0.019618158918690627
+      ]
+    },
+    "either_stiffness_below_15pct": {
+      "label": "diesel or GOX dP/Pc < 15%",
+      "status": "PREDICTED",
+      "count": 248,
+      "n": 10000,
+      "probability": 0.0248,
+      "wilson95": [
+        0.021929562215162172,
+        0.02803538983632886
+      ]
+    },
+    "gox_choked": {
+      "label": "GOX choked (M >= 1)",
+      "status": "PREDICTED",
+      "count": 0,
+      "n": 10000,
+      "probability": 0.0,
+      "wilson95": [
+        0.0,
+        0.00038399837067659573
+      ]
+    },
+    "throat_unchoked": {
+      "label": "throat unchoked",
+      "status": "PREDICTED",
+      "count": 0,
+      "n": 10000,
+      "probability": 0.0,
+      "wilson95": [
+        0.0,
+        0.00038399837067659573
+      ]
+    },
+    "wall_304_above_oxidation": {
+      "label": "Sch 80S 304 wall 30 s > 1143.15 K",
+      "status": "PREDICTED",
+      "count": 0,
+      "n": 10000,
+      "probability": 0.0,
+      "wilson95": [
+        0.0,
+        0.00038399837067659573
+      ]
+    },
+    "wall_316_above_oxidation": {
+      "label": "Sch 80S 316 wall 30 s > 1143.15 K",
+      "status": "PREDICTED",
+      "count": 0,
+      "n": 10000,
+      "probability": 0.0,
+      "wilson95": [
+        0.0,
+        0.00038399837067659573
+      ]
+    },
+    "throat_above_oxidation": {
+      "label": "throat insert 30 s > 1143.15 K",
+      "status": "PREDICTED",
+      "count": 0,
+      "n": 10000,
+      "probability": 0.0,
+      "wilson95": [
+        0.0,
+        0.00038399837067659573
+      ]
+    },
+    "wall_304_above_creep_onset": {
+      "label": "Sch 80S 304 wall 30 s > 811.15 K",
+      "status": "PREDICTED",
+      "count": 10000,
+      "n": 10000,
+      "probability": 1.0,
+      "wilson95": [
+        0.9996160016293234,
+        1.0
+      ]
+    },
+    "of_above_0p35": {
+      "label": "O/F > 0.35",
+      "status": "PREDICTED",
+      "count": 246,
+      "n": 10000,
+      "probability": 0.0246,
+      "wilson95": [
+        0.02174161464802862,
+        0.027823491002810685
+      ]
+    }
+  },
+  "sensitivity": {
+    "pc_bar": {
+      "spearman": {
+        "d_diesel_err_in": 0.3202178428181784,
+        "d_gox_err_in": 0.07454027572940276,
+        "d_throat_err_in": -0.06976338744163388,
+        "throat_eff_err_mm": -0.2563208386152084,
+        "cd_diesel": 0.26366241386062417,
+        "cd_gox": 0.16465124162651243,
+        "cd_throat": -0.1723548084795481,
+        "p_diesel_reg_pa": 0.48364093364440935,
+        "p_gox_reg_pa": 0.36489112527691125,
+        "t_diesel_c": 0.0024973178769731787,
+        "rho_diesel_15c": 0.03828157568281576,
+        "eta_cstar": 0.5196945596169456
+      },
+      "share": {
+        "d_diesel_err_in": 0.10866774766214997,
+        "d_gox_err_in": 0.005888322667136421,
+        "d_throat_err_in": 0.005157802766417186,
+        "throat_eff_err_mm": 0.06962696118878242,
+        "cd_diesel": 0.07367261037819788,
+        "cd_gox": 0.028730264923098346,
+        "cd_throat": 0.03148157262545217,
+        "p_diesel_reg_pa": 0.2478881191703055,
+        "p_gox_reg_pa": 0.14110298852538475,
+        "t_diesel_c": 6.609327355001941e-06,
+        "rho_diesel_15c": 0.0015530635281095992,
+        "eta_cstar": 0.2862239372376108
+      },
+      "ranking": [
+        "eta_cstar",
+        "p_diesel_reg_pa",
+        "p_gox_reg_pa",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "cd_gox",
+        "d_gox_err_in",
+        "d_throat_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    },
+    "of": {
+      "spearman": {
+        "d_diesel_err_in": -0.29898579829385796,
+        "d_gox_err_in": 0.14854998642949988,
+        "d_throat_err_in": 0.0035455249674552496,
+        "throat_eff_err_mm": -0.03728882386888824,
+        "cd_diesel": -0.2629125043331251,
+        "cd_gox": 0.2989946762179468,
+        "cd_throat": -0.003500922083009221,
+        "p_diesel_reg_pa": -0.4749420688774207,
+        "p_gox_reg_pa": 0.7031300165033001,
+        "t_diesel_c": 0.03593912591939126,
+        "rho_diesel_15c": -0.06417874588178746,
+        "eta_cstar": 0.05996929443569295
+      },
+      "share": {
+        "d_diesel_err_in": 0.08935995121812873,
+        "d_gox_err_in": 0.02205906172671637,
+        "d_throat_err_in": 1.2566169083242338e-05,
+        "throat_eff_err_mm": 0.001389949987344111,
+        "cd_diesel": 0.06909781064360446,
+        "cd_gox": 0.08936525810993692,
+        "cd_throat": 1.2251991683428052e-05,
+        "p_diesel_reg_pa": 0.22548781718593255,
+        "p_gox_reg_pa": 0.49421176475276835,
+        "t_diesel_c": 0.0012911503691705444,
+        "rho_diesel_15c": 0.004117411333295386,
+        "eta_cstar": 0.003595006512335887
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "p_diesel_reg_pa",
+        "cd_gox",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "d_gox_err_in",
+        "rho_diesel_15c",
+        "eta_cstar",
+        "throat_eff_err_mm",
+        "t_diesel_c",
+        "d_throat_err_in",
+        "cd_throat"
+      ]
+    },
+    "t0_k": {
+      "spearman": {
+        "d_diesel_err_in": -0.2735491715874917,
+        "d_gox_err_in": 0.15423043829430438,
+        "d_throat_err_in": -0.001736783885367839,
+        "throat_eff_err_mm": -0.056913436493134364,
+        "cd_diesel": -0.24237871787978718,
+        "cd_gox": 0.3111822486998225,
+        "cd_throat": -0.016161796565617968,
+        "p_diesel_reg_pa": -0.4355359351793594,
+        "p_gox_reg_pa": 0.7345596451935965,
+        "t_diesel_c": 0.0362503903465039,
+        "rho_diesel_15c": -0.06144929321049293,
+        "eta_cstar": 0.09830946749909468
+      },
+      "share": {
+        "d_diesel_err_in": 0.0747002426146389,
+        "d_gox_err_in": 0.02374605066439495,
+        "d_throat_err_in": 3.0112219417553848e-06,
+        "throat_eff_err_mm": 0.003233559253798237,
+        "cd_diesel": 0.05864623984973784,
+        "cd_gox": 0.09666757725803152,
+        "cd_throat": 0.0002607536979536641,
+        "p_diesel_reg_pa": 0.18936477303565435,
+        "p_gox_reg_pa": 0.5386483524626343,
+        "t_diesel_c": 0.0013118270426380905,
+        "rho_diesel_15c": 0.003769510770326736,
+        "eta_cstar": 0.009648102128249732
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "p_diesel_reg_pa",
+        "cd_gox",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "d_gox_err_in",
+        "eta_cstar",
+        "rho_diesel_15c",
+        "throat_eff_err_mm",
+        "t_diesel_c",
+        "cd_throat",
+        "d_throat_err_in"
+      ]
+    },
+    "mdot_total": {
+      "spearman": {
+        "d_diesel_err_in": 0.3294456707464567,
+        "d_gox_err_in": -0.027662438256624382,
+        "d_throat_err_in": 0.08143714852637149,
+        "throat_eff_err_mm": 0.3037545665895457,
+        "cd_diesel": 0.28495325477353256,
+        "cd_gox": -0.022718329439183296,
+        "cd_throat": 0.2023941192439412,
+        "p_diesel_reg_pa": 0.5233529624895297,
+        "p_gox_reg_pa": -0.07343832827038328,
+        "t_diesel_c": -0.01946238691462387,
+        "rho_diesel_15c": 0.05824323655843237,
+        "eta_cstar": -0.6051132383791324
+      },
+      "share": {
+        "d_diesel_err_in": 0.11073802962093113,
+        "d_gox_err_in": 0.0007807465920902177,
+        "d_throat_err_in": 0.006766659129860549,
+        "throat_eff_err_mm": 0.09414013431365943,
+        "cd_diesel": 0.08284693117980937,
+        "cd_gox": 0.000526601349868262,
+        "cd_throat": 0.04179506077609711,
+        "p_diesel_reg_pa": 0.27945929289048826,
+        "p_gox_reg_pa": 0.005502686190335077,
+        "t_diesel_c": 0.00038647498264389517,
+        "rho_diesel_15c": 0.0034611481033006227,
+        "eta_cstar": 0.3735962348709161
+      },
+      "ranking": [
+        "eta_cstar",
+        "p_diesel_reg_pa",
+        "d_diesel_err_in",
+        "throat_eff_err_mm",
+        "cd_diesel",
+        "cd_throat",
+        "d_throat_err_in",
+        "p_gox_reg_pa",
+        "rho_diesel_15c",
+        "d_gox_err_in",
+        "cd_gox",
+        "t_diesel_c"
+      ]
+    },
+    "mdot_diesel": {
+      "spearman": {
+        "d_diesel_err_in": 0.3605427922974279,
+        "d_gox_err_in": -0.08247750606877506,
+        "d_throat_err_in": 0.0564873499568735,
+        "throat_eff_err_mm": 0.22870701697907014,
+        "cd_diesel": 0.3139872242118722,
+        "cd_gox": -0.1423531801995318,
+        "cd_throat": 0.14404912521649124,
+        "p_diesel_reg_pa": 0.5766529484825296,
+        "p_gox_reg_pa": -0.33803021654030213,
+        "t_diesel_c": -0.029044247462442475,
+        "rho_diesel_15c": 0.06762587339225874,
+        "eta_cstar": -0.44676040291560404
+      },
+      "share": {
+        "d_diesel_err_in": 0.1321452504311824,
+        "d_gox_err_in": 0.0069152671650419455,
+        "d_throat_err_in": 0.0032436973353776166,
+        "throat_eff_err_mm": 0.05317370249938734,
+        "cd_diesel": 0.10022172592652938,
+        "cd_gox": 0.020600239530223132,
+        "cd_throat": 0.021094011236001402,
+        "p_diesel_reg_pa": 0.3380391153285767,
+        "p_gox_reg_pa": 0.11615795827846702,
+        "t_diesel_c": 0.0008575474883558657,
+        "rho_diesel_15c": 0.00464904443052042,
+        "eta_cstar": 0.20290244035033678
+      },
+      "ranking": [
+        "p_diesel_reg_pa",
+        "eta_cstar",
+        "d_diesel_err_in",
+        "p_gox_reg_pa",
+        "cd_diesel",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "cd_gox",
+        "d_gox_err_in",
+        "rho_diesel_15c",
+        "d_throat_err_in",
+        "t_diesel_c"
+      ]
+    },
+    "mdot_gox": {
+      "spearman": {
+        "d_diesel_err_in": -0.16864560163845602,
+        "d_gox_err_in": 0.1591016306590163,
+        "d_throat_err_in": 0.046650926242509265,
+        "throat_eff_err_mm": 0.12672549588725496,
+        "cd_diesel": -0.15178264494582647,
+        "cd_gox": 0.34342656728626564,
+        "cd_throat": 0.10521512262815123,
+        "p_diesel_reg_pa": -0.2643514323515143,
+        "p_gox_reg_pa": 0.7993136647331367,
+        "t_diesel_c": 0.030854210684542107,
+        "rho_diesel_15c": -0.0449118390291184,
+        "eta_cstar": -0.25866332346663323
+      },
+      "share": {
+        "d_diesel_err_in": 0.02836475090696107,
+        "d_gox_err_in": 0.025245164071651432,
+        "d_throat_err_in": 0.0021704484622287966,
+        "throat_eff_err_mm": 0.016016106004852846,
+        "cd_diesel": 0.022975933679515646,
+        "cd_gox": 0.11762420841248189,
+        "cd_throat": 0.011040411665777976,
+        "p_diesel_reg_pa": 0.06969349943207136,
+        "p_gox_reg_pa": 0.6371818712971836,
+        "t_diesel_c": 0.0009494187785656145,
+        "rho_diesel_15c": 0.0020116416243987703,
+        "eta_cstar": 0.06672654566431088
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "cd_gox",
+        "p_diesel_reg_pa",
+        "eta_cstar",
+        "d_diesel_err_in",
+        "d_gox_err_in",
+        "cd_diesel",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "d_throat_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    },
+    "diesel_stiffness": {
+      "spearman": {
+        "d_diesel_err_in": -0.44189427433494277,
+        "d_gox_err_in": -0.07802628174026281,
+        "d_throat_err_in": 0.04465737477857375,
+        "throat_eff_err_mm": 0.24255519285755195,
+        "cd_diesel": -0.36753777527137776,
+        "cd_gox": -0.14703470401834703,
+        "cd_throat": 0.16587125409871253,
+        "p_diesel_reg_pa": 0.39628908407089086,
+        "p_gox_reg_pa": -0.3519453581194536,
+        "t_diesel_c": 0.02220137682601377,
+        "rho_diesel_15c": -0.0271383897553839,
+        "eta_cstar": -0.48805568714055686
+      },
+      "share": {
+        "d_diesel_err_in": 0.201988533437996,
+        "d_gox_err_in": 0.006297552406624045,
+        "d_throat_err_in": 0.00206289130520896,
+        "throat_eff_err_mm": 0.06085708144916204,
+        "cd_diesel": 0.1397313746330794,
+        "cd_gox": 0.02236297974533914,
+        "cd_throat": 0.028459824890649507,
+        "p_diesel_reg_pa": 0.16244793180921108,
+        "p_gox_reg_pa": 0.12812693884689716,
+        "t_diesel_c": 0.0005098586404182494,
+        "rho_diesel_15c": 0.0007618300829426593,
+        "eta_cstar": 0.24639320275247178
+      },
+      "ranking": [
+        "eta_cstar",
+        "d_diesel_err_in",
+        "p_diesel_reg_pa",
+        "cd_diesel",
+        "p_gox_reg_pa",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "cd_gox",
+        "d_gox_err_in",
+        "d_throat_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    },
+    "gox_stiffness": {
+      "spearman": {
+        "d_diesel_err_in": -0.2626265135502651,
+        "d_gox_err_in": -0.1303701416477014,
+        "d_throat_err_in": 0.07039697265196972,
+        "throat_eff_err_mm": 0.20956754329967545,
+        "cd_diesel": -0.22104503025845032,
+        "cd_gox": -0.23019897615398976,
+        "cd_throat": 0.1508187372321874,
+        "p_diesel_reg_pa": -0.41539723621397234,
+        "p_gox_reg_pa": 0.6066521540225215,
+        "t_diesel_c": 0.017370461597704615,
+        "rho_diesel_15c": -0.041516239387162396,
+        "eta_cstar": -0.41734501136145014
+      },
+      "share": {
+        "d_diesel_err_in": 0.07065237494465534,
+        "d_gox_err_in": 0.017410285912153114,
+        "d_throat_err_in": 0.005076420564033937,
+        "throat_eff_err_mm": 0.044988102195443136,
+        "cd_diesel": 0.05005081326882804,
+        "cd_gox": 0.05428207038162936,
+        "cd_throat": 0.023300231116772867,
+        "p_diesel_reg_pa": 0.17675708622969236,
+        "p_gox_reg_pa": 0.37698938024227124,
+        "t_diesel_c": 0.0003090810274272606,
+        "rho_diesel_15c": 0.0017655728560123183,
+        "eta_cstar": 0.17841858126108104
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "eta_cstar",
+        "p_diesel_reg_pa",
+        "d_diesel_err_in",
+        "cd_gox",
+        "cd_diesel",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "d_gox_err_in",
+        "d_throat_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    },
+    "diesel_dp_bar": {
+      "spearman": {
+        "d_diesel_err_in": -0.4197822560258226,
+        "d_gox_err_in": -0.07016443633764437,
+        "d_throat_err_in": 0.035269310440693105,
+        "throat_eff_err_mm": 0.2139289836992898,
+        "cd_diesel": -0.3501702789697028,
+        "cd_gox": -0.12782350444223503,
+        "cd_throat": 0.14796671616366713,
+        "p_diesel_reg_pa": 0.5477008066010081,
+        "p_gox_reg_pa": -0.3114352328943523,
+        "t_diesel_c": 0.025226136792261364,
+        "rho_diesel_15c": -0.0221471899374719,
+        "eta_cstar": -0.4282634633626346
+      },
+      "share": {
+        "d_diesel_err_in": 0.1815723512512164,
+        "d_gox_err_in": 0.005072658715920002,
+        "d_throat_err_in": 0.0012817269041308713,
+        "throat_eff_err_mm": 0.04715641911774202,
+        "cd_diesel": 0.1263456014970174,
+        "cd_gox": 0.016835383088823968,
+        "cd_throat": 0.02255950853311462,
+        "p_diesel_reg_pa": 0.3090923980853121,
+        "p_gox_reg_pa": 0.09993947164637088,
+        "t_diesel_c": 0.0006556967874007259,
+        "rho_diesel_15c": 0.0005054041730057396,
+        "eta_cstar": 0.18898338019994534
+      },
+      "ranking": [
+        "p_diesel_reg_pa",
+        "eta_cstar",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "p_gox_reg_pa",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "cd_gox",
+        "d_gox_err_in",
+        "d_throat_err_in",
+        "t_diesel_c",
+        "rho_diesel_15c"
+      ]
+    },
+    "gox_dp_bar": {
+      "spearman": {
+        "d_diesel_err_in": -0.22529265466492654,
+        "d_gox_err_in": -0.12478008850780088,
+        "d_throat_err_in": 0.0625038299170383,
+        "throat_eff_err_mm": 0.17886144673261448,
+        "cd_diesel": -0.1907036674190367,
+        "cd_gox": -0.21717619730376198,
+        "cd_throat": 0.13074734749147346,
+        "p_diesel_reg_pa": -0.3579001609590017,
+        "p_gox_reg_pa": 0.7251719419837194,
+        "t_diesel_c": 0.019988284399882848,
+        "rho_diesel_15c": -0.03820742141807421,
+        "eta_cstar": -0.35405765914857656
+      },
+      "share": {
+        "d_diesel_err_in": 0.051580191456105456,
+        "d_gox_err_in": 0.015822658822426373,
+        "d_throat_err_in": 0.003970106380610423,
+        "throat_eff_err_mm": 0.03251040378016208,
+        "cd_diesel": 0.03695787353668463,
+        "cd_gox": 0.04793065169159102,
+        "cd_throat": 0.017372193532981344,
+        "p_diesel_reg_pa": 0.13017052978224453,
+        "p_gox_reg_pa": 0.5344054388049114,
+        "t_diesel_c": 0.0004060129867644585,
+        "rho_diesel_15c": 0.0014834890400107327,
+        "eta_cstar": 0.12739045018550757
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "p_diesel_reg_pa",
+        "eta_cstar",
+        "d_diesel_err_in",
+        "cd_gox",
+        "cd_diesel",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "d_gox_err_in",
+        "d_throat_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    },
+    "J": {
+      "spearman": {
+        "d_diesel_err_in": 0.1066764402707644,
+        "d_gox_err_in": -0.042206629346066296,
+        "d_throat_err_in": 0.01987333212673332,
+        "throat_eff_err_mm": -0.010978634809786348,
+        "cd_diesel": 0.08793036469530364,
+        "cd_gox": -0.07719051817590519,
+        "cd_throat": -0.0036117007081170067,
+        "p_diesel_reg_pa": -0.6286817929788179,
+        "p_gox_reg_pa": 0.7546700240747003,
+        "t_diesel_c": -0.0018635079786350798,
+        "rho_diesel_15c": -0.01546119410261194,
+        "eta_cstar": 0.02016614292966143
+      },
+      "share": {
+        "d_diesel_err_in": 0.011462429674870794,
+        "d_gox_err_in": 0.001794324531989625,
+        "d_throat_err_in": 0.0003978148906060493,
+        "throat_eff_err_mm": 0.00012140493257346503,
+        "cd_diesel": 0.007787846856549174,
+        "cd_gox": 0.0060016071834046334,
+        "cd_throat": 1.3139025714311157e-05,
+        "p_diesel_reg_pa": 0.3981084723528765,
+        "p_gox_reg_pa": 0.5736590558052169,
+        "t_diesel_c": 3.4978579375678354e-06,
+        "rho_diesel_15c": 0.00024078294322347864,
+        "eta_cstar": 0.0004096239450375281
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "p_diesel_reg_pa",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "cd_gox",
+        "d_gox_err_in",
+        "eta_cstar",
+        "d_throat_err_in",
+        "rho_diesel_15c",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "t_diesel_c"
+      ]
+    },
+    "tau_res_ms": {
+      "spearman": {
+        "d_diesel_err_in": 0.141278698976787,
+        "d_gox_err_in": -0.061051854958518545,
+        "d_throat_err_in": -0.10810346127703462,
+        "throat_eff_err_mm": -0.3653339646413396,
+        "cd_diesel": 0.12144329379843294,
+        "cd_gox": -0.15058618187386183,
+        "cd_throat": -0.2542297403142974,
+        "p_diesel_reg_pa": 0.21011515816915158,
+        "p_gox_reg_pa": -0.3245150090931501,
+        "t_diesel_c": -0.007648626856486269,
+        "rho_diesel_15c": 0.026398854347988544,
+        "eta_cstar": 0.7506635370306354
+      },
+      "share": {
+        "d_diesel_err_in": 0.020271667681090896,
+        "d_gox_err_in": 0.0037855922333321725,
+        "d_throat_err_in": 0.011869032071172661,
+        "throat_eff_err_mm": 0.13555520688333023,
+        "cd_diesel": 0.014979012380715436,
+        "cd_gox": 0.02303065809859969,
+        "cd_throat": 0.0656430591271852,
+        "p_diesel_reg_pa": 0.044838479123393955,
+        "p_gox_reg_pa": 0.10695613002142278,
+        "t_diesel_c": 5.941595096840904e-05,
+        "rho_diesel_15c": 0.0007077930014116686,
+        "eta_cstar": 0.5723039534273768
+      },
+      "ranking": [
+        "eta_cstar",
+        "throat_eff_err_mm",
+        "p_gox_reg_pa",
+        "cd_throat",
+        "p_diesel_reg_pa",
+        "cd_gox",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "d_throat_err_in",
+        "d_gox_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    },
+    "lstar_m": {
+      "spearman": {
+        "d_diesel_err_in": 0.004105529201055292,
+        "d_gox_err_in": -0.008124118473241185,
+        "d_throat_err_in": -0.22926136603261366,
+        "throat_eff_err_mm": -0.9709739563337394,
+        "cd_diesel": -0.018099741588997416,
+        "cd_gox": 0.006225073874250739,
+        "cd_throat": 0.0019508023395080232,
+        "p_diesel_reg_pa": 0.00046853327268533274,
+        "p_gox_reg_pa": -0.0019427097314270972,
+        "t_diesel_c": 0.008509203745092037,
+        "rho_diesel_15c": -0.002467823208678232,
+        "eta_cstar": 0.004823563728235637
+      },
+      "share": {
+        "d_diesel_err_in": 1.6924592119771616e-05,
+        "d_gox_err_in": 6.627235693266479e-05,
+        "d_throat_err_in": 0.052776631993059174,
+        "throat_eff_err_mm": 0.9466623016258763,
+        "cd_diesel": 0.0003289460449663176,
+        "cd_gox": 3.8910690653921855e-05,
+        "cd_throat": 3.821258833251112e-06,
+        "p_diesel_reg_pa": 2.2042497248778282e-07,
+        "p_gox_reg_pa": 3.789620765337927e-06,
+        "t_diesel_c": 7.270390958782833e-05,
+        "rho_diesel_15c": 6.115162591193026e-06,
+        "eta_cstar": 2.3362319641732222e-05
+      },
+      "ranking": [
+        "throat_eff_err_mm",
+        "d_throat_err_in",
+        "cd_diesel",
+        "t_diesel_c",
+        "d_gox_err_in",
+        "cd_gox",
+        "eta_cstar",
+        "d_diesel_err_in",
+        "rho_diesel_15c",
+        "cd_throat",
+        "p_gox_reg_pa",
+        "p_diesel_reg_pa"
+      ]
+    },
+    "t_wall_30s_SS304_k": {
+      "spearman": {
+        "d_diesel_err_in": -0.20589254392292544,
+        "d_gox_err_in": 0.167226900184269,
+        "d_throat_err_in": 0.018331901271319014,
+        "throat_eff_err_mm": 0.016605354046053542,
+        "cd_diesel": -0.18570265490102653,
+        "cd_gox": 0.34386279671462794,
+        "cd_throat": -0.04952663373926634,
+        "p_diesel_reg_pa": -0.3301775036057751,
+        "p_gox_reg_pa": 0.814193100725931,
+        "t_diesel_c": 0.03377388649373886,
+        "rho_diesel_15c": -0.05179026739390268,
+        "eta_cstar": -0.04569569469695694
+      },
+      "share": {
+        "d_diesel_err_in": 0.04222339700688456,
+        "d_gox_err_in": 0.027853784457425534,
+        "d_throat_err_in": 0.0003347240755651369,
+        "throat_eff_err_mm": 0.00027464279548845534,
+        "cd_diesel": 0.03434853011351898,
+        "cd_gox": 0.11777207142718721,
+        "cd_throat": 0.002443146741967869,
+        "p_diesel_reg_pa": 0.10858426369397685,
+        "p_gox_reg_pa": 0.6602779092667873,
+        "t_diesel_c": 0.0011361456512796676,
+        "rho_diesel_15c": 0.0026715803354972565,
+        "eta_cstar": 0.002079804434421202
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "cd_gox",
+        "p_diesel_reg_pa",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "d_gox_err_in",
+        "rho_diesel_15c",
+        "cd_throat",
+        "eta_cstar",
+        "t_diesel_c",
+        "d_throat_err_in",
+        "throat_eff_err_mm"
+      ]
+    },
+    "t_wall_30s_SS316_k": {
+      "spearman": {
+        "d_diesel_err_in": -0.2077128370091284,
+        "d_gox_err_in": 0.16700489245404893,
+        "d_throat_err_in": 0.01782684717426847,
+        "throat_eff_err_mm": 0.014728846551288465,
+        "cd_diesel": -0.18725013674450136,
+        "cd_gox": 0.3432590104205901,
+        "cd_throat": -0.0487218501192185,
+        "p_diesel_reg_pa": -0.3330101878981019,
+        "p_gox_reg_pa": 0.8128063644040636,
+        "t_diesel_c": 0.03384897170648971,
+        "rho_diesel_15c": -0.05206591589265916,
+        "eta_cstar": -0.04211631736916317
+      },
+      "share": {
+        "d_diesel_err_in": 0.04297215217582192,
+        "d_gox_err_in": 0.02777914138847525,
+        "d_throat_err_in": 0.0003165260898244542,
+        "throat_eff_err_mm": 0.00021607170813249746,
+        "cd_diesel": 0.034922451031597156,
+        "cd_gox": 0.11735573620899037,
+        "cd_throat": 0.0023643293469315595,
+        "p_diesel_reg_pa": 0.11045247971901583,
+        "p_gox_reg_pa": 0.6580132231507185,
+        "t_diesel_c": 0.0011411727423175561,
+        "rho_diesel_15c": 0.0027000229457054977,
+        "eta_cstar": 0.0017666934924693138
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "cd_gox",
+        "p_diesel_reg_pa",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "d_gox_err_in",
+        "rho_diesel_15c",
+        "cd_throat",
+        "eta_cstar",
+        "t_diesel_c",
+        "d_throat_err_in",
+        "throat_eff_err_mm"
+      ]
+    },
+    "t_throat_30s_k": {
+      "spearman": {
+        "d_diesel_err_in": -0.254549800129498,
+        "d_gox_err_in": 0.1584151796521518,
+        "d_throat_err_in": -0.0038988008789880083,
+        "throat_eff_err_mm": -0.068068100252681,
+        "cd_diesel": -0.2274122707861227,
+        "cd_gox": 0.3218606126306061,
+        "cd_throat": -0.02555227506352275,
+        "p_diesel_reg_pa": -0.40634710534347107,
+        "p_gox_reg_pa": 0.7605041000850411,
+        "t_diesel_c": 0.036048698796486985,
+        "rho_diesel_15c": -0.05894090418140904,
+        "eta_cstar": 0.06499222131792222
+      },
+      "share": {
+        "d_diesel_err_in": 0.064602765727687,
+        "d_gox_err_in": 0.025020684043507324,
+        "d_throat_err_in": 1.5155410388061138e-05,
+        "throat_eff_err_mm": 0.004619477434866157,
+        "cd_diesel": 0.05156243043133991,
+        "cd_gox": 0.10328595217043993,
+        "cd_throat": 0.0006509756413312677,
+        "p_diesel_reg_pa": 0.16462657050622287,
+        "p_gox_reg_pa": 0.5766452380338714,
+        "t_diesel_c": 0.001295641280680556,
+        "rho_diesel_15c": 0.003463691294398281,
+        "eta_cstar": 0.00421141802526718
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "p_diesel_reg_pa",
+        "cd_gox",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "d_gox_err_in",
+        "throat_eff_err_mm",
+        "eta_cstar",
+        "rho_diesel_15c",
+        "t_diesel_c",
+        "cd_throat",
+        "d_throat_err_in"
+      ]
+    },
+    "gox_mach_exit": {
+      "spearman": {
+        "d_diesel_err_in": -0.2626265135502651,
+        "d_gox_err_in": -0.1303701416477014,
+        "d_throat_err_in": 0.07039697265196972,
+        "throat_eff_err_mm": 0.20956754329967545,
+        "cd_diesel": -0.22104503025845032,
+        "cd_gox": -0.23019897615398976,
+        "cd_throat": 0.1508187372321874,
+        "p_diesel_reg_pa": -0.41539723621397234,
+        "p_gox_reg_pa": 0.6066521540225215,
+        "t_diesel_c": 0.017370461597704615,
+        "rho_diesel_15c": -0.041516239387162396,
+        "eta_cstar": -0.41734501136145014
+      },
+      "share": {
+        "d_diesel_err_in": 0.07065237494465534,
+        "d_gox_err_in": 0.017410285912153114,
+        "d_throat_err_in": 0.005076420564033937,
+        "throat_eff_err_mm": 0.044988102195443136,
+        "cd_diesel": 0.05005081326882804,
+        "cd_gox": 0.05428207038162936,
+        "cd_throat": 0.023300231116772867,
+        "p_diesel_reg_pa": 0.17675708622969236,
+        "p_gox_reg_pa": 0.37698938024227124,
+        "t_diesel_c": 0.0003090810274272606,
+        "rho_diesel_15c": 0.0017655728560123183,
+        "eta_cstar": 0.17841858126108104
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "eta_cstar",
+        "p_diesel_reg_pa",
+        "d_diesel_err_in",
+        "cd_gox",
+        "cd_diesel",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "d_gox_err_in",
+        "d_throat_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    },
+    "gox_choke_margin": {
+      "spearman": {
+        "d_diesel_err_in": 0.2626265135502651,
+        "d_gox_err_in": 0.1303701416477014,
+        "d_throat_err_in": -0.07039697265196972,
+        "throat_eff_err_mm": -0.20956754329967545,
+        "cd_diesel": 0.22104503025845032,
+        "cd_gox": 0.23019897615398976,
+        "cd_throat": -0.1508187372321874,
+        "p_diesel_reg_pa": 0.41539723621397234,
+        "p_gox_reg_pa": -0.6066521540225215,
+        "t_diesel_c": -0.017370461597704615,
+        "rho_diesel_15c": 0.041516239387162396,
+        "eta_cstar": 0.41734501136145014
+      },
+      "share": {
+        "d_diesel_err_in": 0.07065237494465534,
+        "d_gox_err_in": 0.017410285912153114,
+        "d_throat_err_in": 0.005076420564033937,
+        "throat_eff_err_mm": 0.044988102195443136,
+        "cd_diesel": 0.05005081326882804,
+        "cd_gox": 0.05428207038162936,
+        "cd_throat": 0.023300231116772867,
+        "p_diesel_reg_pa": 0.17675708622969236,
+        "p_gox_reg_pa": 0.37698938024227124,
+        "t_diesel_c": 0.0003090810274272606,
+        "rho_diesel_15c": 0.0017655728560123183,
+        "eta_cstar": 0.17841858126108104
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "eta_cstar",
+        "p_diesel_reg_pa",
+        "d_diesel_err_in",
+        "cd_gox",
+        "cd_diesel",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "d_gox_err_in",
+        "d_throat_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    },
+    "ring_dp_over_pc": {
+      "spearman": {
+        "d_diesel_err_in": -0.016852512192525124,
+        "d_gox_err_in": -0.0008735968167359682,
+        "d_throat_err_in": 0.1150981790629818,
+        "throat_eff_err_mm": 0.4143215355992153,
+        "cd_diesel": -0.009876765494767657,
+        "cd_gox": 0.02230263400302634,
+        "cd_throat": 0.2800439920844399,
+        "p_diesel_reg_pa": -0.013636082020360821,
+        "p_gox_reg_pa": 0.03553494532334946,
+        "t_diesel_c": -0.007794887069948871,
+        "rho_diesel_15c": 0.0023511906475119065,
+        "eta_cstar": -0.8529621479616214
+      },
+      "share": {
+        "d_diesel_err_in": 0.0002859304265182769,
+        "d_gox_err_in": 7.683394949114914e-07,
+        "d_throat_err_in": 0.013337301772665225,
+        "throat_eff_err_mm": 0.1728248096977932,
+        "cd_diesel": 9.821109581854192e-05,
+        "cd_gox": 0.000500775861769164,
+        "cd_throat": 0.07895571887074301,
+        "p_diesel_reg_pa": 0.0001872019126864481,
+        "p_gox_reg_pa": 0.001271283397061578,
+        "t_diesel_c": 6.117172498177946e-05,
+        "rho_diesel_15c": 5.5655330125334895e-06,
+        "eta_cstar": 0.7324712613674553
+      },
+      "ranking": [
+        "eta_cstar",
+        "throat_eff_err_mm",
+        "cd_throat",
+        "d_throat_err_in",
+        "p_gox_reg_pa",
+        "cd_gox",
+        "d_diesel_err_in",
+        "p_diesel_reg_pa",
+        "cd_diesel",
+        "t_diesel_c",
+        "rho_diesel_15c",
+        "d_gox_err_in"
+      ]
+    },
+    "turbine_shaft_kw": {
+      "spearman": {
+        "d_diesel_err_in": 0.28866242863862424,
+        "d_gox_err_in": 0.06973257267732573,
+        "d_throat_err_in": 0.0797877898738779,
+        "throat_eff_err_mm": 0.2804934085289341,
+        "cd_diesel": 0.24142171281821714,
+        "cd_gox": 0.18792674284326744,
+        "cd_throat": 0.19454576497345763,
+        "p_diesel_reg_pa": 0.44859083117790827,
+        "p_gox_reg_pa": 0.39187938550279383,
+        "t_diesel_c": -0.002995256693952567,
+        "rho_diesel_15c": 0.04065735358657353,
+        "eta_cstar": -0.5510211515902115
+      },
+      "share": {
+        "d_diesel_err_in": 0.0863687945336482,
+        "d_gox_err_in": 0.005040199326389248,
+        "d_throat_err_in": 0.006598560549589293,
+        "throat_eff_err_mm": 0.08154956629335235,
+        "cd_diesel": 0.060412803407705676,
+        "cd_gox": 0.03660610397320334,
+        "cd_throat": 0.03923014361841017,
+        "p_diesel_reg_pa": 0.20858214107762169,
+        "p_gox_reg_pa": 0.15917731415024905,
+        "t_diesel_c": 9.299175210325686e-06,
+        "rho_diesel_15c": 0.001713383377009535,
+        "eta_cstar": 0.31471169051761105
+      },
+      "ranking": [
+        "eta_cstar",
+        "p_diesel_reg_pa",
+        "p_gox_reg_pa",
+        "d_diesel_err_in",
+        "throat_eff_err_mm",
+        "cd_diesel",
+        "cd_throat",
+        "cd_gox",
+        "d_throat_err_in",
+        "d_gox_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    },
+    "turbine_isentropic_kw": {
+      "spearman": {
+        "d_diesel_err_in": 0.18065909374259095,
+        "d_gox_err_in": 0.13793717473137176,
+        "d_throat_err_in": 0.056324310167243104,
+        "throat_eff_err_mm": 0.18843758688037585,
+        "cd_diesel": 0.14526518198465183,
+        "cd_gox": 0.323994694259947,
+        "cd_throat": 0.13918359122383592,
+        "p_diesel_reg_pa": 0.2716079182120792,
+        "p_gox_reg_pa": 0.7249696574416965,
+        "t_diesel_c": 0.012229120190291203,
+        "rho_diesel_15c": 0.013001161906011617,
+        "eta_cstar": -0.36390565133105646
+      },
+      "share": {
+        "d_diesel_err_in": 0.03372047595386857,
+        "d_gox_err_in": 0.019657880655644593,
+        "d_throat_err_in": 0.0032776743622066934,
+        "throat_eff_err_mm": 0.03668673894798282,
+        "cd_diesel": 0.021802038705846384,
+        "cd_gox": 0.10845506471168584,
+        "cd_throat": 0.020014747580829443,
+        "p_diesel_reg_pa": 0.07621823630540242,
+        "p_gox_reg_pa": 0.5430173445951018,
+        "t_diesel_c": 0.00015451280190644933,
+        "rho_diesel_15c": 0.0001746378494414395,
+        "eta_cstar": 0.13682064753008366
+      },
+      "ranking": [
+        "p_gox_reg_pa",
+        "eta_cstar",
+        "cd_gox",
+        "p_diesel_reg_pa",
+        "throat_eff_err_mm",
+        "d_diesel_err_in",
+        "cd_diesel",
+        "cd_throat",
+        "d_gox_err_in",
+        "d_throat_err_in",
+        "rho_diesel_15c",
+        "t_diesel_c"
+      ]
+    }
+  },
+  "sobol": {
+    "base_n": 512,
+    "evaluations": 7168,
+    "seed": 43,
+    "outputs": {
+      "pc_bar": {
+        "first_order": {
+          "d_diesel_err_in": 0.10584975078708563,
+          "d_gox_err_in": 0.006564075650043331,
+          "d_throat_err_in": 0.006929449484566198,
+          "throat_eff_err_mm": 0.06536911315708618,
+          "cd_diesel": 0.0792800625608066,
+          "cd_gox": 0.03329848262735447,
+          "cd_throat": 0.012496663950725628,
+          "p_diesel_reg_pa": 0.2585394764412572,
+          "p_gox_reg_pa": 0.14822206698063461,
+          "t_diesel_c": 0.00012520788353205444,
+          "rho_diesel_15c": 0.0012523348853060274,
+          "eta_cstar": 0.253970773338621
+        },
+        "total_order": {
+          "d_diesel_err_in": 0.10890669571018995,
+          "d_gox_err_in": 0.006891285967563338,
+          "d_throat_err_in": 0.00459903417184472,
+          "throat_eff_err_mm": 0.07217879217466319,
+          "cd_diesel": 0.07874611400776696,
+          "cd_gox": 0.028304605058221157,
+          "cd_throat": 0.03117521745892616,
+          "p_diesel_reg_pa": 0.2527564831839304,
+          "p_gox_reg_pa": 0.1479605879921076,
+          "t_diesel_c": 9.9182698232208e-06,
+          "rho_diesel_15c": 0.0018707183583442743,
+          "eta_cstar": 0.2706796393678333
+        },
+        "ranking": [
+          "eta_cstar",
+          "p_diesel_reg_pa",
+          "p_gox_reg_pa",
+          "d_diesel_err_in",
+          "cd_diesel",
+          "throat_eff_err_mm",
+          "cd_throat",
+          "cd_gox",
+          "d_gox_err_in",
+          "d_throat_err_in",
+          "rho_diesel_15c",
+          "t_diesel_c"
+        ]
+      },
+      "of": {
+        "first_order": {
+          "d_diesel_err_in": 0.09956034851073542,
+          "d_gox_err_in": 0.02143807540544585,
+          "d_throat_err_in": 0.0005764143834185292,
+          "throat_eff_err_mm": 0.0039329415288814305,
+          "cd_diesel": 0.06964539000603577,
+          "cd_gox": 0.10981503154903038,
+          "cd_throat": -0.001889318535261129,
+          "p_diesel_reg_pa": 0.2207691578450069,
+          "p_gox_reg_pa": 0.4702937001640423,
+          "t_diesel_c": 6.441498368331259e-05,
+          "rho_diesel_15c": 0.0013535683930299396,
+          "eta_cstar": 0.004419618213779462
+        },
+        "total_order": {
+          "d_diesel_err_in": 0.09890285010600158,
+          "d_gox_err_in": 0.022805533194270918,
+          "d_throat_err_in": 0.0001085643255983448,
+          "throat_eff_err_mm": 0.0015467409075489702,
+          "cd_diesel": 0.07263681878161593,
+          "cd_gox": 0.09375715986243215,
+          "cd_throat": 0.0007395487219209559,
+          "p_diesel_reg_pa": 0.2336943790307744,
+          "p_gox_reg_pa": 0.4802957668816734,
+          "t_diesel_c": 9.214510729313816e-06,
+          "rho_diesel_15c": 0.0016950535774642882,
+          "eta_cstar": 0.006679057396498088
+        },
+        "ranking": [
+          "p_gox_reg_pa",
+          "p_diesel_reg_pa",
+          "d_diesel_err_in",
+          "cd_gox",
+          "cd_diesel",
+          "d_gox_err_in",
+          "eta_cstar",
+          "rho_diesel_15c",
+          "throat_eff_err_mm",
+          "cd_throat",
+          "d_throat_err_in",
+          "t_diesel_c"
+        ]
+      },
+      "t_wall_30s_SS304_k": {
+        "first_order": {
+          "d_diesel_err_in": 0.058961700908069306,
+          "d_gox_err_in": 0.023026158853113283,
+          "d_throat_err_in": 0.0024651471021108107,
+          "throat_eff_err_mm": -0.0008074451732535042,
+          "cd_diesel": 0.031063948808752784,
+          "cd_gox": 0.20783918575720686,
+          "cd_throat": -0.01105223290597572,
+          "p_diesel_reg_pa": 0.0745331396913228,
+          "p_gox_reg_pa": 0.6182093767628903,
+          "t_diesel_c": -0.00012330689313341973,
+          "rho_diesel_15c": 5.460916986934802e-06,
+          "eta_cstar": -0.021966278710230176
+        },
+        "total_order": {
+          "d_diesel_err_in": 0.04882294652923569,
+          "d_gox_err_in": 0.029935678642570993,
+          "d_throat_err_in": 6.755413670866483e-05,
+          "throat_eff_err_mm": 0.0010171884126997284,
+          "cd_diesel": 0.03568554386381791,
+          "cd_gox": 0.12329067600503324,
+          "cd_throat": 0.005583807251768432,
+          "p_diesel_reg_pa": 0.11393775769728214,
+          "p_gox_reg_pa": 0.6457098758348092,
+          "t_diesel_c": 4.2064677465890555e-06,
+          "rho_diesel_15c": 0.0008412165898627486,
+          "eta_cstar": 0.0037501272808790082
+        },
+        "ranking": [
+          "p_gox_reg_pa",
+          "cd_gox",
+          "p_diesel_reg_pa",
+          "d_diesel_err_in",
+          "cd_diesel",
+          "d_gox_err_in",
+          "cd_throat",
+          "eta_cstar",
+          "throat_eff_err_mm",
+          "rho_diesel_15c",
+          "d_throat_err_in",
+          "t_diesel_c"
+        ]
+      },
+      "t_wall_30s_SS316_k": {
+        "first_order": {
+          "d_diesel_err_in": 0.05972243470283097,
+          "d_gox_err_in": 0.02300527882084319,
+          "d_throat_err_in": 0.0024309303830788785,
+          "throat_eff_err_mm": -0.0007025238728798316,
+          "cd_diesel": 0.031663698377991024,
+          "cd_gox": 0.20783614682935939,
+          "cd_throat": -0.010992773092957257,
+          "p_diesel_reg_pa": 0.07691470559547871,
+          "p_gox_reg_pa": 0.6160357858689114,
+          "t_diesel_c": -0.00011788108669199381,
+          "rho_diesel_15c": 2.9497542182523757e-05,
+          "eta_cstar": -0.0220441274829248
+        },
+        "total_order": {
+          "d_diesel_err_in": 0.04965586774504567,
+          "d_gox_err_in": 0.029834614259205697,
+          "d_throat_err_in": 6.130202629751361e-05,
+          "throat_eff_err_mm": 0.000919215027844724,
+          "cd_diesel": 0.036299035632182605,
+          "cd_gox": 0.12287422924978478,
+          "cd_throat": 0.0054555849759389975,
+          "p_diesel_reg_pa": 0.11591447757905671,
+          "p_gox_reg_pa": 0.6434341994547754,
+          "t_diesel_c": 4.285124065325686e-06,
+          "rho_diesel_15c": 0.0008554716843279265,
+          "eta_cstar": 0.003392141065871248
+        },
+        "ranking": [
+          "p_gox_reg_pa",
+          "cd_gox",
+          "p_diesel_reg_pa",
+          "d_diesel_err_in",
+          "cd_diesel",
+          "d_gox_err_in",
+          "cd_throat",
+          "eta_cstar",
+          "throat_eff_err_mm",
+          "rho_diesel_15c",
+          "d_throat_err_in",
+          "t_diesel_c"
+        ]
+      },
+      "t_throat_30s_k": {
+        "first_order": {
+          "d_diesel_err_in": 0.08150329118913019,
+          "d_gox_err_in": 0.021577264244677645,
+          "d_throat_err_in": 0.002060452472977264,
+          "throat_eff_err_mm": 0.008539250305929481,
+          "cd_diesel": 0.04876933818572052,
+          "cd_gox": 0.19474146844100143,
+          "cd_throat": -0.008948635852620705,
+          "p_diesel_reg_pa": 0.13973340559566752,
+          "p_gox_reg_pa": 0.5393889264263633,
+          "t_diesel_c": 1.8481415575468516e-05,
+          "rho_diesel_15c": 0.0007642927551098493,
+          "eta_cstar": -0.012632942845785963
+        },
+        "total_order": {
+          "d_diesel_err_in": 0.0734003091840606,
+          "d_gox_err_in": 0.02614236586118391,
+          "d_throat_err_in": 0.0003064309463468863,
+          "throat_eff_err_mm": 0.004654165843920938,
+          "cd_diesel": 0.05379062199354293,
+          "cd_gox": 0.10768250639391595,
+          "cd_throat": 0.0023637322847614157,
+          "p_diesel_reg_pa": 0.17225981767885287,
+          "p_gox_reg_pa": 0.5624099381920735,
+          "t_diesel_c": 6.530665663301676e-06,
+          "rho_diesel_15c": 0.0012615299093122784,
+          "eta_cstar": 0.006498017641473293
+        },
+        "ranking": [
+          "p_gox_reg_pa",
+          "p_diesel_reg_pa",
+          "cd_gox",
+          "d_diesel_err_in",
+          "cd_diesel",
+          "d_gox_err_in",
+          "eta_cstar",
+          "throat_eff_err_mm",
+          "cd_throat",
+          "rho_diesel_15c",
+          "d_throat_err_in",
+          "t_diesel_c"
+        ]
+      },
+      "t0_k": {
+        "first_order": {
+          "d_diesel_err_in": 0.09051378817186956,
+          "d_gox_err_in": 0.02077863543673315,
+          "d_throat_err_in": 0.0016521809210363863,
+          "throat_eff_err_mm": 0.008807718281585697,
+          "cd_diesel": 0.05609778150863039,
+          "cd_gox": 0.1876337914352527,
+          "cd_throat": -0.008609567301904233,
+          "p_diesel_reg_pa": 0.17373137155014157,
+          "p_gox_reg_pa": 0.5008572431564379,
+          "t_diesel_c": 6.060860839577686e-05,
+          "rho_diesel_15c": 0.0008180198587598789,
+          "eta_cstar": -0.001559285741697081
+        },
+        "total_order": {
+          "d_diesel_err_in": 0.08381393107293483,
+          "d_gox_err_in": 0.024488297797349363,
+          "d_throat_err_in": 0.00021755429253042332,
+          "throat_eff_err_mm": 0.003254560850348136,
+          "cd_diesel": 0.06155551746080839,
+          "cd_gox": 0.10083922730085491,
+          "cd_throat": 0.0014854689122194213,
+          "p_diesel_reg_pa": 0.19719870485832602,
+          "p_gox_reg_pa": 0.5242339276949823,
+          "t_diesel_c": 7.598300599776642e-06,
+          "rho_diesel_15c": 0.001438835383639888,
+          "eta_cstar": 0.013253986761778207
+        },
+        "ranking": [
+          "p_gox_reg_pa",
+          "p_diesel_reg_pa",
+          "cd_gox",
+          "d_diesel_err_in",
+          "cd_diesel",
+          "d_gox_err_in",
+          "eta_cstar",
+          "throat_eff_err_mm",
+          "cd_throat",
+          "rho_diesel_15c",
+          "d_throat_err_in",
+          "t_diesel_c"
+        ]
+      }
+    }
+  },
+  "one_at_a_time": {
+    "pc_bar": {
+      "d_diesel_err_in": [
+        4.945037762514225,
+        5.087016623512044
+      ],
+      "d_gox_err_in": [
+        4.990268469644972,
+        5.026334649970354
+      ],
+      "d_throat_err_in": [
+        5.016827448223694,
+        4.987052225580535
+      ],
+      "throat_eff_err_mm": [
+        5.063163955723117,
+        4.9460406647643875
+      ],
+      "cd_diesel": [
+        4.940233125545524,
+        5.0628435726534295
+      ],
+      "cd_gox": [
+        4.966647932298248,
+        5.040029493135452
+      ],
+      "cd_throat": [
+        5.043339412727992,
+        4.966646398892029
+      ],
+      "p_diesel_reg_pa": [
+        4.8944454008634874,
+        5.109729582628275
+      ],
+      "p_gox_reg_pa": [
+        4.919546023145701,
+        5.084393074950862
+      ],
+      "t_diesel_c": [
+        5.004939546329692,
+        5.003970267213156
+      ],
+      "rho_diesel_15c": [
+        4.993735817162272,
+        5.012411228926956
+      ],
+      "eta_cstar": [
+        4.89607641371006,
+        5.121588396165306
+      ]
+    },
+    "of": {
+      "d_diesel_err_in": [
+        0.30264964681739326,
+        0.27072714898052047
+      ],
+      "d_gox_err_in": [
+        0.2827065285776256,
+        0.2981613590544203
+      ],
+      "d_throat_err_in": [
+        0.28925360074337125,
+        0.28839221664797315
+      ],
+      "throat_eff_err_mm": [
+        0.29059755066980497,
+        0.2872078960694924
+      ],
+      "cd_diesel": [
+        0.3037693312309759,
+        0.27600154886649075
+      ],
+      "cd_gox": [
+        0.2729331008717378,
+        0.30420876668211994
+      ],
+      "cd_throat": [
+        0.2900219757633939,
+        0.28780267683432653
+      ],
+      "p_diesel_reg_pa": [
+        0.31459906312382385,
+        0.26581344381403393
+      ],
+      "p_gox_reg_pa": [
+        0.2542219941201865,
+        0.3244661785674859
+      ],
+      "t_diesel_c": [
+        0.2889095077694269,
+        0.28912927199244554
+      ],
+      "rho_diesel_15c": [
+        0.29144766381681597,
+        0.28722017929099575
+      ],
+      "eta_cstar": [
+        0.2857673238760755,
+        0.2923000470363375
+      ]
+    },
+    "t0_k": {
+      "d_diesel_err_in": [
+        1059.8248577164698,
+        1041.8584056257494
+      ],
+      "d_gox_err_in": [
+        1048.2540851438425,
+        1058.0961781743654
+      ],
+      "d_throat_err_in": [
+        1052.5877706251504,
+        1051.7131619380696
+      ],
+      "throat_eff_err_mm": [
+        1053.9245631036424,
+        1050.485983708497
+      ],
+      "cd_diesel": [
+        1060.434152718624,
+        1044.8970284801064
+      ],
+      "cd_gox": [
+        1041.878319897049,
+        1061.8760742255145
+      ],
+      "cd_throat": [
+        1053.3553191653175,
+        1051.1023335235966
+      ],
+      "p_diesel_reg_pa": [
+        1066.2986050897332,
+        1038.9771823546578
+      ],
+      "p_gox_reg_pa": [
+        1029.3301702368,
+        1074.3360598098031
+      ],
+      "t_diesel_c": [
+        1052.2438504008414,
+        1052.368303546342
+      ],
+      "rho_diesel_15c": [
+        1053.6603030734618,
+        1051.2873353935145
+      ],
+      "eta_cstar": [
+        1048.9930389808974,
+        1055.6066005342523
+      ]
+    },
+    "mdot_total": {
+      "d_diesel_err_in": [
+        0.09841318110689433,
+        0.10309154370804638
+      ],
+      "d_gox_err_in": [
+        0.10043433852253505,
+        0.1002580253289692
+      ],
+      "d_throat_err_in": [
+        0.09993482407934938,
+        0.10100133649843368
+      ],
+      "throat_eff_err_mm": [
+        0.09824691004643418,
+        0.10244800989677288
+      ],
+      "cd_diesel": [
+        0.09825849145885393,
+        0.10228242980032826
+      ],
+      "cd_gox": [
+        0.1005497116694681,
+        0.10019123188718111
+      ],
+      "cd_throat": [
+        0.09897334866539018,
+        0.10172432554481098
+      ],
+      "p_diesel_reg_pa": [
+        0.09679092358575456,
+        0.1038609962270452
+      ],
+      "p_gox_reg_pa": [
+        0.10078017929479838,
+        0.09997154773615093
+      ],
+      "t_diesel_c": [
+        0.10036230076451938,
+        0.10033029432239589
+      ],
+      "rho_diesel_15c": [
+        0.09999519641131421,
+        0.10060902260778756
+      ],
+      "eta_cstar": [
+        0.10417689664975992,
+        0.09606736178601671
+      ]
+    },
+    "mdot_diesel": {
+      "d_diesel_err_in": [
+        0.0755484648902607,
+        0.08112799336250485
+      ],
+      "d_gox_err_in": [
+        0.07829876615183771,
+        0.07723078847609288
+      ],
+      "d_throat_err_in": [
+        0.07751370562139824,
+        0.07839331470133387
+      ],
+      "throat_eff_err_mm": [
+        0.0761251328854957,
+        0.07958932679763644
+      ],
+      "cd_diesel": [
+        0.07536493542617811,
+        0.08015854674407621
+      ],
+      "cd_gox": [
+        0.07899057036116748,
+        0.07682146788666781
+      ],
+      "cd_throat": [
+        0.07672221909771801,
+        0.07899061507999772
+      ],
+      "p_diesel_reg_pa": [
+        0.07362771380329038,
+        0.08205079250391013
+      ],
+      "p_gox_reg_pa": [
+        0.08035274438437337,
+        0.07548063465408984
+      ],
+      "t_diesel_c": [
+        0.07786605666227515,
+        0.07782795449778898
+      ],
+      "rho_diesel_15c": [
+        0.07742876402422912,
+        0.0781599171815371
+      ],
+      "eta_cstar": [
+        0.08102313281357014,
+        0.07433827926132966
+      ]
+    },
+    "mdot_gox": {
+      "d_diesel_err_in": [
+        0.022864716216633635,
+        0.021963550345541528
+      ],
+      "d_gox_err_in": [
+        0.022135572370697337,
+        0.023027236852876318
+      ],
+      "d_throat_err_in": [
+        0.02242111845795114,
+        0.022608021797099816
+      ],
+      "throat_eff_err_mm": [
+        0.022121777160938473,
+        0.022858683099136433
+      ],
+      "cd_diesel": [
+        0.02289355603267581,
+        0.022123883056252035
+      ],
+      "cd_gox": [
+        0.021559141308300625,
+        0.0233697640005133
+      ],
+      "cd_throat": [
+        0.022251129567672168,
+        0.022733710464813265
+      ],
+      "p_diesel_reg_pa": [
+        0.023163209782464184,
+        0.021810203723135073
+      ],
+      "p_gox_reg_pa": [
+        0.020427434910425014,
+        0.02449091308206108
+      ],
+      "t_diesel_c": [
+        0.022496244102244222,
+        0.022502339824606903
+      ],
+      "rho_diesel_15c": [
+        0.0225664323870851,
+        0.022449105426250466
+      ],
+      "eta_cstar": [
+        0.023153763836189778,
+        0.02172908252468705
+      ]
+    },
+    "diesel_stiffness": {
+      "d_diesel_err_in": [
+        0.22732683903338555,
+        0.1854828018092694
+      ],
+      "d_gox_err_in": [
+        0.21244983234158335,
+        0.20521070092949634
+      ],
+      "d_throat_err_in": [
+        0.20710868024466372,
+        0.21310056760628357
+      ],
+      "throat_eff_err_mm": [
+        0.19792679995351456,
+        0.22147384547810775
+      ],
+      "cd_diesel": [
+        0.22876918926892204,
+        0.1925022969819969
+      ],
+      "cd_gox": [
+        0.21724890216573073,
+        0.2024895388615454
+      ],
+      "cd_throat": [
+        0.2018341180835515,
+        0.21724921522115354
+      ],
+      "p_diesel_reg_pa": [
+        0.191535645399999,
+        0.22784426934916496
+      ],
+      "p_gox_reg_pa": [
+        0.22695871684793137,
+        0.19377709205306085
+      ],
+      "t_diesel_c": [
+        0.20949226552908234,
+        0.21283103897350897
+      ],
+      "rho_diesel_15c": [
+        0.21168484306645152,
+        0.20803518739928903
+      ],
+      "eta_cstar": [
+        0.2318677470563856,
+        0.18659104712608152
+      ]
+    },
+    "gox_stiffness": {
+      "d_diesel_err_in": [
+        0.22641718512964126,
+        0.19699118287084486
+      ],
+      "d_gox_err_in": [
+        0.2192806225568171,
+        0.20567986078112435
+      ],
+      "d_throat_err_in": [
+        0.21129338401718453,
+        0.2175039741352563
+      ],
+      "throat_eff_err_mm": [
+        0.2017991559235339,
+        0.2262023504671107
+      ],
+      "cd_diesel": [
+        0.22744782087142124,
+        0.2018640990652044
+      ],
+      "cd_gox": [
+        0.2281344185692113,
+        0.20048537278021178
+      ],
+      "cd_throat": [
+        0.20583600535501467,
+        0.22181087079242762
+      ],
+      "p_diesel_reg_pa": [
+        0.23738890028327161,
+        0.19246211995620624
+      ],
+      "p_gox_reg_pa": [
+        0.1819955401806967,
+        0.24608259748261613
+      ],
+      "t_diesel_c": [
+        0.21376256986478123,
+        0.21396450336279832
+      ],
+      "rho_diesel_15c": [
+        0.2161023115105409,
+        0.21220904963796253
+      ],
+      "eta_cstar": [
+        0.237031041545294,
+        0.1901162544979134
+      ]
+    },
+    "diesel_dp_bar": {
+      "d_diesel_err_in": [
+        1.1241398034530843,
+        0.9435540961793432
+      ],
+      "d_gox_err_in": [
+        1.060181699715564,
+        1.031457656626631
+      ],
+      "d_throat_err_in": [
+        1.0390285118168132,
+        1.0627436599533917
+      ],
+      "throat_eff_err_mm": [
+        1.0021358393962547,
+        1.0954186459164654
+      ],
+      "cd_diesel": [
+        1.1301731269305222,
+        0.9746090169963246
+      ],
+      "cd_gox": [
+        1.078998810735491,
+        1.0205532479135861
+      ],
+      "cd_throat": [
+        1.017917962563971,
+        1.0790000324402615
+      ],
+      "p_diesel_reg_pa": [
+        0.9374607587294449,
+        1.164222603325753
+      ],
+      "p_gox_reg_pa": [
+        1.1165338528874917,
+        0.9852389049186983
+      ],
+      "t_diesel_c": [
+        1.0484961243967048,
+        1.0650001909635234
+      ],
+      "rho_diesel_15c": [
+        1.0570981827713135,
+        1.0427579093321198
+      ],
+      "eta_cstar": [
+        1.1352422074628599,
+        0.9556425417892728
+      ]
+    },
+    "gox_dp_bar": {
+      "d_diesel_err_in": [
+        1.1196415305482503,
+        1.0020974219492886
+      ],
+      "d_gox_err_in": [
+        1.0942691767494044,
+        1.0338158110452438
+      ],
+      "d_throat_err_in": [
+        1.0600224485654808,
+        1.084703678283841
+      ],
+      "throat_eff_err_mm": [
+        1.0217422125673858,
+        1.1188060238756152
+      ],
+      "cd_diesel": [
+        1.1236452590021397,
+        1.0220063565017452
+      ],
+      "cd_gox": [
+        1.1330633382728363,
+        1.010452191754523
+      ],
+      "cd_throat": [
+        1.0381008383654355,
+        1.1016561626563157
+      ],
+      "p_diesel_reg_pa": [
+        1.1618870112075,
+        0.9834293878755789
+      ],
+      "p_gox_reg_pa": [
+        0.8953354359262,
+        1.2511806545065338
+      ],
+      "t_diesel_c": [
+        1.0698687394413073,
+        1.0706720130664722
+      ],
+      "rho_diesel_15c": [
+        1.0791578531617467,
+        1.0636790232852409
+      ],
+      "eta_cstar": [
+        1.1605220918270434,
+        0.9736972029589233
+      ]
+    },
+    "J": {
+      "d_diesel_err_in": [
+        0.9242630934223335,
+        0.9945246454060537
+      ],
+      "d_gox_err_in": [
+        0.9599051019913051,
+        0.9360395783277402
+      ],
+      "d_throat_err_in": [
+        0.9511252694259196,
+        0.9497375143927721
+      ],
+      "throat_eff_err_mm": [
+        0.9533204501073491,
+        0.9478509805674822
+      ],
+      "cd_diesel": [
+        0.9223265566788136,
+        0.9804796788485179
+      ],
+      "cd_gox": [
+        0.9739638161987854,
+        0.9261497121969196
+      ],
+      "cd_throat": [
+        0.9523755687364053,
+        0.9487954884888965
+      ],
+      "p_diesel_reg_pa": [
+        1.1463033900881305,
+        0.7921220400133286
+      ],
+      "p_gox_reg_pa": [
+        0.7544343809665657,
+        1.171458752795741
+      ],
+      "t_diesel_c": [
+        0.9505692224213138,
+        0.9364829551324922
+      ],
+      "rho_diesel_15c": [
+        0.9503366559705029,
+        0.9507246850239219
+      ],
+      "eta_cstar": [
+        0.9455853448522523,
+        0.9561617858616759
+      ]
+    },
+    "tau_res_ms": {
+      "d_diesel_err_in": [
+        3.971183206187113,
+        4.062717279342085
+      ],
+      "d_gox_err_in": [
+        4.027612980245632,
+        3.9831185526648114
+      ],
+      "d_throat_err_in": [
+        4.03412148493342,
+        3.972828206961855
+      ],
+      "throat_eff_err_mm": [
+        4.133307644083695,
+        3.891209191502916
+      ],
+      "cd_diesel": [
+        3.968160934827861,
+        4.047055482406093
+      ],
+      "cd_gox": [
+        4.056883962768093,
+        3.966357231961973
+      ],
+      "cd_throat": [
+        4.090231919821253,
+        3.9318186538878015
+      ],
+      "p_diesel_reg_pa": [
+        3.93920492943493,
+        4.077874272002959
+      ],
+      "p_gox_reg_pa": [
+        4.115791302038219,
+        3.912169183870357
+      ],
+      "t_diesel_c": [
+        4.009442162357722,
+        4.00880417595775
+      ],
+      "rho_diesel_15c": [
+        4.0022601866807666,
+        4.014336727135871
+      ],
+      "eta_cstar": [
+        3.795913407655736,
+        4.265584296890839
+      ]
+    },
+    "lstar_m": {
+      "d_diesel_err_in": [
+        1.9116478586880001,
+        1.9116478586880001
+      ],
+      "d_gox_err_in": [
+        1.9116478586880001,
+        1.9116478586880001
+      ],
+      "d_throat_err_in": [
+        1.9239413823754474,
+        1.893427331737596
+      ],
+      "throat_eff_err_mm": [
+        1.9733099720178402,
+        1.8528314592139148
+      ],
+      "cd_diesel": [
+        1.9116478586880001,
+        1.9116478586880001
+      ],
+      "cd_gox": [
+        1.9116478586880001,
+        1.9116478586880001
+      ],
+      "cd_throat": [
+        1.9116478586880001,
+        1.9116478586880001
+      ],
+      "p_diesel_reg_pa": [
+        1.9116478586880001,
+        1.9116478586880001
+      ],
+      "p_gox_reg_pa": [
+        1.9116478586880001,
+        1.9116478586880001
+      ],
+      "t_diesel_c": [
+        1.9116478586880001,
+        1.9116478586880001
+      ],
+      "rho_diesel_15c": [
+        1.9116478586880001,
+        1.9116478586880001
+      ],
+      "eta_cstar": [
+        1.9116478586880001,
+        1.9116478586880001
+      ]
+    },
+    "t_wall_30s_SS304_k": {
+      "d_diesel_err_in": [
+        987.2553842023033,
+        978.2131138538425
+      ],
+      "d_gox_err_in": [
+        980.6234916170782,
+        987.8791583020529
+      ],
+      "d_throat_err_in": [
+        983.4699597284848,
+        983.7180939255375
+      ],
+      "throat_eff_err_mm": [
+        982.9873184567049,
+        983.9813141587366
+      ],
+      "cd_diesel": [
+        987.5431414180593,
+        979.8174328285439
+      ],
+      "cd_gox": [
+        975.8606209521434,
+        990.6390127292862
+      ],
+      "cd_throat": [
+        985.1189468175814,
+        982.0050882646348
+      ],
+      "p_diesel_reg_pa": [
+        990.2610668802673,
+        976.657037491219
+      ],
+      "p_gox_reg_pa": [
+        966.3331540990641,
+        999.6429286462369
+      ],
+      "t_diesel_c": [
+        983.5781850805264,
+        983.6405277886392
+      ],
+      "rho_diesel_15c": [
+        984.2804362248754,
+        983.0976955151673
+      ],
+      "eta_cstar": [
+        984.2653712603669,
+        982.1877910066568
+      ]
+    },
+    "t_wall_30s_SS316_k": {
+      "d_diesel_err_in": [
+        988.32365401379,
+        979.1332671117013
+      ],
+      "d_gox_err_in": [
+        981.6108096235718,
+        988.9075315997186
+      ],
+      "d_throat_err_in": [
+        984.4814972364514,
+        984.710266942992
+      ],
+      "throat_eff_err_mm": [
+        984.0300980706976,
+        984.9476845779525
+      ],
+      "cd_diesel": [
+        988.6167052434555,
+        980.761537385659
+      ],
+      "cd_gox": [
+        976.8223571334008,
+        991.6835779256626
+      ],
+      "cd_throat": [
+        986.1150354187729,
+        983.0165160587958
+      ],
+      "p_diesel_reg_pa": [
+        991.3862629805328,
+        977.5550232088877
+      ],
+      "p_gox_reg_pa": [
+        967.2470683987168,
+        1000.7423287176051
+      ],
+      "t_diesel_c": [
+        984.5819305787894,
+        984.6453030367035
+      ],
+      "rho_diesel_15c": [
+        985.2960191696112,
+        984.0935449827881
+      ],
+      "eta_cstar": [
+        985.2015314404209,
+        983.2721892903144
+      ]
+    },
+    "t_throat_30s_k": {
+      "d_diesel_err_in": [
+        1020.2247536594047,
+        1006.4380517836023
+      ],
+      "d_gox_err_in": [
+        1011.0831928969388,
+        1019.4391747603163
+      ],
+      "d_throat_err_in": [
+        1014.8248564652057,
+        1013.9451099596505
+      ],
+      "throat_eff_err_mm": [
+        1016.1656514470149,
+        1012.7072536931352
+      ],
+      "cd_diesel": [
+        1020.6823192473564,
+        1008.8081658756714
+      ],
+      "cd_gox": [
+        1005.632679366344,
+        1022.6313044336226
+      ],
+      "cd_throat": [
+        1015.6711652299778,
+        1013.2556632617521
+      ],
+      "p_diesel_reg_pa": [
+        1025.0575542563456,
+        1004.1737511824516
+      ],
+      "p_gox_reg_pa": [
+        994.8193799277565,
+        1033.0928411501516
+      ],
+      "t_diesel_c": [
+        1014.4790063551627,
+        1014.5743723937555
+      ],
+      "rho_diesel_15c": [
+        1015.5605796663205,
+        1013.7453556048356
+      ],
+      "eta_cstar": [
+        1012.5917399888485,
+        1016.1825558414412
+      ]
+    },
+    "gox_mach_exit": {
+      "d_diesel_err_in": [
+        0.5488466988802081,
+        0.5142656213636475
+      ],
+      "d_gox_err_in": [
+        0.5407172695276865,
+        0.5247772532639376
+      ],
+      "d_throat_err_in": [
+        0.531429801010825,
+        0.5386690133480806
+      ],
+      "throat_eff_err_mm": [
+        0.5201153249839457,
+        0.5486042264559604
+      ],
+      "cd_diesel": [
+        0.5500080137737553,
+        0.520193774651714
+      ],
+      "cd_gox": [
+        0.550779922507239,
+        0.5185251045716214
+      ],
+      "cd_throat": [
+        0.5249637406836921,
+        0.5436173481314138
+      ],
+      "p_diesel_reg_pa": [
+        0.5610511890787218,
+        0.5086780497925087
+      ],
+      "p_gox_reg_pa": [
+        0.4954639533852468,
+        0.5704828748568005
+      ],
+      "t_diesel_c": [
+        0.5343228722636444,
+        0.5345585930001956
+      ],
+      "rho_diesel_15c": [
+        0.5370460368584075,
+        0.5325049857765228
+      ],
+      "eta_cstar": [
+        0.5606585267337578,
+        0.5057536040630451
+      ]
+    },
+    "gox_choke_margin": {
+      "d_diesel_err_in": [
+        0.2862578382113483,
+        0.3063026547258798
+      ],
+      "d_gox_err_in": [
+        0.2910303518564691,
+        0.30028217996399476
+      ],
+      "d_throat_err_in": [
+        0.29643843846308016,
+        0.2922271679901479
+      ],
+      "throat_eff_err_mm": [
+        0.30296040282562264,
+        0.28640069601945484
+      ],
+      "cd_diesel": [
+        0.2855731955886819,
+        0.30291544078259824
+      ],
+      "cd_gox": [
+        0.28511773227558135,
+        0.3038710180729127
+      ],
+      "cd_throat": [
+        0.3001747793800368,
+        0.28933189126730685
+      ],
+      "p_diesel_reg_pa": [
+        0.2790279749992751,
+        0.30947567473080306
+      ],
+      "p_gox_reg_pa": [
+        0.31690149370862064,
+        0.27338963237636094
+      ],
+      "t_diesel_c": [
+        0.29475897448469834,
+        0.29462192776657414
+      ],
+      "rho_diesel_15c": [
+        0.2931738475312473,
+        0.2958148328126686
+      ],
+      "eta_cstar": [
+        0.2792617643970261,
+        0.3111286605271196
+      ]
+    },
+    "ring_dp_over_pc": {
+      "d_diesel_err_in": [
+        0.022163164192088667,
+        0.022060294919338894
+      ],
+      "d_gox_err_in": [
+        0.022099304724374887,
+        0.022146879505046138
+      ],
+      "d_throat_err_in": [
+        0.021837692441382624,
+        0.02254506272698814
+      ],
+      "throat_eff_err_mm": [
+        0.020761905379292712,
+        0.023541237780839313
+      ],
+      "cd_diesel": [
+        0.02216671823078495,
+        0.02207676315079952
+      ],
+      "cd_gox": [
+        0.022069520500340643,
+        0.022165260581084305
+      ],
+      "cd_throat": [
+        0.02121876795085478,
+        0.023037541373311193
+      ],
+      "p_diesel_reg_pa": [
+        0.02220192342329619,
+        0.022043916878948796
+      ],
+      "p_gox_reg_pa": [
+        0.02201226756545056,
+        0.022227350546469054
+      ],
+      "t_diesel_c": [
+        0.022118509052245505,
+        0.022119257931981256
+      ],
+      "rho_diesel_15c": [
+        0.022126681537594374,
+        0.022112837083767014
+      ],
+      "eta_cstar": [
+        0.024789910641546335,
+        0.019447361704066857
+      ]
+    },
+    "turbine_shaft_kw": {
+      "d_diesel_err_in": [
+        14.46739068575692,
+        14.979951160816658
+      ],
+      "d_gox_err_in": [
+        14.621375331987464,
+        14.774370307232594
+      ],
+      "d_throat_err_in": [
+        14.63528131822276,
+        14.755228717574152
+      ],
+      "throat_eff_err_mm": [
+        14.442445200451047,
+        14.915528530996552
+      ],
+      "cd_diesel": [
+        14.450071891163773,
+        14.892710905687718
+      ],
+      "cd_gox": [
+        14.521257546446382,
+        14.832563671825149
+      ],
+      "cd_throat": [
+        14.525896478696877,
+        14.83567914694531
+      ],
+      "p_diesel_reg_pa": [
+        14.284927420880631,
+        15.06206480295152
+      ],
+      "p_gox_reg_pa": [
+        14.32179308370451,
+        15.021097133849
+      ],
+      "t_diesel_c": [
+        14.683548179970767,
+        14.680041342145943
+      ],
+      "rho_diesel_15c": [
+        14.643112474894828,
+        14.710568270569192
+      ],
+      "eta_cstar": [
+        15.10346475965037,
+        14.188369781237679
+      ]
+    },
+    "turbine_isentropic_kw": {
+      "d_diesel_err_in": [
+        66.18488599360198,
+        67.88215246062155
+      ],
+      "d_gox_err_in": [
+        66.35921839402367,
+        67.72337627649614
+      ],
+      "d_throat_err_in": [
+        66.74504538310939,
+        67.15738517722883
+      ],
+      "throat_eff_err_mm": [
+        66.06888683713078,
+        67.69793827760881
+      ],
+      "cd_diesel": [
+        66.1259416641093,
+        67.59915009745488
+      ],
+      "cd_gox": [
+        65.47538286547528,
+        68.24640557409002
+      ],
+      "cd_throat": [
+        66.36351020746719,
+        67.43016836528321
+      ],
+      "p_diesel_reg_pa": [
+        65.5605110504011,
+        68.14472512859352
+      ],
+      "p_gox_reg_pa": [
+        63.734963005702,
+        69.95914902357656
+      ],
+      "t_diesel_c": [
+        66.91181023223562,
+        66.90020668930654
+      ],
+      "rho_diesel_15c": [
+        66.77699623435974,
+        67.00117741954116
+      ],
+      "eta_cstar": [
+        68.31575894406208,
+        65.15580198062209
+      ]
+    }
+  }
+}

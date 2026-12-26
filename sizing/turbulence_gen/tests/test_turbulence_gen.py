@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 
 HERE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1]))
 
-import model as m  # noqa: E402
+from sizing.turbulence_gen import model as m  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -205,3 +205,45 @@ def test_results_written_and_budget():
     c = data["candidates"]["R2"]["off_design"]
     assert c["Pc_4bar"]["dp_over_pc"] > data["candidates"]["R2"]["dp_over_pc"] > c["Pc_6bar"]["dp_over_pc"]
     assert res["candidates"]["R2"]["turbine"]["loss_fraction"] < 0.02
+
+
+# --- clean-checkout fallback ---------------------------------------------------
+def test_extracted_json_matches_live_npz(monkeypatch):
+    """The portable summary reproduces published mixing results and, when present, the raw fields."""
+    import hashlib
+
+    data = json.loads(m.TIER3_EXTRACTED_JSON.read_text())
+    saved = data["stations"]
+    published = json.loads((HERE / "results.json").read_text())["tier3"]
+    cal = m.calibrate_mode(saved)
+    for k, v in published["calibration"].items():
+        assert cal[k] == pytest.approx(v, rel=1e-10, abs=1e-12), k
+    for station in published["stations"]:
+        i = saved["z_mm"].index(station["z_mm"])
+        yb = saved["mean_yf"][i]
+        var = saved["var"][i]
+        assert math.sqrt(var) == pytest.approx(station["std_yf"], rel=1e-10)
+        mi = 1 - math.sqrt(var) / math.sqrt(yb * (1 - yb))
+        assert mi == pytest.approx(station["mixing_index"], rel=1e-10)
+
+    paths = (m.TIER3_NPZ, m.TIER3_TURB_NPZ)
+    for path in paths:
+        if path.exists():
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == data["npz_sha256"][path.name]
+    if all(path.exists() for path in paths):
+        live = m.tier3_stations()
+        assert saved.keys() == live.keys()
+        for k in live:
+            assert saved[k] == pytest.approx(live[k], rel=1e-12, abs=1e-15), k
+
+
+def test_fallback_without_npz(monkeypatch, tmp_path):
+    """With the .npz files absent, tier3_stations() returns the JSON summary and calibration still passes."""
+    monkeypatch.setattr(m, "TIER3_NPZ", tmp_path / "missing_fields.npz")
+    monkeypatch.setattr(m, "TIER3_TURB_NPZ", tmp_path / "missing_turb.npz")
+    st = m.tier3_stations()
+    assert st == json.loads(m.TIER3_EXTRACTED_JSON.read_text())["stations"]
+    cal = m.calibrate_mode(st)
+    assert cal["fit_r2"] > 0.98
+    assert 2.5 < cal["kappa_eff"] < 3.5
+    assert m.TIER3_EXTRACTED_JSON.stat().st_size < 10_000
