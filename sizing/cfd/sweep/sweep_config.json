@@ -1,0 +1,52 @@
+{
+  "_comment": "MR-02 cold-flow VOF sweep. Edit the lists below; run_sweep.py builds the full cross product geometries x grids x pc_bar, minus anything in 'skip'. All CFD results are PREDICTED.",
+  "geometries": [
+    "baseline_panel_c",
+    "geometry_D"
+  ],
+  "grids": [
+    "coarse",
+    "medium",
+    "fine"
+  ],
+  "pc_bar": [
+    4.0,
+    5.0,
+    6.0
+  ],
+  "skip": [],
+  "end_time_s": 0.0018,
+  "write_interval_s": 2e-05,
+  "np": 8,
+  "render": true,
+  "render_fps": 20,
+  "case_timeout_h": 4.0,
+  "keep_processor_dirs": false,
+  "optional_physics_checks": {
+    "_comment": "Disabled by default. The default sweep stays cold-flow, incompressible, isothermal, laminar interFoamGox. These are options for Laser to choose; nothing here runs unless enabled, and enabling needs a derivation sign-off first.",
+    "compressible_check": {
+      "enabled": false,
+      "solver": "compressibleInterFoam",
+      "cases": [
+        "geometry_D__fine__pc5"
+      ],
+      "status": "placeholder: not wired; GOX at 180 m/s is about Mach 0.5, so compressibility may matter"
+    },
+    "reacting_spray": {
+      "enabled": false,
+      "solver": "sprayFoam",
+      "cases": [],
+      "status": "placeholder: not wired; needs reacting diesel/GOX derivation"
+    },
+    "turbulence_model": {
+      "enabled": false,
+      "simulationType": "laminar",
+      "options": [
+        "laminar (default)",
+        "RAS kOmegaSST"
+      ],
+      "status": "option only; default unchanged"
+    },
+    "tracer_diffusivity_D_gox_m2_s": 0.0
+  }
+}
