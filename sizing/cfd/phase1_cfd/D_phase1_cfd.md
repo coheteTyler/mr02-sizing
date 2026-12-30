@@ -160,3 +160,22 @@ Conclusion: not the BC, not post-processing, not unsteadiness, not bulk contract
 
 ## 8. Sweep config
 `sweep/sweep_config.json` gains `groups`: `phase2_stator` ENABLED (the existing 18 cold 4/5/6 bar cases), `phase1_open_pipe` disabled with option keys defaulting to the recommendations above, `phase2_subsonic_stator` disabled. `run_sweep.py` ignores `groups`, so the default run is unchanged (18 cases). No sweep was launched.
+
+## 9. Decisions Taken (Laser, t91u / t94u, 2026-12-30) and Overnight Run Deviations
+
+**Approved decisions:**
+- **Pipe bore:** NPS 1-1/4 Sch 80S, ID **1.278 in (32.461 mm, R = 16.2305 mm)** used everywhere (clearance metric, renders, compressible and incompressible case metadata).
+- **Configurations:** Run all three in order **A -> C -> B**:
+  - **A (Phase 1 open pipe):** 4 compressible cases (`compressibleInterFoam` + `Y_gox` `scalarTransport` FO on ESI v2412), Pc_face = 1.1451 bar.
+  - **C (Phase 2 subsonic stator):** 1 representative compressible case at matched Pc = 1.065 bar (U/c0 = 0.452), p_out = 1.01325 bar.
+  - **B (Phase 2 choked stator):** all 18 `interFoamGox` cold incompressible cases (baseline panel c + Geometry D, coarse/medium/fine, Pc = 4/5/6 bar), regenerated on the 1.278 in bore.
+- **No combustion / no reacting sprayFoam.**
+- **Accepted compressible defaults:** `compressibleInterFoam` + GOX tracer, hole-exit sonic inlet, liquid `rhoConst`, gas `perfectGas` O2 const transport with energy on, `laminar`, acoustic `maxCo 0.3`.
+- **Outlet BC fix (verified on ESI v2412):** `waveTransmissive` (`fieldInf = p_out`, `lInf = 1.0`, `gamma = 1.395`) on `p_rgh` with `inletOutlet` on `U, T, alpha.diesel, Y_gox`. Verified in `/tmp/comp_smoke` (0.20 ms, clean exit) and in `overnight.sh --quick` (3/3 passed).
+
+**Explicit deviations from full-ideal defaults (to fit the ~6-7 h overnight budget on computadora at 14 ranks):**
+1. **Shortened 60 mm axial domain for 3 of 4 Group A cases and Group C (instead of 457 mm full pipe for every case):** Meshing the full 18 in pipe at ~0.4 mm jet resolution (~500k cells, acoustic dt ~1.6e-7 s) would take ~18-25 h per case. Three A cases and C use a 60 mm (~15 D_gox) axially graded domain (capturing the 5.4 mm Mach disk, 6.0 mm diesel impingement, 13.1 mm GOX crossing, and primary breakup), with `p_out = 1.130 bar` (1D Fanno static at z = 60 mm) for A and `1.01325 bar` for C. One dedicated **full-pipe** case (`A_open__geometry_D__fullpipe__pc1p145`, 457.2 mm graded axially, ~122k cells, `p_out = 1.01325 bar`) is included so the full-length pipe pressure/Mach/exit-plane check still runs.
+2. **Effective sonic GOX inlet diameter (`d_eff = sqrt(0.75) * 5/32 in = 3.437 mm`):** Because the hole-exit sonic BC omits the 5/32 in bore and vena contracta, using the geometric 5/32 in diameter at M = 1 would inject 1/Cd (+33%) too much GOX mass flow. Using `d_eff` preserves the exact 0.0220 kg/s choked mass flow, p_e = 2.532 bar, T_e = 244.8 K, u_e = 297.9 m/s.
+3. **Bounded velocity convection (`Gauss limitedLinearV 1`) in compressible cases (A, C):** Replaces unbounded `Gauss linearUpwind grad(U)` to suppress the local numerical overshoot seen in the 203 m/s audit. Group B keeps its existing `interFoamGox` setup unchanged so results remain directly comparable, with `flow_quality.py` flagging peak speed vs inlet on every case.
+4. **GOX tracer in compressible cases via built-in v2412 `scalarTransport` FO (runtime-probed):** Avoids duplicating `compressibleInterFoam` C++ sources across OpenFOAM installs. On computadora's Ubuntu `/usr/lib/openfoam/openfoam2412`, functionObjects work natively so `Y_gox` is solved; if the conda `sha1` FO bug is detected (as on the assistant box), the runner automatically falls back to `-noFunctionObjects` and logs the skip.
+5. **Physical time = 2.5 ms for A and C:** Open-pipe residence time is ~0.94 ms; 2.5 ms gives >12 gas flow-throughs of the 60 mm domain and ~39 mm of diesel travel (well past the 13.1 mm GOX crossing), with >1 ms quasi-steady averaging window.

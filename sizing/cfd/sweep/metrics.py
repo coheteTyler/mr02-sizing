@@ -4,7 +4,7 @@ Only numpy is required (wall_fix_post.py uses scipy's RegularGridInterpolator;
 here the same multilinear interpolation is written out so the sweep runs with
 python3-numpy alone). Definitions, copied from wall_fix_post.metrics:
 
-  clearance_mm : R_wall (15.875 mm) minus the largest cell-centre radius
+  clearance_mm : R_wall (16.2305 mm, 1.278 in Sch 80S bore) minus the largest cell-centre radius
                  sqrt(x^2 + y^2) among cells with alpha.diesel >= 0.05 and
                  4 mm <= z <= 19 mm.
   bypass_pct   : percentage of sample rays across the GOX inlet disk on which the
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-R_MM = 15.875
+R_MM = 16.2305  # NPS 1-1/4 Sch 80S, ID 1.278 in (32.461 mm)
 AVG_FROM_S = 1.2e-3
 ORIGINAL_CADENCE_MS = (1.2, 1.35, 1.5, 1.65, 1.8)
 

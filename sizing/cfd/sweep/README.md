@@ -91,3 +91,27 @@ Scale to 8 ranks assuming ideal speedup, and assume the laptop core is as fast a
 - Post + shear: D coarse took 26 s for shear; fine grids scale with cells and 90 snapshots, estimate ~10 min per fine case, ~1 h total.
 - Render: D coarse took 131 s for three videos of 90 frames. Fine cases render slower, estimate 4 min average x 18 = 1.2 h.
 - Total estimate about 4.5 h on the laptop at 8 ranks, within the ~6 h budget. Meshing is seconds per case.
+
+
+## Overnight Full Sweep (A -> C -> B, Sch 80S 1.278 in bore, ESI OpenFOAM v2412)
+
+Entry point from repo root:
+```bash
+bash sizing/cfd/sweep/overnight.sh          # full run (-np 14)
+bash sizing/cfd/sweep/overnight.sh --quick  # 3 tiny cases, 0.04 ms (-np 4)
+```
+
+- **OpenFOAM version:** `/usr/lib/openfoam/openfoam2412/etc/bashrc` (matches box compressible smoke run).
+- **Chamber bore:** NPS 1-1/4 Sch 80S, ID **1.278 in (32.461 mm, R = 16.2305 mm)** everywhere.
+- **Cases (23 total, order A -> C -> B):**
+  - **A (4 compressible cases, 2.5 ms, `compressibleInterFoam` + `Y_gox` FO):**
+    - `A_open__geometry_D__coarse__pc1p145`: 60 mm, ~69k cells (~8 min @ 14 ranks)
+    - `A_open__geometry_D__medium__pc1p145`: 60 mm, ~158k cells (~30 min)
+    - `A_open__baseline_panel_c__medium__pc1p145`: 60 mm, ~132k cells (~25 min)
+    - `A_open__geometry_D__fullpipe__pc1p145`: full 18 in (457.2 mm) pipe, ~122k cells (~28 min)
+  - **C (1 compressible case, 2.5 ms, matched U/c0 = 0.452, Pc = 1.065 bar):**
+    - `C_subsonic__geometry_D__medium__pc1p065`: 60 mm, ~158k cells (~30 min)
+  - **B (18 incompressible `interFoamGox` cases, 1.8 ms, Pc = 4/5/6 bar):**
+    - Geometry D + baseline panel c x coarse/medium/fine (~1.8 h solve + ~0.8 h post/render = ~2.6 h)
+- **Estimated total wall time on computadora (Core Ultra 7 155H, 14 ranks):** ~2.0-2.5 h (A+C) + ~2.6-3.2 h (B) = **~4.6-5.7 h** (within the 6-7 h budget; scaled from measured box timings: 60.4 s serial for 27,648 cells x 0.20 ms compressible, and measured B timings above, with 2x VOF margin and ~0.70 parallel efficiency).
+- **Outputs:** `sizing/cfd/runs/overnight/SWEEP_DONE`, `sweep_summary.json`, `overnight.log`, per-case `metrics.json`, `shear.json`, `flow_quality.json`, ParaView PNGs/MP4s; mirrored to `/mnt/c/Users/tyler/mr02_overnight/results/`.

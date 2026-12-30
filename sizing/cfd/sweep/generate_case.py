@@ -43,7 +43,7 @@ from cfd.schema import IN_TO_M, mr02_diesel_props, mr02_gox_props  # noqa: E402
 ANGLED_ROWS = SIZING_ROOT / "injector" / "angled_rows.json"
 D_ROWS = CFD_ROOT / "wall_fix" / "panel_c_wall_fix_rows.json"
 
-R_WALL_MM = 15.875
+R_WALL_MM = 16.2305  # NPS 1-1/4 Sch 80S, ID 1.278 in (32.461 mm)
 D_DIESEL_IN = 1.0 / 16.0
 D_GOX_IN = 5.0 / 32.0
 U_DIESEL_NOM = 15.76
@@ -269,6 +269,9 @@ def generate_case(
         "flow": fp,
         "d_diesel_in": D_DIESEL_IN,
         "d_gox_in": D_GOX_IN,
+        "bore_in": 1.278,
+        "r_wall_mm": R_WALL_MM,
+        "pipe_spec": "NPS 1-1/4 Sch 80S",
         "end_time_s": end_time_s,
         "write_interval_s": write_interval_s,
         "maxCo": max_co,

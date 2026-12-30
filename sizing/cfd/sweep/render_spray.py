@@ -12,7 +12,7 @@ by removing the user site-packages from PYTHONPATH.
 
 Left panel : 3D view. alpha.diesel = 0.5 isosurface (liquid) coloured by |U|,
              alpha.diesel = 0.05 isosurface (spray envelope) translucent,
-             chamber wall R = 15.875 mm drawn as translucent cylinder + cage,
+             chamber wall R = 16.23 mm drawn as translucent cylinder + cage,
              injector face with diesel and GOX inlet patches.
 Right panel: view down the chamber axis (+z toward the injector face) with the
              same surfaces, wall circle, and a live clearance readout.
@@ -27,7 +27,7 @@ from paraview.simple import *
 from paraview import servermanager as sm
 import vtk
 
-R_WALL_MM = 15.875
+R_WALL_MM = 16.2305  # NPS 1-1/4 Sch 80S, ID 1.278 in (32.461 mm)
 Z_MAX_MM = 19.8
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -276,7 +276,7 @@ vtop.OrientationAxesLabelColor = FG
 text(v3, args.label, 0.03, 0.945, 19, FG, 1)
 text(v3, "3D view: liquid surface alpha = 0.5 (coloured by |U|)", 0.03, 0.905, 15)
 text(v3, "Translucent blue: spray envelope alpha = 0.05", 0.03, 0.875, 15)
-text(v3, "Grey cylinder: chamber wall, R = 15.875 mm (1.25 in bore)", 0.03, 0.845, 15)
+text(v3, "Grey cylinder: chamber wall, R = 16.23 mm (1.278 in Sch 80S bore)", 0.03, 0.845, 15)
 text(v3, "Orange: diesel inlets (1/16 in).  Cyan: GOX inlet (5/32 in)", 0.03, 0.815, 15)
 if iso_gox is not None:
     text(v3, "Cyan translucent surface: GOX tracer Y_gox = 0.5", 0.03, 0.785, 15)
@@ -284,7 +284,7 @@ time3, _ = text(v3, "", 0.03, 0.05, 26, [1.0, 0.85, 0.3], 1)
 text(v3, "10 mm", 0.06, 0.20, 16, FG, 1)
 text(vtop, "View down the chamber axis", 0.03, 0.945, 20, FG, 1)
 text(vtop, "(looking from +z toward the injector face)", 0.03, 0.910, 15)
-text(vtop, "White circle: chamber wall R = 15.875 mm", 0.03, 0.880, 15)
+text(vtop, "White circle: chamber wall R = 16.23 mm", 0.03, 0.880, 15)
 clr_txt, _ = text(vtop, "", 0.03, 0.05, 20, [1.0, 0.85, 0.3], 1)
 
 sb_top = line_segment((5.0, -17.2, 0.0), (15.0, -17.2, 0.0))

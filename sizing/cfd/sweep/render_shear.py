@@ -24,7 +24,7 @@ import os
 
 from paraview.simple import *
 
-R_WALL_MM = 15.875
+R_WALL_MM = 16.2305  # NPS 1-1/4 Sch 80S, ID 1.278 in (32.461 mm)
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--case", required=True)
