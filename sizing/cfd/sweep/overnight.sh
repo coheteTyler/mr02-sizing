@@ -4,7 +4,6 @@
 #   bash sizing/cfd/sweep/overnight.sh
 # Quick verification mode (tiny meshes, 0.04 ms, -np 4):
 #   bash sizing/cfd/sweep/overnight.sh --quick
-set -eo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 SWEEP_DIR="$REPO_ROOT/sizing/cfd/sweep"
@@ -49,6 +48,7 @@ fi
 echo "OpenFOAM v2412 bashrc: $OF_BASHRC"
 # shellcheck disable=SC1090
 source "$OF_BASHRC" || true
+set -eo pipefail
 
 # 2. Python environment (use system python3 if numpy+scipy+yaml present, else create repo venv)
 PY="${MR02_PYTHON:-}"

@@ -88,6 +88,16 @@ def build_overnight_plan(quick: bool = False) -> list[dict]:
                     geometry=geo, grid=grid, pc_bar=pc,
                     end_time_s=1.8e-3, write_interval_s=2e-5,
                 ))
+    # 4. Stage 2 (Laser approved, t95u): full-pipe stator-condition cases, appended at the END.
+    #    Same fullpipe mesh and 2.5 ms as A_open__geometry_D__fullpipe__pc1p145.
+    plan += [
+        dict(id="B_stator__geometry_D__fullpipe__pc5", group="B_phase2_stator", compressible=True,
+             geometry="geometry_D", grid="fullpipe", pc_bar=5.0, p_out_bar=5.0, gox_inlet="unchoked",
+             end_time_s=2.5e-3, write_interval_s=5e-5),
+        dict(id="C_subsonic__geometry_D__fullpipe__pc1p065", group="C_subsonic_stator", compressible=True,
+             geometry="geometry_D", grid="fullpipe", pc_bar=1.065, p_out_bar=1.01325,
+             end_time_s=2.5e-3, write_interval_s=5e-5),
+    ]
     return plan
 
 
@@ -148,6 +158,7 @@ def run_one_case(
                 cdir, c["geometry"], c["grid"], c["pc_bar"], c["p_out_bar"],
                 config_group=c["group"], end_time_s=c["end_time_s"],
                 write_interval_s=c["write_interval_s"], n_procs=n_procs,
+                gox_inlet=c.get("gox_inlet", "choked"),
             )
             solver = "compressibleInterFoam"
             no_fo = not fo_ok

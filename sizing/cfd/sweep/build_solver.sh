@@ -7,12 +7,14 @@
 #   bash build_solver.sh /path/to/openfoam/etc/bashrc
 #
 # Output: solver/bin/interFoamGox (run_sweep.py / run_overnight.py add solver/bin to PATH).
-set -eo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Source the OpenFOAM bashrc BEFORE enabling strict mode: the ESI v2412 bashrc
+# segfaults bash on computadora's WSL when sourced under set -e.
 if [ "${1:-}" != "" ]; then
-  # OpenFOAM bashrc may reference unset vars; disable -u if active
+  # shellcheck disable=SC1090
   source "$1" || true
 fi
+set -eo pipefail
 if [ -z "${WM_PROJECT_DIR:-}" ]; then
   echo "OpenFOAM environment not loaded (WM_PROJECT_DIR unset)." >&2
   exit 2

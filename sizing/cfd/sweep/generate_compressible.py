@@ -144,10 +144,28 @@ def _block_mesh_multi_z(T: np.ndarray, x_segs, y_segs, z_segs) -> tuple[str, lis
     return bm, dims, box
 
 
-def _topo_set_and_create_patch(case_dir: Path, geom: dict) -> None:
+def unchoked_gox_inlet(pc_bar: float, cd: float = CD_GOX) -> dict:
+    """Hole-exit state of the unchoked GOX orifice at chamber pressure pc_bar.
+
+    Uses injector/orifice.py gas_orifice (isentropic nozzle, exit static = Pc when unchoked,
+    Cd = 0.75, T0 = 293.15 K), the same law as the 5 bar design point (DESIGN_POINT.md).
+    """
+    import orifice  # sizing/injector, on sys.path above
+
+    area2 = orifice.hole_area(D_GOX_IN * IN_TO_M, 2)
+    g = orifice.gas_orifice(0.022, cd, area2, pc_bar * 1e5)
+    if g["choked"]:
+        raise ValueError(f"GOX orifice is choked at Pc = {pc_bar} bar; use the sonic inlet")
+    return dict(P0_bar=g["P0"] / 1e5, M=g["M"], u_m_s=g["u"], rho_kg_m3=g["rho"],
+                p_exit_bar=g["Pe"] / 1e5, T_exit_K=g["Te"], cd=cd,
+                d_eff_mm=math.sqrt(cd) * D_GOX_IN * IN_TO_M * 1e3,
+                mdot_check_kg_s=g["rho"] * g["u"] * cd * area2)
+
+
+def _topo_set_and_create_patch(case_dir: Path, geom: dict, r_g: float | None = None) -> None:
     """Create diesel1, diesel2, and gox inlet patches on injectorFace (z = 0)."""
     r_d = 0.5 * D_DIESEL_IN * IN_TO_M
-    r_g = 0.5 * D_GOX_EFF_M
+    r_g = 0.5 * D_GOX_EFF_M if r_g is None else r_g
     h1, h2, g0 = np.asarray(geom["H1"], float), np.asarray(geom["H2"], float), np.asarray(geom["G"], float)
     d1, d2, dg = np.asarray(geom["d1"], float), np.asarray(geom["d2"], float), np.asarray(geom["d_ox"], float)
 
@@ -200,8 +218,15 @@ def generate_compressible_case(
     end_time_s: float = 2.5e-3,
     write_interval_s: float = 5e-5,
     n_procs: int = 14,
+    gox_inlet: str = "choked",
 ) -> dict:
-    """Build a compressibleInterFoam (+ Y_gox scalarTransport FO) case."""
+    """Build a compressibleInterFoam (+ Y_gox scalarTransport FO) case.
+
+    gox_inlet="choked": sonic hole-exit state (A, C). gox_inlet="unchoked": subsonic
+    isentropic hole-exit state at Pc (B full pipe, Pc 5 bar), patch area Cd * A_geom.
+    """
+    if gox_inlet not in ("choked", "unchoked"):
+        raise ValueError(f"unknown gox_inlet {gox_inlet!r}")
     case_dir = Path(case_dir)
     if geometry not in G.GEOMETRIES:
         raise ValueError(f"unknown geometry {geometry!r}")
@@ -226,13 +251,21 @@ def generate_compressible_case(
     bm, dims, box = _block_mesh_multi_z(T, x_segs, y_segs, preset["z"])
     (case_dir / "system").mkdir(parents=True, exist_ok=True)
     (case_dir / "system/blockMeshDict").write_text(bm)
-    _topo_set_and_create_patch(case_dir, geom)
+    if gox_inlet == "unchoked":
+        gi = unchoked_gox_inlet(pc_bar)
+        u_gox, p_gox, t_gox = gi["u_m_s"], gi["p_exit_bar"] * 1e5, gi["T_exit_K"]
+        r_gox = 0.5 * gi["d_eff_mm"] * 1e-3
+    else:
+        gi = None
+        u_gox, p_gox, t_gox = UE_GOX_M_S, PE_GOX_PA, TE_GOX_K
+        r_gox = 0.5 * D_GOX_EFF_M
+    _topo_set_and_create_patch(case_dir, geom, r_gox)
 
     pc_pa = pc_bar * 1e5
     p_out_pa = p_out_bar * 1e5
     u1 = U_DIESEL_M_S * np.asarray(geom["d1"], float)
     u2 = U_DIESEL_M_S * np.asarray(geom["d2"], float)
-    ug = UE_GOX_M_S * np.asarray(geom["d_ox"], float)
+    ug = u_gox * np.asarray(geom["d_ox"], float)
 
     # controlDict with built-in v2412 scalarTransport FO for Y_gox
     ctrl = f"""application compressibleInterFoam;
@@ -371,7 +404,7 @@ internalField uniform {pc_pa:.1f};
 boundaryField {{
     diesel1 {{ type fixedFluxPressure; value uniform {pc_pa:.1f}; }}
     diesel2 {{ type fixedFluxPressure; value uniform {pc_pa:.1f}; }}
-    gox {{ type fixedValue; value uniform {PE_GOX_PA:.1f}; }}
+    gox {{ type fixedValue; value uniform {p_gox:.1f}; }}
     injectorFace {{ type fixedFluxPressure; value uniform {pc_pa:.1f}; }}
     outlet {{
         type waveTransmissive;
@@ -395,7 +428,7 @@ internalField uniform {T0_GOX};
 boundaryField {{
     diesel1 {{ type fixedValue; value uniform {T0_GOX}; }}
     diesel2 {{ type fixedValue; value uniform {T0_GOX}; }}
-    gox {{ type fixedValue; value uniform {TE_GOX_K:.3f}; }}
+    gox {{ type fixedValue; value uniform {t_gox:.3f}; }}
     injectorFace {{ type zeroGradient; }}
     outlet {{ type inletOutlet; inletValue uniform {T0_GOX}; value uniform {T0_GOX}; }}
 }}
@@ -421,7 +454,7 @@ boundaryField {
 }
 """)
 
-    rho_e = PE_GOX_PA / (R_GOX * TE_GOX_K)
+    rho_e = p_gox / (R_GOX * t_gox)
     meta = {
         "status": "PREDICTED",
         "config_group": config_group,
@@ -440,16 +473,20 @@ boundaryField {
             "pc_bar": float(pc_bar),
             "p_out_bar": float(p_out_bar),
             "u_diesel_m_s": U_DIESEL_M_S,
-            "u_gox_m_s": UE_GOX_M_S,
-            "p_gox_exit_bar": PE_GOX_PA / 1e5,
-            "T_gox_exit_K": TE_GOX_K,
+            "u_gox_m_s": u_gox,
+            "p_gox_exit_bar": p_gox / 1e5,
+            "T_gox_exit_K": t_gox,
             "rho_gox_exit_kg_m3": rho_e,
             "rho_diesel_kg_m3": 846.9,
-            "J_hole_exit": float(rho_e * UE_GOX_M_S ** 2 / (846.9 * U_DIESEL_M_S ** 2)),
+            "J_hole_exit": float(rho_e * u_gox ** 2 / (846.9 * U_DIESEL_M_S ** 2)),
         },
         "d_diesel_in": D_DIESEL_IN,
         "d_gox_in": D_GOX_IN,
-        "d_gox_eff_mm": D_GOX_EFF_M * 1e3,
+        "d_gox_eff_mm": 2e3 * r_gox,
+        "gox_inlet": gox_inlet,
+        "gox_choked": gox_inlet == "choked",
+        "gox_P0_bar": (gi["P0_bar"] if gi else P0_GOX_PA / 1e5),
+        "gox_exit_mach": (gi["M"] if gi else 1.0),
         "cd_gox": CD_GOX,
         "end_time_s": end_time_s,
         "write_interval_s": write_interval_s,

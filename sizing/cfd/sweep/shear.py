@@ -111,7 +111,10 @@ def polygon_area_vector(p: np.ndarray) -> np.ndarray:
 
 
 def transport_props(case: Path) -> dict:
-    txt = (Path(case) / "constant/transportProperties").read_text()
+    case = Path(case)
+    if not (case / "constant/transportProperties").exists():
+        return thermophysical_props(case)
+    txt = (case / "constant/transportProperties").read_text()
     out = {}
     for phase in ("diesel", "gas"):
         m = re.search(rf"{phase}\s*\{{(.*?)\}}", txt, re.S)
@@ -121,6 +124,32 @@ def transport_props(case: Path) -> dict:
     out["sigma"] = float(re.search(r"sigma\s+\[[^\]]*\]\s+([0-9.eE+-]+)", txt).group(1))
     out["mu_gas"] = out["rho_gas"] * out["nu_gas"]
     return out
+
+
+def thermophysical_props(case: Path) -> dict:
+    """Properties of a compressibleInterFoam case (constant/thermophysicalProperties.*).
+
+    mu is constant per phase (transport const). Gas density varies in space and time, so
+    rho_gas is a reference value: the GOX hole-exit density from case_meta.json, used for
+    We_g and the velocity ratio only. Interface shear uses mu_gas directly.
+    """
+    c = Path(case) / "constant"
+    gas = (c / "thermophysicalProperties.gas").read_text()
+    liq = (c / "thermophysicalProperties.diesel").read_text()
+    top = (c / "thermophysicalProperties").read_text()
+    meta_p = Path(case) / "case_meta.json"
+    meta = json.loads(meta_p.read_text()) if meta_p.exists() else {}
+    flow = meta.get("flow", {})
+    rho_d = float(re.search(r"rho\s+([0-9.eE+-]+)\s*;", liq).group(1))
+    rho_g = float(flow.get("rho_gox_exit_kg_m3", flow.get("rho_gox_kg_m3", float("nan"))))
+    mu_g = float(re.search(r"\bmu\s+([0-9.eE+-]+)\s*;", gas).group(1))
+    mu_d = float(re.search(r"\bmu\s+([0-9.eE+-]+)\s*;", liq).group(1))
+    return dict(
+        nu_diesel=mu_d / rho_d, rho_diesel=rho_d, nu_gas=mu_g / rho_g, rho_gas=rho_g,
+        sigma=float(re.search(r"sigma\s+([0-9.eE+-]+)\s*;", top).group(1)),
+        mu_gas=mu_g, source="constant/thermophysicalProperties.* (compressible)",
+    )
+
 
 
 # ------------------------------------------------------------ grid ops
