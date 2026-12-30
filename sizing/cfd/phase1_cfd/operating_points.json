@@ -1,0 +1,1154 @@
+{
+ "status": "PREDICTED",
+ "pending": "Laser sign-off",
+ "A_phase1_open_pipe": {
+  "NPS 1-1/4 Sch 80S, ID 1.278 in (32.461 mm), eta_c* 0.90": {
+   "face_static_bar": 1.1450895077962278,
+   "face_stag_bar": 1.3904508790620158,
+   "m_face": 0.5751261425486166,
+   "m_exit": 0.6473009636348136,
+   "rho_face_hot_kg_m3": 0.26183517691254166,
+   "tau_res_ms": 0.937299031616273,
+   "profile": [
+    {
+     "x_mm": 0.0,
+     "mach": 0.5751261425486165,
+     "p_static_bar": 1.1450895077962282
+    },
+    {
+     "x_mm": 45.72,
+     "mach": 0.580908769011778,
+     "p_static_bar": 1.133337494779414
+    },
+    {
+     "x_mm": 91.44,
+     "mach": 0.5869363295502092,
+     "p_static_bar": 1.1213308200211405
+    },
+    {
+     "x_mm": 137.16,
+     "mach": 0.593229910688896,
+     "p_static_bar": 1.1090510006677092
+    },
+    {
+     "x_mm": 182.88,
+     "mach": 0.5998135116584172,
+     "p_static_bar": 1.0964771815513505
+    },
+    {
+     "x_mm": 228.6,
+     "mach": 0.6067146200700616,
+     "p_static_bar": 1.0835856847445826
+    },
+    {
+     "x_mm": 274.32,
+     "mach": 0.6139649401259216,
+     "p_static_bar": 1.0703494427220939
+    },
+    {
+     "x_mm": 320.03999999999996,
+     "mach": 0.6216013253961126,
+     "p_static_bar": 1.056737276101449
+    },
+    {
+     "x_mm": 365.76,
+     "mach": 0.6296669904371898,
+     "p_static_bar": 1.042712960463303
+    },
+    {
+     "x_mm": 411.47999999999996,
+     "mach": 0.6382131094874428,
+     "p_static_bar": 1.0282340016715923
+    },
+    {
+     "x_mm": 457.2,
+     "mach": 0.6473009636348158,
+     "p_static_bar": 1.0132499999996354
+    }
+   ],
+   "injector_cd075": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.1971959308645723,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.9187984134909827,
+    "gox": {
+     "cd": 0.75,
+     "p0_bar": 4.784632039536311,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.5316702800961455,
+     "p_hole_exit_over_p_face": 2.210892915234591,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 3.9800337913967008,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.5897406555145266,
+     "fully_expanded_T_K": 195.54585276621657,
+     "d_eff_sonic_mm": 3.437038321269491,
+     "fully_expanded_jet_diameter_mm": 3.8318954057288077,
+     "nozzle_pressure_ratio_p0_over_face": 4.1783913021302,
+     "mach_disk_distance_mm_crist": 5.435419895752978,
+     "mach_disk_distance_over_d": 1.3695546194023251
+    },
+    "J_hole_exit": 1.6783853625921192
+   },
+   "injector_cd07727": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.1971959308645723,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.9187984134909827,
+    "gox": {
+     "cd": 0.7727,
+     "p0_bar": 4.644071476380818,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.4572961177041663,
+     "p_hole_exit_over_p_face": 2.145942392253104,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 3.8631103192312573,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.5695407020448233,
+     "fully_expanded_T_K": 197.20383487977517,
+     "d_eff_sonic_mm": 3.4886644421388184,
+     "fully_expanded_jet_diameter_mm": 3.86462342525179,
+     "nozzle_pressure_ratio_p0_over_face": 4.055640580725018,
+     "mach_disk_distance_mm_crist": 5.3549852054052804,
+     "mach_disk_distance_over_d": 1.3492876108107792
+    },
+    "J_hole_exit": 1.629078584179803
+   },
+   "injector_cd0738": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.1971959308645723,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.9187984134909827,
+    "gox": {
+     "cd": 0.738,
+     "p0_bar": 4.862430934418109,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.5728356504671672,
+     "p_hole_exit_over_p_face": 2.246842393498737,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 4.044749787946539,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.6006316002226548,
+     "fully_expanded_T_K": 194.65481139863917,
+     "d_eff_sonic_mm": 3.409431140692682,
+     "fully_expanded_jet_diameter_mm": 3.814478985330489,
+     "nozzle_pressure_ratio_p0_over_face": 4.246332624054917,
+     "mach_disk_distance_mm_crist": 5.479432111353217,
+     "mach_disk_distance_over_d": 1.3806443115220706
+    },
+    "J_hole_exit": 1.705676181471497
+   },
+   "rho_face_cold_GOX_293K": 1.5032926332974057
+  },
+  "NPS 1-1/4 Sch 80S, ID 1.278 in (32.461 mm), eta_c* 1.00": {
+   "face_static_bar": 1.192352050273877,
+   "face_stag_bar": 1.485634806362591,
+   "m_face": 0.6128211093666078,
+   "m_exit": 0.7165750350934564,
+   "rho_face_hot_kg_m3": 0.2734978124689693,
+   "tau_res_ms": 0.9627561289156422,
+   "profile": [
+    {
+     "x_mm": 0.0,
+     "mach": 0.6128211093666076,
+     "p_static_bar": 1.1923520502738771
+    },
+    {
+     "x_mm": 45.72,
+     "mach": 0.6203934152467735,
+     "p_static_bar": 1.1772889641764857
+    },
+    {
+     "x_mm": 91.44,
+     "mach": 0.6283876334393741,
+     "p_static_bar": 1.1617745485152842
+    },
+    {
+     "x_mm": 137.16,
+     "mach": 0.6368535438864226,
+     "p_static_bar": 1.1457627810167963
+    },
+    {
+     "x_mm": 182.88,
+     "mach": 0.6458506461980958,
+     "p_static_bar": 1.1291991780324282
+    },
+    {
+     "x_mm": 228.6,
+     "mach": 0.6554509543608045,
+     "p_static_bar": 1.112018438458817
+    },
+    {
+     "x_mm": 274.32,
+     "mach": 0.6657429017154809,
+     "p_static_bar": 1.0941411700229868
+    },
+    {
+     "x_mm": 320.03999999999996,
+     "mach": 0.6768369433816267,
+     "p_static_bar": 1.0754692191297317
+    },
+    {
+     "x_mm": 365.76,
+     "mach": 0.6888738478575307,
+     "p_static_bar": 1.055878798773052
+    },
+    {
+     "x_mm": 411.47999999999996,
+     "mach": 0.7020374331471809,
+     "p_static_bar": 1.0352099945387396
+    },
+    {
+     "x_mm": 457.2,
+     "mach": 0.7165750350934563,
+     "p_static_bar": 1.0132500000001816
+    }
+   ],
+   "injector_cd075": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.2444584733422213,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.8823790111541984,
+    "gox": {
+     "cd": 0.75,
+     "p0_bar": 4.784632039832493,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.531670280252863,
+     "p_hole_exit_over_p_face": 2.1232573715718877,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 3.9800337916430757,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.5623196336864882,
+     "fully_expanded_T_K": 197.79815253417365,
+     "d_eff_sonic_mm": 3.437038321269491,
+     "fully_expanded_jet_diameter_mm": 3.798854963445475,
+     "nozzle_pressure_ratio_p0_over_face": 4.012767905865964,
+     "mach_disk_distance_mm_crist": 5.326605902604537,
+     "mach_disk_distance_over_d": 1.3421369203413007
+    },
+    "J_hole_exit": 1.678385362696016
+   },
+   "injector_cd07727": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.2444584733422213,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.8823790111541984,
+    "gox": {
+     "cd": 0.7727,
+     "p0_bar": 4.644071475948775,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.457296117475561,
+     "p_hole_exit_over_p_face": 2.0608813621036957,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 3.863110318871868,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.541996102491033,
+     "fully_expanded_T_K": 199.47523131681547,
+     "d_eff_sonic_mm": 3.4886644421388184,
+     "fully_expanded_jet_diameter_mm": 3.8318871173184603,
+     "nozzle_pressure_ratio_p0_over_face": 3.8948827864069653,
+     "mach_disk_distance_mm_crist": 5.247781468281692,
+     "mach_disk_distance_over_d": 1.3222756455512925
+    },
+    "J_hole_exit": 1.629078584028248
+   },
+   "injector_cd0738": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.2444584733422213,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.8823790111541984,
+    "gox": {
+     "cd": 0.738,
+     "p0_bar": 4.862430934642216,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.572835650585748,
+     "p_hole_exit_over_p_face": 2.1577818816135568,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 4.044749788132958,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.5732746600239762,
+     "fully_expanded_T_K": 196.89684814099564,
+     "d_eff_sonic_mm": 3.409431140692682,
+     "fully_expanded_jet_diameter_mm": 3.7812859208571497,
+     "nozzle_pressure_ratio_p0_over_face": 4.078016164374726,
+     "mach_disk_distance_mm_crist": 5.3697370188142255,
+     "mach_disk_distance_over_d": 1.3530046031657892
+    },
+    "J_hole_exit": 1.7056761815501102
+   },
+   "rho_face_cold_GOX_293K": 1.565339688530925
+  },
+  "1.25 in (31.750 mm) bore, eta_c* 0.90": {
+   "face_static_bar": 1.1662538237901179,
+   "face_stag_bar": 1.4303281764928235,
+   "m_face": 0.5899682006446907,
+   "m_exit": 0.6756545508336884,
+   "rho_face_hot_kg_m3": 0.26698065034049506,
+   "tau_res_ms": 0.9072576875861328,
+   "profile": [
+    {
+     "x_mm": 0.0,
+     "mach": 0.5899682006446906,
+     "p_static_bar": 1.166253823790118
+    },
+    {
+     "x_mm": 45.72,
+     "mach": 0.5965669690480285,
+     "p_static_bar": 1.1529336812409745
+    },
+    {
+     "x_mm": 91.44,
+     "mach": 0.6034849932093871,
+     "p_static_bar": 1.1392774098324494
+    },
+    {
+     "x_mm": 137.16,
+     "mach": 0.6107541899470773,
+     "p_static_bar": 1.1252563980253703
+    },
+    {
+     "x_mm": 182.88,
+     "mach": 0.6184116615200467,
+     "p_static_bar": 1.1108376916259664
+    },
+    {
+     "x_mm": 228.6,
+     "mach": 0.6265009155380589,
+     "p_static_bar": 1.095983009075686
+    },
+    {
+     "x_mm": 274.32,
+     "mach": 0.6350734744227616,
+     "p_static_bar": 1.0806474494306038
+    },
+    {
+     "x_mm": 320.03999999999996,
+     "mach": 0.6441910367572519,
+     "p_static_bar": 1.064777766942248
+    },
+    {
+     "x_mm": 365.76,
+     "mach": 0.6539284389278892,
+     "p_static_bar": 1.0483100200922686
+    },
+    {
+     "x_mm": 411.47999999999996,
+     "mach": 0.664377808797131,
+     "p_static_bar": 1.031166293215756
+    },
+    {
+     "x_mm": 457.2,
+     "mach": 0.6756545508336884,
+     "p_static_bar": 1.0132499999999702
+    }
+   ],
+   "injector_cd075": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.2183602468584622,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.9021247361480756,
+    "gox": {
+     "cd": 0.75,
+     "p0_bar": 4.784632039644032,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.531670280153143,
+     "p_hole_exit_over_p_face": 2.1707712579459453,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 3.980033791486307,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.5773443090832275,
+     "fully_expanded_T_K": 196.56252262297298,
+     "d_eff_sonic_mm": 3.437038321269491,
+     "fully_expanded_jet_diameter_mm": 3.816802950074579,
+     "nozzle_pressure_ratio_p0_over_face": 4.102564932301639,
+     "mach_disk_distance_mm_crist": 5.385875091214387,
+     "mach_disk_distance_over_d": 1.3570708891248848
+    },
+    "J_hole_exit": 1.6783853626299063
+   },
+   "injector_cd07727": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.2183602468584622,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.9021247361480756,
+    "gox": {
+     "cd": 0.7727,
+     "p0_bar": 4.644071477603677,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.457296118351212,
+     "p_hole_exit_over_p_face": 2.1069994097557903,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 3.863110320248476,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.5570895325877625,
+     "fully_expanded_T_K": 198.22912480068044,
+     "d_eff_sonic_mm": 3.4886644421388184,
+     "fully_expanded_jet_diameter_mm": 3.8496645239887024,
+     "nozzle_pressure_ratio_p0_over_face": 3.982041801596216,
+     "mach_disk_distance_mm_crist": 5.306173577798803,
+     "mach_disk_distance_over_d": 1.3369886180280448
+    },
+    "J_hole_exit": 1.6290785846087656
+   },
+   "injector_cd0738": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.2183602468584622,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.9021247361480756,
+    "gox": {
+     "cd": 0.738,
+     "p0_bar": 4.862430934499325,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.572835650510141,
+     "p_hole_exit_over_p_face": 2.2060683515264987,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 4.044749788014097,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.5882636813416122,
+     "fully_expanded_T_K": 195.6668486087617,
+     "d_eff_sonic_mm": 3.409431140692682,
+     "fully_expanded_jet_diameter_mm": 3.7993195434879596,
+     "nozzle_pressure_ratio_p0_over_face": 4.169273305100332,
+     "mach_disk_distance_mm_crist": 5.429486127743499,
+     "mach_disk_distance_over_d": 1.3680594967542674
+    },
+    "J_hole_exit": 1.7056761814999861
+   },
+   "rho_face_cold_GOX_293K": 1.5310775008608375
+  },
+  "1.25 in (31.750 mm) bore, eta_c* 1.00": {
+   "face_static_bar": 1.2219935337718184,
+   "face_stag_bar": 1.5356175805014443,
+   "m_face": 0.6248620445622097,
+   "m_exit": 0.7477786472512232,
+   "rho_face_hot_kg_m3": 0.2805066903000959,
+   "tau_res_ms": 0.935222464328741,
+   "profile": [
+    {
+     "x_mm": 0.0,
+     "mach": 0.6248620445622095,
+     "p_static_bar": 1.2219935337718186
+    },
+    {
+     "x_mm": 45.72,
+     "mach": 0.6333319260386039,
+     "p_static_bar": 1.205057264545761
+    },
+    {
+     "x_mm": 91.44,
+     "mach": 0.6423333251628843,
+     "p_static_bar": 1.187540075073107
+    },
+    {
+     "x_mm": 137.16,
+     "mach": 0.6519381203759116,
+     "p_static_bar": 1.1693735468714908
+    },
+    {
+     "x_mm": 182.88,
+     "mach": 0.6622345159273089,
+     "p_static_bar": 1.1504745707033048
+    },
+    {
+     "x_mm": 228.6,
+     "mach": 0.6733325861070452,
+     "p_static_bar": 1.130740503897923
+    },
+    {
+     "x_mm": 274.32,
+     "mach": 0.6853724660693995,
+     "p_static_bar": 1.1100420579487555
+    },
+    {
+     "x_mm": 320.03999999999996,
+     "mach": 0.6985369058383275,
+     "p_static_bar": 1.0882124624405536
+    },
+    {
+     "x_mm": 365.76,
+     "mach": 0.7130713916256807,
+     "p_static_bar": 1.0650302026928145
+    },
+    {
+     "x_mm": 411.47999999999996,
+     "mach": 0.7293182410251843,
+     "p_static_bar": 1.0401899503154022
+    },
+    {
+     "x_mm": 457.2,
+     "mach": 0.7477786472512244,
+     "p_static_bar": 1.0132499999999982
+    }
+   ],
+   "injector_cd075": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.2740999568401628,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.8609754421702228,
+    "gox": {
+     "cd": 0.75,
+     "p0_bar": 4.784632039284606,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.5316702799629613,
+     "p_hole_exit_over_p_face": 2.071754236005391,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 3.9800337911873225,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.5455895351627984,
+     "fully_expanded_T_K": 199.1782448879679,
+     "d_eff_sonic_mm": 3.437038321269491,
+     "fully_expanded_jet_diameter_mm": 3.7793167211272034,
+     "nozzle_pressure_ratio_p0_over_face": 3.915431552666494,
+     "mach_disk_distance_mm_crist": 5.261606477158415,
+     "mach_disk_distance_over_d": 1.3257591123548762
+    },
+    "J_hole_exit": 1.6783853625038243
+   },
+   "injector_cd07727": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.2740999568401628,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.8609754421702228,
+    "gox": {
+     "cd": 0.7727,
+     "p0_bar": 4.6440714760641955,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.4572961175366332,
+     "p_hole_exit_over_p_face": 2.0108912605715,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 3.863110318967879,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.525186383566844,
+     "fully_expanded_T_K": 200.8670251046582,
+     "d_eff_sonic_mm": 3.4886644421388184,
+     "fully_expanded_jet_diameter_mm": 3.8125504583610734,
+     "nozzle_pressure_ratio_p0_over_face": 3.800405933188333,
+     "mach_disk_distance_mm_crist": 5.183743920804356,
+     "mach_disk_distance_over_d": 1.306140200517633
+    },
+    "J_hole_exit": 1.629078584068736
+   },
+   "injector_cd0738": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 2.2740999568401628,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.8609754421702228,
+    "gox": {
+     "cd": 0.738,
+     "p0_bar": 4.862430931977351,
+     "choked": true,
+     "exit_mach": 0.9999999999999999,
+     "p_hole_exit_bar": 2.5728356491757007,
+     "p_hole_exit_over_p_face": 2.1054412957770396,
+     "u_hole_exit_m_s": 297.8840815304294,
+     "rho_hole_exit": 4.044749785916226,
+     "T_hole_exit_K": 244.80167014613775,
+     "fully_expanded_mach": 1.5565858524286071,
+     "fully_expanded_T_K": 198.27065186938455,
+     "d_eff_sonic_mm": 3.409431140692682,
+     "fully_expanded_jet_diameter_mm": 3.7616463843229413,
+     "nozzle_pressure_ratio_p0_over_face": 3.9790971045230656,
+     "mach_disk_distance_mm_crist": 5.3042112724898045,
+     "mach_disk_distance_over_d": 1.3364941788950688
+    },
+    "J_hole_exit": 1.7056761806153111
+   },
+   "rho_face_cold_GOX_293K": 1.6042535231954476
+  }
+ },
+ "B_phase2_choked_stator": {
+  "face static 4.910 bar": {
+   "rho_face_cold_GOX_293K": 6.4459300161570985,
+   "injector_cd075": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 5.962106423068344,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.2142782939039398,
+    "gox": {
+     "cd": 0.75,
+     "p0_bar": 6.018916919382612,
+     "choked": false,
+     "exit_mach": 0.5482047345784363,
+     "p_hole_exit_bar": 4.91,
+     "p_hole_exit_over_p_face": 1.0,
+     "u_hole_exit_m_s": 173.62298104263337,
+     "rho_hole_exit": 6.828524099908265,
+     "T_hole_exit_K": 276.7251541605951,
+     "fully_expanded_mach": 0.5482047345784373,
+     "fully_expanded_T_K": 276.7251541605951,
+     "d_eff_sonic_mm": 3.437038321269491,
+     "fully_expanded_jet_diameter_mm": 3.854954679130862,
+     "nozzle_pressure_ratio_p0_over_face": 1.2258486597520595,
+     "mach_disk_distance_mm_crist": 2.9440621484875633,
+     "mach_disk_distance_over_d": 0.7418109350519845
+    },
+    "J_hole_exit": 0.9782539183664837
+   },
+   "injector_cd07727": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 5.962106423068344,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.2142782939039398,
+    "gox": {
+     "cd": 0.7727,
+     "p0_bar": 5.953690418705148,
+     "choked": false,
+     "exit_mach": 0.5329213139648338,
+     "p_hole_exit_bar": 4.91,
+     "p_hole_exit_over_p_face": 1.0,
+     "u_hole_exit_m_s": 169.0431097509566,
+     "rho_hole_exit": 6.807488757643973,
+     "T_hole_exit_K": 277.58024309840215,
+     "fully_expanded_mach": 0.5329213139648338,
+     "fully_expanded_T_K": 277.58024309840215,
+     "d_eff_sonic_mm": 3.4886644421388184,
+     "fully_expanded_jet_diameter_mm": 3.950052567796327,
+     "nozzle_pressure_ratio_p0_over_face": 1.2125642400621481,
+     "mach_disk_distance_mm_crist": 2.928066416351705,
+     "mach_disk_distance_over_d": 0.7377805143563351
+    },
+    "J_hole_exit": 0.924468700904503
+   }
+  },
+  "face static 5.000 bar": {
+   "rho_face_cold_GOX_293K": 6.564083519508247,
+   "injector_cd075": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 6.052106423068345,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.21042128461366888,
+    "gox": {
+     "cd": 0.75,
+     "p0_bar": 6.088295211560489,
+     "choked": false,
+     "exit_mach": 0.5388481833667219,
+     "p_hole_exit_bar": 5.0,
+     "p_hole_exit_over_p_face": 1.0,
+     "u_hole_exit_m_s": 170.82168556680227,
+     "rho_hole_exit": 6.940504693029121,
+     "T_hole_exit_K": 277.2508871979476,
+     "fully_expanded_mach": 0.5388481833667219,
+     "fully_expanded_T_K": 277.2508871979476,
+     "d_eff_sonic_mm": 3.437038321269491,
+     "fully_expanded_jet_diameter_mm": 3.8771084885942138,
+     "nozzle_pressure_ratio_p0_over_face": 1.2176590423120977,
+     "mach_disk_distance_mm_crist": 2.93421136176624,
+     "mach_disk_distance_over_d": 0.7393288470592101
+    },
+    "J_hole_exit": 0.9624704186288459
+   },
+   "injector_cd07727": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 6.052106423068345,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.21042128461366888,
+    "gox": {
+     "cd": 0.7727,
+     "p0_bar": 6.024317869058427,
+     "choked": false,
+     "exit_mach": 0.5238009777397374,
+     "p_hole_exit_bar": 5.0,
+     "p_hole_exit_over_p_face": 1.0,
+     "u_hole_exit_m_s": 166.3000635496222,
+     "rho_hole_exit": 6.919775282247178,
+     "T_hole_exit_K": 278.0814412688477,
+     "fully_expanded_mach": 0.5238009777397374,
+     "fully_expanded_T_K": 278.0814412688477,
+     "d_eff_sonic_mm": 3.4886644421388184,
+     "fully_expanded_jet_diameter_mm": 3.9734128381505447,
+     "nozzle_pressure_ratio_p0_over_face": 1.2048635738116855,
+     "mach_disk_distance_mm_crist": 2.9187539301471963,
+     "mach_disk_distance_over_d": 0.735434061139451
+    },
+    "J_hole_exit": 0.9094674366589208
+   }
+  },
+  "face static 5.464 bar": {
+   "rho_face_cold_GOX_293K": 7.173230470118613,
+   "injector_cd075": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 6.5161064230683445,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.19255242003447007,
+    "gox": {
+     "cd": 0.75,
+     "p0_bar": 6.457223889102704,
+     "choked": false,
+     "exit_mach": 0.4951820572120048,
+     "p_hole_exit_bar": 5.464,
+     "p_hole_exit_over_p_face": 1.0,
+     "u_hole_exit_m_s": 157.64516037157426,
+     "rho_hole_exit": 7.520615967867651,
+     "T_hole_exit_K": 279.60908006734655,
+     "fully_expanded_mach": 0.4951820572120048,
+     "fully_expanded_T_K": 279.60908006734655,
+     "d_eff_sonic_mm": 3.437038321269491,
+     "fully_expanded_jet_diameter_mm": 3.9928502701959974,
+     "nozzle_pressure_ratio_p0_over_face": 1.181775967990978,
+     "mach_disk_distance_mm_crist": 2.890654073068393,
+     "mach_disk_distance_over_d": 0.7283537821904613
+    },
+    "J_hole_exit": 0.88822916712353
+   },
+   "injector_cd07727": {
+    "diesel_dp_bar": 1.0521064230683443,
+    "diesel_manifold_bar": 6.5161064230683445,
+    "diesel_u_vc_m_s": 15.76263312143156,
+    "diesel_stiffness_dp_over_pc": 0.19255242003447007,
+    "gox": {
+     "cd": 0.7727,
+     "p0_bar": 6.398980784752472,
+     "choked": false,
+     "exit_mach": 0.4812517947208563,
+     "p_hole_exit_bar": 5.464,
+     "p_hole_exit_over_p_face": 1.0,
+     "u_hole_exit_m_s": 153.40701385516994,
+     "rho_hole_exit": 7.501345865927697,
+     "T_hole_exit_K": 280.32736390234584,
+     "fully_expanded_mach": 0.4812517947208563,
+     "fully_expanded_T_K": 280.32736390234584,
+     "d_eff_sonic_mm": 3.4886644421388184,
+     "fully_expanded_jet_diameter_mm": 4.09510606027398,
+     "nozzle_pressure_ratio_p0_over_face": 1.1711165418653864,
+     "mach_disk_distance_mm_crist": 2.8775879290078734,
+     "mach_disk_distance_over_d": 0.7250615254193067
+    },
+    "J_hole_exit": 0.8389574885203084
+   }
+  },
+  "throat_area_5_8in_plate_mm2": 197.93260902246007,
+  "required_effective_throat_area_5bar_eta0.9_mm2": 190.72687128626663,
+  "required_geometric_throat_area_5bar_eta0.9_Cd0.97_mm2": 196.6256405013058,
+  "required_effective_throat_area_5bar_eta1.0_mm2": 211.9187458736296,
+  "required_geometric_throat_area_5bar_eta1.0_Cd0.97_mm2": 218.47293389033982
+ },
+ "C_subsonic_stator": {
+  "curves": [
+   {
+    "p_back_bar": 1.01325,
+    "d_stator_exit_in": 0.375,
+    "d_mm": 9.524999999999999,
+    "cd": 0.97,
+    "pc_stag_bar": 15.138781414990534,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.3339173781038019,
+    "diesel_stiffness": 0.06949743141324048
+   },
+   {
+    "p_back_bar": 1.01325,
+    "d_stator_exit_in": 0.4375,
+    "d_mm": 11.112499999999999,
+    "cd": 0.97,
+    "pc_stag_bar": 11.12237001917672,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.45201265071268243,
+    "diesel_stiffness": 0.09459372609024398
+   },
+   {
+    "p_back_bar": 1.01325,
+    "d_stator_exit_in": 0.5,
+    "d_mm": 12.7,
+    "cd": 0.97,
+    "pc_stag_bar": 8.515564545932175,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.5855372457905889,
+    "diesel_stiffness": 0.1235509891790942
+   },
+   {
+    "p_back_bar": 1.01325,
+    "d_stator_exit_in": 0.5625,
+    "d_mm": 14.2875,
+    "cd": 0.97,
+    "pc_stag_bar": 6.728347295551346,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.7324944554443462,
+    "diesel_stiffness": 0.15636922067979114
+   },
+   {
+    "p_back_bar": 1.01325,
+    "d_stator_exit_in": 0.625,
+    "d_mm": 15.875,
+    "cd": 0.97,
+    "pc_stag_bar": 5.449961309396591,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.8903144485349456,
+    "diesel_stiffness": 0.19304842059233474
+   },
+   {
+    "p_back_bar": 1.01325,
+    "d_stator_exit_in": 0.75,
+    "d_mm": 19.049999999999997,
+    "cd": 0.97,
+    "pc_stag_bar": 3.7846953537476336,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 1.2261116091940847,
+    "diesel_stiffness": 0.2779897256529619
+   },
+   {
+    "p_back_bar": 1.01325,
+    "d_stator_exit_in": 0.875,
+    "d_mm": 22.224999999999998,
+    "cd": 0.97,
+    "pc_stag_bar": 2.78059250479418,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 1.5668977647106934,
+    "diesel_stiffness": 0.3783749043609759
+   },
+   {
+    "p_back_bar": 1.01325,
+    "d_stator_exit_in": 1.0,
+    "d_mm": 25.4,
+    "cd": 0.97,
+    "pc_stag_bar": 2.128891136483044,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": true,
+    "J": 1.6783853625040184,
+    "diesel_stiffness": 0.4942039567163768
+   },
+   {
+    "p_back_bar": 1.01325,
+    "d_stator_exit_in": 1.125,
+    "d_mm": 28.575,
+    "cd": 0.97,
+    "pc_stag_bar": 1.686805075376802,
+    "choked": false,
+    "stator_exit_mach": 0.9453321196988623,
+    "stator_exit_velocity_m_s": 669.1069983947918,
+    "ideal_spouting_c0_m_s": 669.1069983947922,
+    "U_over_C": 0.14286130872862862,
+    "gox_choked": true,
+    "J": 1.6783853626900511,
+    "diesel_stiffness": 0.6237273283241235
+   },
+   {
+    "p_back_bar": 1.2,
+    "d_stator_exit_in": 0.375,
+    "d_mm": 9.524999999999999,
+    "cd": 0.97,
+    "pc_stag_bar": 15.138781414990532,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.3339173781038018,
+    "diesel_stiffness": 0.0694974314132405
+   },
+   {
+    "p_back_bar": 1.2,
+    "d_stator_exit_in": 0.4375,
+    "d_mm": 11.112499999999999,
+    "cd": 0.97,
+    "pc_stag_bar": 11.122370019176719,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.4520126507126824,
+    "diesel_stiffness": 0.094593726090244
+   },
+   {
+    "p_back_bar": 1.2,
+    "d_stator_exit_in": 0.5,
+    "d_mm": 12.7,
+    "cd": 0.97,
+    "pc_stag_bar": 8.515564545932175,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.5855372457905889,
+    "diesel_stiffness": 0.1235509891790942
+   },
+   {
+    "p_back_bar": 1.2,
+    "d_stator_exit_in": 0.5625,
+    "d_mm": 14.2875,
+    "cd": 0.97,
+    "pc_stag_bar": 6.7283472955513455,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.7324944554443461,
+    "diesel_stiffness": 0.15636922067979117
+   },
+   {
+    "p_back_bar": 1.2,
+    "d_stator_exit_in": 0.625,
+    "d_mm": 15.875,
+    "cd": 0.97,
+    "pc_stag_bar": 5.449961309396591,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.8903144485349456,
+    "diesel_stiffness": 0.19304842059233474
+   },
+   {
+    "p_back_bar": 1.2,
+    "d_stator_exit_in": 0.75,
+    "d_mm": 19.049999999999997,
+    "cd": 0.97,
+    "pc_stag_bar": 3.7846953537476336,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 1.2261116091940847,
+    "diesel_stiffness": 0.2779897256529619
+   },
+   {
+    "p_back_bar": 1.2,
+    "d_stator_exit_in": 0.875,
+    "d_mm": 22.224999999999998,
+    "cd": 0.97,
+    "pc_stag_bar": 2.7805925047941797,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 1.5668977647106934,
+    "diesel_stiffness": 0.378374904360976
+   },
+   {
+    "p_back_bar": 1.2,
+    "d_stator_exit_in": 1.0,
+    "d_mm": 25.4,
+    "cd": 0.97,
+    "pc_stag_bar": 2.128891136483044,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": true,
+    "J": 1.6783853625040184,
+    "diesel_stiffness": 0.49420395671637685
+   },
+   {
+    "p_back_bar": 1.2,
+    "d_stator_exit_in": 1.125,
+    "d_mm": 28.575,
+    "cd": 0.97,
+    "pc_stag_bar": 1.7463522600334203,
+    "choked": false,
+    "stator_exit_mach": 0.8067485360274668,
+    "stator_exit_velocity_m_s": 577.1221587100589,
+    "ideal_spouting_c0_m_s": 577.122158710059,
+    "U_over_C": 0.16563131397314398,
+    "gox_choked": true,
+    "J": 1.6783853630069336,
+    "diesel_stiffness": 0.6024594505625172
+   },
+   {
+    "p_back_bar": 1.5,
+    "d_stator_exit_in": 0.375,
+    "d_mm": 9.524999999999999,
+    "cd": 0.97,
+    "pc_stag_bar": 15.138781414990534,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.3339173781038019,
+    "diesel_stiffness": 0.06949743141324048
+   },
+   {
+    "p_back_bar": 1.5,
+    "d_stator_exit_in": 0.4375,
+    "d_mm": 11.112499999999999,
+    "cd": 0.97,
+    "pc_stag_bar": 11.122370019176719,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.4520126507126824,
+    "diesel_stiffness": 0.094593726090244
+   },
+   {
+    "p_back_bar": 1.5,
+    "d_stator_exit_in": 0.5,
+    "d_mm": 12.7,
+    "cd": 0.97,
+    "pc_stag_bar": 8.515564545932175,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.5855372457905887,
+    "diesel_stiffness": 0.12355098917909421
+   },
+   {
+    "p_back_bar": 1.5,
+    "d_stator_exit_in": 0.5625,
+    "d_mm": 14.2875,
+    "cd": 0.97,
+    "pc_stag_bar": 6.728347295551348,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.7324944554443463,
+    "diesel_stiffness": 0.15636922067979112
+   },
+   {
+    "p_back_bar": 1.5,
+    "d_stator_exit_in": 0.625,
+    "d_mm": 15.875,
+    "cd": 0.97,
+    "pc_stag_bar": 5.449961309396591,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 0.8903144485349456,
+    "diesel_stiffness": 0.19304842059233474
+   },
+   {
+    "p_back_bar": 1.5,
+    "d_stator_exit_in": 0.75,
+    "d_mm": 19.049999999999997,
+    "cd": 0.97,
+    "pc_stag_bar": 3.784695353747633,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 1.2261116091940845,
+    "diesel_stiffness": 0.277989725652962
+   },
+   {
+    "p_back_bar": 1.5,
+    "d_stator_exit_in": 0.875,
+    "d_mm": 22.224999999999998,
+    "cd": 0.97,
+    "pc_stag_bar": 2.78059250479418,
+    "choked": true,
+    "stator_exit_mach": 1.0,
+    "stator_exit_velocity_m_s": 704.5614681431223,
+    "ideal_spouting_c0_m_s": 704.5614681431222,
+    "U_over_C": 0.13567233774803408,
+    "gox_choked": false,
+    "J": 1.5668977647106934,
+    "diesel_stiffness": 0.3783749043609759
+   },
+   {
+    "p_back_bar": 1.5,
+    "d_stator_exit_in": 1.0,
+    "d_mm": 25.4,
+    "cd": 0.97,
+    "pc_stag_bar": 2.201899823824113,
+    "choked": false,
+    "stator_exit_mach": 0.8162744393205978,
+    "stator_exit_velocity_m_s": 583.5374593307706,
+    "ideal_spouting_c0_m_s": 583.5374593307708,
+    "U_over_C": 0.1638103945885344,
+    "gox_choked": true,
+    "J": 1.6783853625053697,
+    "diesel_stiffness": 0.4778175699388159
+   },
+   {
+    "p_back_bar": 1.5,
+    "d_stator_exit_in": 1.125,
+    "d_mm": 28.575,
+    "cd": 0.97,
+    "pc_stag_bar": 1.9213027916471175,
+    "choked": false,
+    "stator_exit_mach": 0.6519482850586937,
+    "stator_exit_velocity_m_s": 471.1158167246003,
+    "ideal_spouting_c0_m_s": 471.11581672460005,
+    "U_over_C": 0.20290021705223948,
+    "gox_choked": true,
+    "J": 1.6783853625033522,
+    "diesel_stiffness": 0.5476005279555036
+   }
+  ],
+  "rotor_pitchline_speed_m_s_at_12500rpm": 95.58950147016442,
+  "stagnation_sound_speed_eta0.9_m_s": 736.9136156956978,
+  "T0_eta0.9_K": 997.405561330259,
+  "stagnation_sound_speed_eta1.0_m_s": 736.9136156956978,
+  "T0_eta1.0_K": 997.405561330259,
+  "ideal_spouting_velocity_for_U_over_C_0.4_to_0.5": [
+   191.17900294032884,
+   238.97375367541105
+  ]
+ }
+}

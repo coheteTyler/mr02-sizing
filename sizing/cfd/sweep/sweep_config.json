@@ -48,5 +48,108 @@
       "status": "option only; default unchanged"
     },
     "tracer_diffusivity_D_gox_m2_s": 0.0
+  },
+  "groups": {
+    "_comment": "Configuration groups for the three MR-02 exit configurations. Listing only: run_sweep.py still runs the top-level geometries x grids x pc_bar cold-flow interFoamGox set (18 cases) and ignores 'groups'. Every model option below defaults to the recommendation and is PENDING Laser; none is a decision.",
+    "phase2_stator": {
+      "enabled": true,
+      "description": "(B) Phase 2, choked stator/turbine nozzle on the exit, Pc about 5 bar. This is the existing cold-flow incompressible interFoamGox set.",
+      "solver": "interFoamGox",
+      "geometries": [
+        "baseline_panel_c",
+        "geometry_D"
+      ],
+      "grids": [
+        "coarse",
+        "medium",
+        "fine"
+      ],
+      "pc_bar": [
+        4.0,
+        5.0,
+        6.0
+      ],
+      "stator_inlet_outputs": [
+        "radial and circumferential O/F and temperature non-uniformity (temperature NOT available from cold isothermal interFoam)",
+        "residual droplet size/mass at exit plane (NOT available from VOF without breakup/evaporation model)",
+        "swirl angle",
+        "velocity profile at chamber exit plane"
+      ],
+      "status": "ENABLED"
+    },
+    "phase1_open_pipe": {
+      "enabled": false,
+      "description": "(A) Phase 1 open pipe to atmosphere, face static 1.145-1.192 bar (Sch 80S), GOX holes choked and underexpanded. Needs a compressible solver. Not generated or run until Laser picks the model options.",
+      "solver": "compressibleInterFoam",
+      "pc_bar": [
+        1.145,
+        1.192
+      ],
+      "options_pending_laser": {
+        "solver": {
+          "default": "compressibleInterFoam + GOX tracer",
+          "choices": [
+            "compressibleInterFoam + GOX tracer",
+            "compressibleMultiphaseInterFoam",
+            "gas-only rhoCentralFoam/rhoPimpleFoam jet first"
+          ],
+          "status": "PENDING Laser"
+        },
+        "gox_inlet": {
+          "default": "hole-exit plane, sonic fixed static p and T",
+          "choices": [
+            "hole-exit plane sonic inlet",
+            "include 5/32 in bore L/d 4 and plenum"
+          ],
+          "status": "PENDING Laser"
+        },
+        "liquid_eos": {
+          "default": "rhoConst",
+          "choices": [
+            "rhoConst",
+            "perfectFluid"
+          ],
+          "status": "PENDING Laser"
+        },
+        "gas_thermo": {
+          "default": "perfectGas O2, const transport",
+          "choices": [
+            "const transport",
+            "Sutherland"
+          ],
+          "status": "PENDING Laser"
+        },
+        "turbulence": {
+          "default": "laminar",
+          "choices": [
+            "laminar",
+            "LES WALE",
+            "LES Smagorinsky",
+            "RANS kOmegaSST"
+          ],
+          "status": "PENDING Laser"
+        },
+        "domain": {
+          "default": "full 18 in pipe to open exit",
+          "choices": [
+            "full pipe",
+            "short domain with outlet pressure from 1D Fanno"
+          ],
+          "status": "PENDING Laser"
+        },
+        "outlet_bc": {
+          "default": "waveTransmissive or inletOutlet totalPressure, checked for supersonic outflow",
+          "status": "PENDING Laser"
+        }
+      }
+    },
+    "phase2_subsonic_stator": {
+      "enabled": false,
+      "description": "(C) Subsonic stator + turbine, 1D only so far (cfd/phase1_cfd/config_c.py). If represented in CFD, it is a Pc parameter of the compressible phase1 case, with the outlet pressure set by the stator back pressure instead of the open-pipe Fanno exit.",
+      "solver": "compressibleInterFoam",
+      "pc_bar": [],
+      "pc_note": "Pc depends on stator area and back pressure; no stator area is chosen. Subsonic stator exhausting to ambient implies Pc < 1.79 bar.",
+      "status": "PENDING Laser"
+    }
   }
 }
